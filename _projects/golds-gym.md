@@ -41,7 +41,7 @@ sections:
     alt: "Move the City posters along a transit wall"
   - type: split
     text: "We expanded Gold’s Gym’s signature yellow and black with red, blue, and purple to reflect the energy and movement of Cairo. Each color adds a different rhythm to the compositions, creating contrast, depth while keeping the brand’s identity recognizable."
-    image: /images/projects/golds-gym/palette.jpg
+    image: /images/projects/golds-gym/palette.png
     caption: "Gold’s Gym color palette"
     small: true
   - type: image
