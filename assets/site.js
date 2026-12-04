@@ -82,6 +82,36 @@
     $$('.row', rows).forEach(function (r) { r.classList.toggle('out', cat !== 'all' && r.dataset.cat !== cat); });
   });
 
+  /* Works (in place of Selected work): the project under the pointer (or keyboard focus) shows its type, title and line
+     beside the title; the space is empty otherwise */
+  var wki = $('#wki'), tiles = $('#tiles');
+  if (wki && tiles) {
+    var wkCur = null;
+    var wkShow = function (t) {
+      if (t === wkCur) return;
+      wkCur = t;
+      ['.tl-u', '.tl-t'].forEach(function (k) { $(k, wki).textContent = $(k, t).textContent; });
+      /* the description as a short list: one line per phrase, like the reference's lists */
+      var box = $('.tl-s', wki); box.textContent = '';
+      var parts = [];
+      $('.tl-s', t).textContent.split(/[,.;:]\s+|\.$/).forEach(function (x) {
+        x = x.trim(); if (!x) return;
+        /* a phrase of one or two words stays on the line before it ("…the Alcatel 1V, bold") */
+        if (parts.length && x.split(/\s+/).length < 3) parts[parts.length - 1] += ', ' + x; else parts.push(x);
+      });
+      parts.forEach(function (x) { var e = document.createElement('span'); e.textContent = x.charAt(0).toUpperCase() + x.slice(1); box.appendChild(e); });
+      /* the lines come in one after another (labels, type, title, then the description) */
+      $$('.wk-lab, .tl-u, .tl-t, .tl-s > span', wki).forEach(function (e, i) { e.style.setProperty('--i', i); });
+      wki.classList.remove('play'); void wki.offsetWidth; wki.classList.add('play', 'on');
+    };
+    var wkHide = function () { wkCur = null; wki.classList.remove('on'); };
+    tiles.addEventListener('mouseover', function (e) { var t = e.target.closest('.tile'); if (t) wkShow(t); });
+    tiles.addEventListener('mouseleave', wkHide);
+    /* keyboard focus only: a picture that keeps focus after a click must not leave the text showing */
+    tiles.addEventListener('focusin', function (e) { var t = e.target.closest('.tile'); if (t && t.matches(':focus-visible')) wkShow(t); });
+    tiles.addEventListener('focusout', function (e) { if (!tiles.contains(e.relatedTarget)) wkHide(); });
+  }
+
   /* landing "viewfinder": a film timecode rolls for a moment, then the name slides up and the portrait pulls focus */
   var land = $('.landing');
   if (land) {
@@ -128,7 +158,7 @@
   var landing = $('.landing'), stage = landing && $('.stage', landing);
   if (landing && stage && !reduce) {
     landing.classList.add('pinned');
-    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lGrid = $('.lgrid', landing);
+    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lHello = $('h1 .l1', landing);
     var lerp = function (a, b, t) { return a + (b - a) * t; };
     var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
     var easeIO = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
@@ -138,25 +168,21 @@
       if (!g) { landing.classList.remove('pinned'); g = parseFloat(getComputedStyle(landing).paddingLeft) || 16; landing.classList.add('pinned'); }
       landing.style.setProperty('--gx', g + 'px');
       lName.style.transform = 'none';
-      var nw = lName.offsetWidth, nh = lName.offsetHeight, lowH = lLow ? lLow.offsetHeight : 0, lowB = lLow ? parseFloat(getComputedStyle(lLow).bottom) : 24;
-      /* the opening sits on a grid: four columns on desktop (the name spans two, the photo sits in the last), two on phones */
-      var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0, lowTop = H - lowB - lowH;
-      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.36 : 0.5)) / nh), small = (phone ? Math.min(170, W * 0.45) : Math.min(280, W * 0.2)) / nw;
+      var nw = lName.offsetWidth, nh = lName.offsetHeight, lowH = lLow ? lLow.offsetHeight : 0, helloH = lHello ? lHello.offsetHeight : 0;
+      /* the opening is laid out on four columns on desktop (the name spans two, the photo sits in the last), two on phones */
+      var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0;
+      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = (phone ? Math.min(170, W * 0.45) : Math.min(280, W * 0.2)) / nw;
       var bigH = nh * big, smallH = nh * small, top1 = phone ? 18 : 26;
-      /* portrait: on desktop in the last column, its caption ending level with the tagline; on phones above the tagline */
-      var aw = phone ? Math.min(W * 0.42, 220) : Math.min(cw * 0.8, 260, (H - 120) * 0.42 / 1.25);
-      aw = Math.max(aw, phone ? 120 : 140);
-      var ay = phone ? lowTop - 44 - aw * 1.25 : H - lowB - roleH - aw * 1.25;
-      var top0 = Math.max(phone ? 24 : 30, Math.min(H * 0.16, (phone ? ay : lowTop) - bigH - 40));
-      /* grid lines: column edges from the top of the name to the tagline, rows under the first line and under the name */
-      if (lGrid) {
-        var gl = '', gy0 = top0 - 24, gy1 = H - lowB + 10;
-        for (var ci = 0; ci <= cols; ci++) gl += '<i class="v" style="left:' + (g + ci * cw).toFixed(1) + 'px;top:' + gy0.toFixed(1) + 'px;height:' + (gy1 - gy0).toFixed(1) + 'px"></i>';
-        [top0 + bigH / 3, top0 + bigH + 14].forEach(function (y) { gl += '<i class="h" style="left:' + g + 'px;width:' + (W - 2 * g).toFixed(1) + 'px;top:' + y.toFixed(1) + 'px"></i>'; });
-        lGrid.innerHTML = gl;
-      }
+      /* as in his slide 33: the name near the top, the tagline just under it, the portrait in the last column level with the
+         name's last line (on phones under the tagline, on the right) */
+      var top0 = phone ? Math.max(24, H * 0.07) : Math.max(30, H * 0.12);
+      var lowTop = top0 + bigH + (phone ? 26 : Math.max(36, H * 0.07));
+      var ay = phone ? lowTop + lowH + 28 : top0 + bigH * 0.62;
+      var aw = phone ? Math.min(W * 0.42, 220) : Math.min(cw * 0.72, 260);
+      aw = Math.max(Math.min(aw, (H - 16 - roleH - ay) / 1.25), phone ? 110 : 140);
+      if (lLow) { lLow.style.top = lowTop.toFixed(1) + 'px'; lLow.style.bottom = 'auto'; }
       var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.min(W * 0.32, 540, (H - 90) / 1.25);
-      var bioTop = phone ? top1 + smallH + 22 : Math.max(top1 + smallH + 40, H * 0.3);
+      var nameEnd = top1 + smallH - helloH * small, bioTop = phone ? nameEnd + 22 : Math.max(nameEnd + 40, H * 0.3);
       if (lBio) lBio.style.maxWidth = (phone ? W - 2 * g : Math.min(560, W - bw - 3 * g - 40)) + 'px';
       var bioH = lBio ? lBio.offsetHeight : 0;
       /* on phones the photo takes the room left under the text (never smaller than it started) */
@@ -169,21 +195,24 @@
       if (lRole) lRole.style.top = '0px';
       if (lBio) lBio.style.top = '0px';
       var stTop = parseFloat(getComputedStyle(stage).top) || 0;
-      L = { W: W, H: H, g: g, nh: nh, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
+      L = { W: W, H: H, g: g, nh: nh, helloH: helloH, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
             start: landing.getBoundingClientRect().top + window.scrollY - stTop, run: (landing.offsetHeight - H) * 0.85 };
     };
     /* where everything sits at progress p (0 = start, 1 = end) */
     var pose = function (p) {
-      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1, p);
+      /* scrolling, "HELLO, I'M" fades and the name moves up into its place, so the corner reads MOHAMED EWIS */
+      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1 - L.helloH * L.small, p);
       var w = lerp(L.aw, L.bw, p), h = w * 1.25, y = lerp(L.ay, L.by, p);
       /* the line stays just under the name while the name is still shrinking, and fades in */
-      var bv = clamp01((p - 0.55) / 0.35);
+      var bv = clamp01((p - 0.55) / 0.35), bioY = Math.max(L.bioTop, ny + L.nh * s + 18);
+      /* on phones the photo sits under the line: the line only shows once the photo has moved clear of it */
+      if (L.phone) bv = Math.min(bv, clamp01((y - (bioY + L.bioH) - 30) / 20));
       return {
         name: 'translate3d(' + L.g + 'px,' + ny.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')',
         pic: 'translate3d(' + (L.bw - w).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
         role: 'translate3d(0,' + (y + h + 8).toFixed(1) + 'px,0)',
-        bioO: bv.toFixed(3), bio: 'translate3d(0,' + (Math.max(L.bioTop, ny + L.nh * s + 18) + (1 - bv) * 20).toFixed(1) + 'px,0)',
-        low: clamp01(1 - p / 0.25).toFixed(3), grid: clamp01(1 - p / 0.3).toFixed(3)
+        bioO: bv.toFixed(3), bio: 'translate3d(0,' + (bioY + (1 - bv) * 20).toFixed(1) + 'px,0)',
+        low: clamp01(1 - p / 0.25).toFixed(3), hello: clamp01(1 - p / 0.45).toFixed(3)
       };
     };
     /* phones and tablets with scroll-linked CSS animations (Safari 26+, Chrome): the browser itself moves the name and
@@ -193,16 +222,16 @@
     var sdaCss = null, sdaN = 0;
     var buildSda = function () {
       measure(); sdaN++;
-      var k = { n: '', p: '', r: '', b: '', l: '', g: '' };
+      var k = { n: '', p: '', r: '', b: '', l: '', h: '' };
       for (var i = 0; i <= 24; i++) {
         var o = pose(easeIO(i / 24)), at = (i / 24 * 100).toFixed(3) + '%';
         k.n += at + '{transform:' + o.name + '}'; k.p += at + '{transform:' + o.pic + '}'; k.r += at + '{transform:' + o.role + '}';
-        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + '}'; k.g += at + '{opacity:' + o.grid + '}';
+        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + '}'; k.h += at + '{opacity:' + o.hello + '}';
       }
       var a = function (id) { return 'animation:ewis-' + id + sdaN + ' auto linear both;animation-timeline:scroll(root);animation-range:' + L.start.toFixed(1) + 'px ' + (L.start + L.run).toFixed(1) + 'px}'; };
       if (!sdaCss) { sdaCss = document.createElement('style'); document.head.appendChild(sdaCss); }
-      sdaCss.textContent = '@keyframes ewis-n' + sdaN + '{' + k.n + '}@keyframes ewis-p' + sdaN + '{' + k.p + '}@keyframes ewis-r' + sdaN + '{' + k.r + '}@keyframes ewis-b' + sdaN + '{' + k.b + '}@keyframes ewis-l' + sdaN + '{' + k.l + '}@keyframes ewis-g' + sdaN + '{' + k.g + '}' +
-        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l') + '.landing.sda .lgrid{' + a('g');
+      sdaCss.textContent = '@keyframes ewis-n' + sdaN + '{' + k.n + '}@keyframes ewis-p' + sdaN + '{' + k.p + '}@keyframes ewis-r' + sdaN + '{' + k.r + '}@keyframes ewis-b' + sdaN + '{' + k.b + '}@keyframes ewis-l' + sdaN + '{' + k.l + '}@keyframes ewis-h' + sdaN + '{' + k.h + '}' +
+        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l') + '.landing.sda h1 .l1{' + a('h');
       landing.classList.add('sda');
     };
     var lastP = -1;
@@ -215,7 +244,7 @@
       if (lRole) lRole.style.transform = o.role;
       if (lBio) { lBio.style.opacity = o.bioO; lBio.style.transform = o.bio; }
       if (lLow && landing.classList.contains('ready')) lLow.style.opacity = o.low;
-      if (lGrid) lGrid.style.opacity = o.grid;
+      if (lHello) lHello.style.opacity = o.hello;
     };
     var landReq = function () { if (!landBusy) { landBusy = true; requestAnimationFrame(landFrame); } };
     if (sda) {
@@ -844,12 +873,6 @@
     $$('#films, #cv').forEach(function (s) { aio.observe(s); });
   }
 
-  /* copy buttons */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.copy-b'); if (!b) return;
-    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
-    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.v).then(done, function () {});
-  });
 
   /* gentle reveal: content is visible without JS; only lifts items that start below the fold */
   if (!reduce && !touchUI && 'IntersectionObserver' in window) {

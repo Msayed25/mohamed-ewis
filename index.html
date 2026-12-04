@@ -11,7 +11,6 @@ layout: default
 <section class="landing g" aria-label="{{ s.name }}, {{ s.title }}">
   <div class="stage">
     <div class="tc" aria-hidden="true"><b>00:00:00:00</b><span class="mono">Rolling</span></div>
-    <div class="lgrid" aria-hidden="true"></div>
     {% assign nm = s.name | split: " " %}{% assign gr = s.greeting | default: "Hello, I’m" | split: " " %}
     <h1 aria-label="{{ gr | join: ' ' }} {{ s.name }}"><span class="l1" aria-hidden="true"><b><i>{{ gr | first }}</i>{% if gr.size > 1 %}<i>{{ gr | last }}</i>{% endif %}</b></span><span aria-hidden="true"><b>{{ nm | first }}</b></span><span class="l3" aria-hidden="true"><b>{{ nm | last }}</b></span></h1>
     <figure class="vf"><div class="pic"><img src="{% if s.portrait_landing and s.portrait_landing != "" %}{{ s.portrait_landing | relative_url }}{% else %}{{ s.portrait | relative_url }}{% endif %}" alt="{{ s.name }}" fetchpriority="high"></div></figure>
@@ -21,21 +20,15 @@ layout: default
   </div>
 </section>
 
-{% if featured.size > 0 %}
-<section class="dc g" id="selected" aria-label="Selected work">
-  <div class="head"><h2>Selected work</h2></div>
-  <div class="dc-wrap" id="dc" aria-roledescription="carousel">
-    <div class="dc-info">
-      <div class="dc-txt" aria-live="polite"><p class="dc-u mono">{{ featured[0].subtitle }}</p><h3 class="dc-t">{{ featured[0].title }}</h3><p class="dc-s"></p></div>
-      <div class="dc-ctl">
-        <div class="dc-dash">{% for p in featured %}<button type="button" aria-label="{{ p.title }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>
-        <button type="button" class="dc-btn dc-prev" aria-label="Previous project">←</button><button type="button" class="dc-btn dc-next" aria-label="Next project">→</button>
-      </div>
-    </div>
-    <div class="dc-stage">
-      {% for p in featured %}<a class="dc-card" draggable="false" data-kind="{{ p.kind }}" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" data-title="{{ p.title }}" data-sub="{{ p.subtitle }}" data-page="{{ p.url | relative_url }}" data-sum="{% if p.summary and p.summary != "" %}{{ p.summary | escape }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 22 | escape }}{% endif %}"
-         href="{{ p.url | relative_url }}"><img src="{% if p.card_image and p.card_image != "" %}{{ p.card_image | relative_url }}{% else %}{{ p.cover | relative_url }}{% endif %}" alt="{{ p.title }}" loading="lazy" decoding="async" draggable="false">{% if p.kind == 'film' %}<span class="dc-play" aria-hidden="true">▶</span>{% endif %}</a>{% endfor %}
-    </div>
+{% assign works = featured | slice: 0, 4 %}{% if works.size > 0 %}
+<section class="sec g wk" id="selected" aria-label="Works">
+  <!-- client round 2B (slide 35): Works in place of the Selected work carousel, after his reference: the first four featured
+       projects; hovering one shows its type, title and line beside the title (on touch screens, which have no hover, the
+       type and title sit on the picture instead) -->
+  <div class="head"><h2>Works</h2></div>
+  <div class="wk-info" id="wki" aria-hidden="true"><div class="wk-g"><span class="wk-lab">Project</span><span class="wk-l"><span class="tl-u"></span><span class="tl-t"></span></span></div><div class="wk-g"><span class="wk-lab">About</span><span class="wk-l tl-s"></span></div></div>
+  <div class="tiles" id="tiles">
+    {% for p in works %}<a class="tile" data-kind="{{ p.kind }}" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" href="{{ p.url | relative_url }}" aria-label="{{ p.title }}"><span class="tl-img"><img src="{% if p.card_image and p.card_image != "" %}{{ p.card_image | relative_url }}{% else %}{{ p.cover | relative_url }}{% endif %}" alt="" loading="lazy" decoding="async"></span><span class="tl-tx"><span class="tl-u">{{ p.subtitle }}</span><span class="tl-t">{{ p.title }}</span><span class="tl-s">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 22 }}{% endif %}</span></span></a>{% endfor %}
   </div>
 </section>
 {% endif %}
