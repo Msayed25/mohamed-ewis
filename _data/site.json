@@ -11,7 +11,7 @@
   "portrait_cutout": "/images/site/portrait-cutout.webp",
   "landing_bio": "Mohamed, an experienced Art Director and Visual Artist with a degree in Mass Communication, he has collaborated with top-tier Art and Creative Directors on diverse projects for clients such as Mini, Subaru, Pepsi, Etisalat and Google. Mohamed excels in crafting ideas, Art directions and Design , showcasing a blend of expressive and bold concepts through mixed multimedia techniques.",
   "about_line": "I turn ideas into visual worlds across campaigns, brands, films and experiences.",
-  "about_text": "I’m a Creative and Art Director with a curiosity for people, places, and the stories that connect them. My journey started with communication before finding its way into design, photography, and filmmaking. Somewhere along the way, I realized that creativity was never about sticking to one medium, but about finding different ways to tell a story and make people feel something.\n\nA big part of my inspiration comes from outside the creative industry. Traveling, discovering different cultures, meeting people, and observing the little details of everyday life have always shaped the way I see things. Photography taught me to notice, filmmaking taught me to tell stories, and design gave me a way to bring those observations into ideas.\n\nToday, I work across brands, campaigns, films, and experiences, sometimes independently and sometimes bringing together teams of talented creatives. What keeps me excited is the same curiosity that got me started: discovering new perspectives, exploring unfamiliar territories, and turning ideas into something people can connect with.",
+  "about_text": "I’m a Creative and Art Director working across brands, campaigns, films and experiences.\n\nCuriosity for people, places, and the stories that connect them. My journey started with studying media before finding its way into design, photography, and filmmaking.\n\nA big part of my inspiration comes from outside the creative industry. Traveling, discovering different cultures, meeting people, and observing the little details of everyday life.",
   "about_photos": [
     "/images/site/portrait-landing.jpg",
     "/images/projects/sacha-jafri/cover.jpg",
@@ -25,22 +25,22 @@
   "services": [
     {
       "title": "Creative Direction",
-      "text": "Concepts · Campaigns · Creative strategy · Storytelling · Visual worlds",
+      "text": "Strategy · Concept Development · Campaigns · Brand Experiences",
       "image": ""
     },
     {
       "title": "Art Direction",
-      "text": "Design · Photography · Film · Brand identity · Content direction",
+      "text": "Visual Identity · Design · Typography · Visual Systems",
       "image": ""
     },
     {
-      "title": "Film & Content",
-      "text": "Treatments · Film direction · Photography · Social content · Visual storytelling",
+      "title": "Production",
+      "text": "Photography · Filmmaking · Animation · Post-production",
       "image": ""
     },
     {
       "title": "Creative Teams",
-      "text": "Team building · Creative sourcing · Production oversight · Specialist collaborators · End-to-end delivery",
+      "text": "Talent Sourcing · Team Building · Project Management · Creative Supervision",
       "image": ""
     }
   ],
