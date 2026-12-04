@@ -661,7 +661,7 @@
         absolutize(file, url);
         if (!opened) returnFocus = document.activeElement;
         view.innerHTML = ''; view.appendChild(document.importNode(file, true));
-        view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true);
+        view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true); csReveal(view);
         /* once the project fully covers the screen, stop drawing the page behind it (it is hidden anyway) */
         clearTimeout(stillT); stillT = setTimeout(function () { if (!view.hidden) root.classList.add('view-still'); }, reduce ? 0 : 600);
         if (!reduce && !fromNav) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
@@ -847,6 +847,19 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); } });
   }
+
+  /* case studies: each block fades and rises into place as it scrolls in, images unveil from the top and the full-width strip
+     wipes in from the left, the big headline slides up out of a mask. Desktop only (phones keep everything simply there) */
+  function csReveal(scope) {
+    if (reduce || touchUI || !('IntersectionObserver' in window)) return;
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cs-in'); o.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
+      el.classList.add('cs-rv'); o.observe(el);
+    });
+  }
+  if ($('.proj .cs-head')) csReveal(document);
 
   /* moving between pages: browsers with cross-page view transitions animate it from site.css; the others get a short
      fade-out here before the next page loads */
