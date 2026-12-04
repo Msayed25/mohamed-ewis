@@ -2,6 +2,8 @@
   "name": "Mohamed Ewis",
   "short_name": "EWIS",
   "title": "Creative/Art Director",
+  "greeting": "Hello, I’m",
+  "tagline": "Brands. Campaigns. Films. Experiences.\nJust me, or me and a crew.",
   "location": "Dubai, UAE",
   "timezone_offset": 4,
   "timezone_label": "GST",
@@ -45,13 +47,6 @@
     }
   ],
   "hide_films": true,
-  "disciplines": [
-    "Creative Direction",
-    "Art Direction",
-    "Film",
-    "Photography",
-    "Brand Worlds"
-  ],
   "headline": "Pepsi, Google, Nike and Mini already called. Your move.",
   "bio": "Art director and visual artist. He finds one big idea, then makes it loud through photography, film, collage, AR and design.",
   "clients": [

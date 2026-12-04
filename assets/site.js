@@ -128,7 +128,7 @@
   var landing = $('.landing'), stage = landing && $('.stage', landing);
   if (landing && stage && !reduce) {
     landing.classList.add('pinned');
-    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing);
+    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lGrid = $('.lgrid', landing);
     var lerp = function (a, b, t) { return a + (b - a) * t; };
     var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
     var easeIO = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
@@ -139,13 +139,22 @@
       landing.style.setProperty('--gx', g + 'px');
       lName.style.transform = 'none';
       var nw = lName.offsetWidth, nh = lName.offsetHeight, lowH = lLow ? lLow.offsetHeight : 0, lowB = lLow ? parseFloat(getComputedStyle(lLow).bottom) : 24;
-      var big = (W - 2 * g) * 0.98 / nw, small = (phone ? Math.min(170, W * 0.45) : Math.min(280, W * 0.2)) / nw;
+      /* the opening sits on a grid: four columns on desktop (the name spans two, the photo sits in the last), two on phones */
+      var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0, lowTop = H - lowB - lowH;
+      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.36 : 0.5)) / nh), small = (phone ? Math.min(170, W * 0.45) : Math.min(280, W * 0.2)) / nw;
       var bigH = nh * big, smallH = nh * small, top1 = phone ? 18 : 26;
-      /* portrait: small above the disciplines at the start, big on the right at the end */
-      var aw = phone ? Math.min(W * 0.42, 220) : Math.min(W * 0.16, 260, (H - bigH - lowH - 120) / 1.25);
+      /* portrait: on desktop in the last column, its caption ending level with the tagline; on phones above the tagline */
+      var aw = phone ? Math.min(W * 0.42, 220) : Math.min(cw * 0.8, 260, (H - 120) * 0.42 / 1.25);
       aw = Math.max(aw, phone ? 120 : 140);
-      var ay = H - lowB - lowH - 44 - aw * 1.25;
-      var top0 = Math.max(phone ? 24 : 30, Math.min(H * 0.12, ay - bigH - 24));
+      var ay = phone ? lowTop - 44 - aw * 1.25 : H - lowB - roleH - aw * 1.25;
+      var top0 = Math.max(phone ? 24 : 30, Math.min(H * 0.16, (phone ? ay : lowTop) - bigH - 40));
+      /* grid lines: column edges from the top of the name to the tagline, rows under the first line and under the name */
+      if (lGrid) {
+        var gl = '', gy0 = top0 - 24, gy1 = H - lowB + 10;
+        for (var ci = 0; ci <= cols; ci++) gl += '<i class="v" style="left:' + (g + ci * cw).toFixed(1) + 'px;top:' + gy0.toFixed(1) + 'px;height:' + (gy1 - gy0).toFixed(1) + 'px"></i>';
+        [top0 + bigH / 3, top0 + bigH + 14].forEach(function (y) { gl += '<i class="h" style="left:' + g + 'px;width:' + (W - 2 * g).toFixed(1) + 'px;top:' + y.toFixed(1) + 'px"></i>'; });
+        lGrid.innerHTML = gl;
+      }
       var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.min(W * 0.32, 540, (H - 90) / 1.25);
       var bioTop = phone ? top1 + smallH + 22 : Math.max(top1 + smallH + 40, H * 0.3);
       if (lBio) lBio.style.maxWidth = (phone ? W - 2 * g : Math.min(560, W - bw - 3 * g - 40)) + 'px';
@@ -174,7 +183,7 @@
         pic: 'translate3d(' + (L.bw - w).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
         role: 'translate3d(0,' + (y + h + 8).toFixed(1) + 'px,0)',
         bioO: bv.toFixed(3), bio: 'translate3d(0,' + (Math.max(L.bioTop, ny + L.nh * s + 18) + (1 - bv) * 20).toFixed(1) + 'px,0)',
-        low: clamp01(1 - p / 0.25).toFixed(3)
+        low: clamp01(1 - p / 0.25).toFixed(3), grid: clamp01(1 - p / 0.3).toFixed(3)
       };
     };
     /* phones and tablets with scroll-linked CSS animations (Safari 26+, Chrome): the browser itself moves the name and
@@ -184,16 +193,16 @@
     var sdaCss = null, sdaN = 0;
     var buildSda = function () {
       measure(); sdaN++;
-      var k = { n: '', p: '', r: '', b: '', l: '' };
+      var k = { n: '', p: '', r: '', b: '', l: '', g: '' };
       for (var i = 0; i <= 24; i++) {
         var o = pose(easeIO(i / 24)), at = (i / 24 * 100).toFixed(3) + '%';
         k.n += at + '{transform:' + o.name + '}'; k.p += at + '{transform:' + o.pic + '}'; k.r += at + '{transform:' + o.role + '}';
-        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + '}';
+        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + '}'; k.g += at + '{opacity:' + o.grid + '}';
       }
       var a = function (id) { return 'animation:ewis-' + id + sdaN + ' auto linear both;animation-timeline:scroll(root);animation-range:' + L.start.toFixed(1) + 'px ' + (L.start + L.run).toFixed(1) + 'px}'; };
       if (!sdaCss) { sdaCss = document.createElement('style'); document.head.appendChild(sdaCss); }
-      sdaCss.textContent = '@keyframes ewis-n' + sdaN + '{' + k.n + '}@keyframes ewis-p' + sdaN + '{' + k.p + '}@keyframes ewis-r' + sdaN + '{' + k.r + '}@keyframes ewis-b' + sdaN + '{' + k.b + '}@keyframes ewis-l' + sdaN + '{' + k.l + '}' +
-        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l');
+      sdaCss.textContent = '@keyframes ewis-n' + sdaN + '{' + k.n + '}@keyframes ewis-p' + sdaN + '{' + k.p + '}@keyframes ewis-r' + sdaN + '{' + k.r + '}@keyframes ewis-b' + sdaN + '{' + k.b + '}@keyframes ewis-l' + sdaN + '{' + k.l + '}@keyframes ewis-g' + sdaN + '{' + k.g + '}' +
+        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l') + '.landing.sda .lgrid{' + a('g');
       landing.classList.add('sda');
     };
     var lastP = -1;
@@ -206,6 +215,7 @@
       if (lRole) lRole.style.transform = o.role;
       if (lBio) { lBio.style.opacity = o.bioO; lBio.style.transform = o.bio; }
       if (lLow && landing.classList.contains('ready')) lLow.style.opacity = o.low;
+      if (lGrid) lGrid.style.opacity = o.grid;
     };
     var landReq = function () { if (!landBusy) { landBusy = true; requestAnimationFrame(landFrame); } };
     if (sda) {
