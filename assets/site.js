@@ -665,7 +665,7 @@
         /* once the project fully covers the screen, stop drawing the page behind it (it is hidden anyway) */
         clearTimeout(stillT); stillT = setTimeout(function () { if (!view.hidden) root.classList.add('view-still'); }, reduce ? 0 : 600);
         if (!reduce && !fromNav) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
-        var t = $('.ptitle', view); document.title = (t ? t.textContent + ' · ' : '') + 'Mohamed Ewis';
+        var t = $('.ptitle', view); document.title = doc.title || ((t ? t.textContent + ' · ' : '') + 'Mohamed Ewis');
         var bar = $('.progress', view); view.onscroll = function () { progress(view, bar); };
         var close = $('.cb-close', view); if (close) close.focus({ preventScroll: true });
         var slug = file.getAttribute('data-slug');

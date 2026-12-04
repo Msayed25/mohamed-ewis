@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@75,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Permanent+Marker&text=EWISewis&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script>try{var t=localStorage.getItem('ewis-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -39,6 +39,26 @@
   </header>
 
   <article class="proj">
+{% assign nsec = p.sections | size %}{% if nsec > 0 %}
+    {% comment %} case-study layout (client round 3, Dec 2026): his Illustrator page, rebuilt section by section {% endcomment %}
+    <section class="cs-head g">
+      <div class="cs-logo">{% if p.logo and p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{{ p.client | default: p.title }} logo">{% endif %}</div>
+      <div class="cs-id">
+        <h1 class="cs-title">{{ p.case_title | default: p.title }}</h1>
+        <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>
+      </div>
+    </section>
+    {% if p.intro and p.intro != "" %}<p class="cs-intro g">{{ p.intro }}</p>{% endif %}
+    {% for b in p.sections %}
+    {% case b.type %}
+    {% when "image" %}<figure class="cs-img{% if b.full %} cs-full{% else %} g{% endif %}"><img src="{{ b.image | relative_url }}" alt="{{ b.alt | default: p.title }}" loading="lazy" decoding="async"></figure>
+    {% when "text" %}<div class="cs-text g">{{ b.text | markdownify }}</div>
+    {% when "headline" %}{% assign hl = b.text | size %}<div class="cs-hl g cs-{{ b.size | default: 'fill' }}"><h2 style="--n:{{ hl }}">{{ b.text }}</h2>{% if b.sub and b.sub != "" %}<p>{{ b.sub }}</p>{% endif %}</div>
+    {% when "pair" %}<div class="cs-pair g"><figure><img src="{{ b.image | relative_url }}" alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}</figure><figure><img src="{{ b.image_2 | relative_url }}" alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text_2 and b.text_2 != "" %}<figcaption>{{ b.text_2 }}</figcaption>{% endif %}</figure></div>
+    {% when "split" %}<div class="cs-split g{% if b.small %} cs-small{% endif %}"><div class="cs-st">{% if b.heading and b.heading != "" %}<h2>{{ b.heading }}</h2>{% endif %}{{ b.text | markdownify }}</div><figure>{% if b.caption and b.caption != "" %}<figcaption>{{ b.caption }}</figcaption>{% endif %}<img src="{{ b.image | relative_url }}" alt="{{ b.caption | default: b.heading | default: p.title }}" loading="lazy" decoding="async"></figure></div>
+    {% endcase %}
+    {% endfor %}
+{% else %}
     <section class="phero">
       <img src="{{ p.cover | relative_url }}" alt="{{ p.title }}">
     </section>
@@ -66,6 +86,8 @@
       {% for g in p.gallery %}<figure><img src="{{ g | relative_url }}" alt="{{ p.title }}, image {{ forloop.index }}" loading="lazy" decoding="async"><figcaption class="mono">{{ p.title }} · {{ forloop.index }}/{{ p.gallery.size }}</figcaption></figure>{% endfor %}
     </section>
     {% endif %}
+
+{% endif %}
 
     <nav class="pnext g" aria-label="Leave this project">
       <a href="{{ '/' | relative_url }}#top" data-close data-go><i>←</i> Back home</a>

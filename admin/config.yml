@@ -64,6 +64,61 @@ collections:
       - { name: link_label, label: Link name, widget: string, required: false, hint: "Shown on the button, e.g. thesconcept.com" }
       - { name: gallery, label: Gallery images, widget: list, required: false, field: { name: image, label: Image, widget: image } }
       - { name: body, label: Story, widget: markdown, required: false, hint: "The text on the project page. Bold a word at the start of a paragraph to make a small heading." }
+      # Case-study layout (Gold's Gym, Nike): when "Page sections" has at least one section, the project page is built from
+      # the fields below instead of the cover photo, story and gallery above.
+      - { name: case_title, label: "Case study: page heading", widget: string, required: false, hint: "Big heading at the top of the page, e.g. MOVE THE CITY. The project name is used if empty." }
+      - { name: client, label: "Case study: client", widget: string, required: false }
+      - { name: discipline, label: "Case study: discipline", widget: string, required: false, hint: "e.g. Art Direction / Design" }
+      - { name: year, label: "Case study: year", widget: string, required: false }
+      - { name: logo, label: "Case study: client logo (black on transparent PNG; it turns white in dark mode)", widget: image, required: false }
+      - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
+      - name: sections
+        label: "Case study: page sections (top to bottom)"
+        label_singular: Section
+        widget: list
+        required: false
+        types:
+          - label: Image
+            name: image
+            widget: object
+            summary: "Image · {{fields.image}}"
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: alt, label: Description (for screen readers), widget: string, required: false }
+              - { name: full, label: Edge to edge (no side margins), widget: boolean, default: false, required: false }
+          - label: Text
+            name: text
+            widget: object
+            summary: "Text · {{fields.text}}"
+            fields:
+              - { name: text, label: Text, widget: text }
+          - label: Big headline
+            name: headline
+            widget: object
+            summary: "Headline · {{fields.text}}"
+            fields:
+              - { name: text, label: Headline, widget: string }
+              - { name: size, label: Size, widget: select, default: fill, options: [ { label: "Fills the width", value: fill }, { label: "Large, centred", value: large } ] }
+              - { name: sub, label: Line under it (optional), widget: string, required: false }
+          - label: Two images with captions
+            name: pair
+            widget: object
+            summary: "Two images"
+            fields:
+              - { name: image, label: Left image, widget: image }
+              - { name: text, label: Left caption, widget: text, required: false }
+              - { name: image_2, label: Right image, widget: image }
+              - { name: text_2, label: Right caption, widget: text, required: false }
+          - label: Text beside an image
+            name: split
+            widget: object
+            summary: "Text + image · {{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading (optional), widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Image, widget: image }
+              - { name: caption, label: Small label above the image (optional), widget: string, required: false }
+              - { name: small, label: Small image (e.g. a colour palette), widget: boolean, default: false, required: false }
 
   - name: site
     label: Site settings

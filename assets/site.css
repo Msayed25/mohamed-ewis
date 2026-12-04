@@ -267,6 +267,55 @@ h1.line{font-weight:400}
 @media (max-width:760px){.spec{grid-template-columns:1fr}.cb-id{order:3;width:100%}.phero{height:56vh;min-height:300px}}
 @media (min-width:761px) and (max-width:1100px){.spec{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.sp-role{grid-column:2}}
 
+/* ---------- case-study layout (client round 3, Dec 2026): his Illustrator pages (1280 wide) rebuilt as sections. Widths below are
+   his, measured on the 1280 artboard; text is justified like his. Used when a project has "sections" (Gold's Gym, Nike). ---------- */
+.proj{--gp:clamp(16px,3.5vw,44px);--cs-fs:clamp(15px,1.42vw,19px)}
+.cs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.08fr);border-bottom:1px solid var(--ink)}
+.cs-logo{display:grid;place-items:center;border-right:1px solid var(--ink);padding:clamp(28px,4vw,52px) 12px}
+.cs-logo img{display:block;width:auto;height:auto;max-height:clamp(52px,11.7vw,150px);max-width:min(85%,clamp(84px,11.7vw,150px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs-logo img{filter:invert(1)}}
+:root[data-theme="dark"] .cs-logo img{filter:invert(1)}
+.cs-id{display:grid;align-content:center;gap:clamp(8px,1vw,12px);padding:clamp(24px,4vw,52px) 0 clamp(24px,4vw,52px) clamp(18px,4.6vw,60px);min-width:0}
+.cs-title,.cs-hl h2,.cs-st h2{margin:0;font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;line-height:.92;letter-spacing:-.012em;overflow-wrap:anywhere}
+.cs-title{font-size:clamp(24px,3.75vw,48px)}
+.cs-meta{margin:0;display:grid;gap:2px;font-size:clamp(12px,1.1vw,14px);line-height:1.4}
+.cs-meta div{display:flex;flex-wrap:wrap;gap:0 .35em}
+.cs-meta dt{font-weight:700}
+.cs-meta dd{margin:0}
+.cs-intro{max-width:calc(40em + 2 * var(--gp));margin:clamp(44px,7vw,96px) auto;text-align:center;color:var(--soft);font-size:clamp(13px,1.05vw,14px);line-height:1.5;text-wrap:balance}
+.cs-img,.cs-text,.cs-pair,.cs-hl,.cs-split{--cs-w:1034px;max-width:calc(var(--cs-w) + 2 * var(--gp));margin:clamp(48px,8vw,110px) auto}
+.cs-intro+.cs-img{--cs-w:1140px}
+.cs-img{margin-block:clamp(40px,6vw,80px)}
+.cs-img img,.cs-pair img,.cs-split img{display:block;width:100%;height:auto}
+.cs-full{max-width:none;margin-bottom:0}
+.cs-text{--cs-w:490px}
+.cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}
+.cs-text p,.cs-st p{margin:0 0 .8em}
+.cs-text p:last-child,.cs-st p:last-child{margin-bottom:0}
+.cs-pair{display:grid;grid-template-columns:repeat(2,minmax(0,377px));justify-content:space-between;gap:clamp(28px,5vw,64px)}
+.cs-pair figure,.cs-split figure{margin:0}
+.cs-pair figcaption{margin-top:clamp(20px,3vw,40px)}
+.cs-hl{container-type:inline-size;margin-block:clamp(36px,5vw,64px) clamp(28px,3vw,40px)}
+.cs-hl+.cs-img{margin-top:0}
+/* "fills the width": the size follows the number of letters (--n) so the line spans the column like his */
+.cs-fill{overflow:hidden}
+.cs-fill h2{font-size:calc(100cqi * 2 / var(--n));white-space:nowrap}
+.cs-large{text-align:center;margin-block:clamp(56px,8vw,110px)}
+.cs-large h2{font-size:clamp(32px,4.7vw,60px)}
+.cs-hl p{margin:clamp(16px,2.4vw,32px) auto 0;max-width:46em;text-align:center}
+.cs-split{--cs-w:1134px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,490px);justify-content:space-between;align-items:center;gap:clamp(28px,5vw,64px)}
+.cs-st h2{font-size:clamp(30px,3.9vw,50px);margin-bottom:clamp(18px,2.6vw,34px);text-align:left}
+.cs-small{--cs-w:1054px;grid-template-columns:minmax(0,350px) minmax(0,345px)}
+.cs-split figcaption{font-size:12px;font-weight:500;margin-bottom:10px}
+@media (max-width:760px){
+  .cs-head{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
+  .cs-pair,.cs-split,.cs-small{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  .cs-pair figure+figure{margin-top:clamp(20px,6vw,36px)}
+  .cs-split figure{max-width:420px;width:100%;justify-self:center}
+  .cs-small figure{max-width:345px}
+  .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{text-align:left;hyphens:manual}
+}
+
 /* project opened from the home page: same tab, slides up over the home page, starts at the top */
 .view{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);-webkit-overflow-scrolling:touch;will-change:opacity,transform}
 /* while a project fully covers the screen, the page behind it is not drawn (site.js adds .view-still after the opening wipe) */
