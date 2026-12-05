@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.wk-info.play .wk-lab,.wk-info.play .tl-u,.wk-info.play .tl-t,.wk-info.play .tl-s>span{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.8vw,12px)}
 .tile{position:relative;display:block;text-decoration:none;color:var(--ink);min-width:0}
-.tl-img{display:block;overflow:hidden;background:var(--wash);aspect-ratio:4/5}
+.tl-img{display:block;overflow:hidden;background:var(--wash);aspect-ratio:1}
 .tl-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .35s ease}
 .tile:hover .tl-img img,.tile:focus-visible .tl-img img{transform:scale(1.04)}
 .tiles:hover .tile:not(:hover) .tl-img img{opacity:.55}
@@ -595,8 +595,8 @@ body > section{position:relative;z-index:1;background:var(--paper)}
 .landing{z-index:0}
 .rise-r{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.9,.2,1),transform 1s cubic-bezier(.2,.9,.2,1)}
 .rise-r.in{opacity:1;transform:none}
-h2.rise-h{clip-path:inset(0 0 100% 0);transform:translateY(30%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.9,.2,1)}
-h2.rise-h.in{clip-path:inset(0 0 -10% 0);transform:none}
+h2.rise-h{clip-path:inset(0 -.25em 100% -.25em);transform:translateY(30%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.9,.2,1)}
+h2.rise-h.in{clip-path:inset(-.1em -.25em -10% -.25em);transform:none}
 @media (prefers-reduced-motion:reduce){.rise-r,h2.rise-h{opacity:1;transform:none;clip-path:none;transition:none}}
 
 /* ---------- personal: focus carousel (deck slide 11, after Framer's Focus Carousel Pro). Sizes, colour, blur and fade are set per frame
@@ -623,21 +623,21 @@ html.sbar-on::-webkit-scrollbar{display:none}
 html.view-open .sbar{display:none}
 
 /* ---------- About (client feedback round 2, slide 24): a row of round black-and-white photos, then his line and his text ---------- */
-.ab-ph{list-style:none;margin:0 0 clamp(36px,5vw,72px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,300px));gap:clamp(12px,2vw,28px)}
-.ab-ph li{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--wash)}
-.ab-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:transform .7s cubic-bezier(.2,.9,.2,1)}
-.ab-ph li:hover img{transform:scale(1.06)}
+.ab-top{flex-wrap:nowrap;align-items:flex-start;margin-bottom:clamp(28px,4vw,60px)}
+.ab .ab-top h1{font-size:clamp(84px,24.5vw,560px)}
+.ab-me{flex:none;width:clamp(64px,13vw,300px);aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);background:var(--wash);margin-top:.6vw}
 .ab-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start;border-top:1px solid var(--hair);padding-top:clamp(22px,3vw,36px)}
 .ab-line{margin:0;font:200 clamp(30px,4.2vw,68px)/.9 var(--body);letter-spacing:-.08em;text-transform:uppercase;text-wrap:balance}
 .ab-text{margin:0;font:400 clamp(15px,1.15vw,18px)/1.55 var(--body);text-wrap:pretty}
 /* client round 2B (slide 34): the About and Services titles in a heavy condensed grotesk, normal case, tight
    (his mock uses Founders Grotesk Condensed Bold, a paid font; Archivo Condensed Black is the free stand-in) */
-.ab .head h1,.svc-head h2,.wk .head h2{font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;letter-spacing:-.05em;text-transform:none;line-height:.86}
+/* every section title in the same heavy condensed face as Services and Works (slide 34) */
+.head h1,.head h2,.svc-head h2{font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;letter-spacing:-.05em;text-transform:none;line-height:.86}
 .ab-text p{margin:0}
 .ab-text p+p{margin-top:.9em}
 .talk-list{padding-top:clamp(56px,8vw,110px)}
 .talk-list .contacts{margin-top:0}
-@media (max-width:760px){.ab-ph{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ab-body{grid-template-columns:minmax(0,1fr)}}
 
 /* moving between pages (home <-> About): the old page lifts away and fades, the new one rises in; the top bar stays put.
    Browsers without cross-page transitions get a short fade-out from site.js instead. */

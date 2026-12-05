@@ -6,8 +6,8 @@ contact: list
 ---
 {% assign s = site.data.site %}
 <section class="sec g ab" id="about">
-  <div class="head"><h1>About</h1></div>
-  {% if s.about_photos.size > 0 %}<ul class="ab-ph" aria-hidden="true">{% for ph in s.about_photos %}<li><img src="{{ ph | relative_url }}" alt="" decoding="async"></li>{% endfor %}</ul>{% endif %}
+  <!-- client round 2B (slide 34): a huge 'About' with his portrait (the first About photo) small on the right -->
+  <div class="head ab-top"><h1>About</h1>{% if s.about_photos.size > 0 %}<img class="ab-me" src="{{ s.about_photos[0] | relative_url }}" alt="" decoding="async">{% endif %}</div>
   <div class="ab-body">
     {% if s.about_line and s.about_line != "" %}<p class="ab-line">{{ s.about_line }}</p>{% endif %}
     <div class="ab-text">{{ s.about_text | markdownify }}</div>
