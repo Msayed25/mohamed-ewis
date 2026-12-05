@@ -172,6 +172,10 @@
       /* the opening is laid out on four columns on desktop (the name spans two, the photo sits in the last), two on phones */
       var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0;
       var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = Math.min((phone ? Math.min(220, W * 0.58) : Math.min(420, W * 0.27)) / nw, (H * (phone ? 0.24 : 0.36)) / nh);
+      /* the name is set 2pt (about 2.7px) bigger than the fit above, on both screens (client) */
+      var nfs = parseFloat(getComputedStyle(lName).fontSize) || 100;
+      big *= (nfs * big + 2.67) / (nfs * big); small *= (nfs * small + 2.67) / (nfs * small);
+      if (!phone) big *= 1.1;   /* the opening name a little bigger again on wider screens (phones already fill the width) */
       var bigH = nh * big, smallH = nh * small, top1 = phone ? 18 : 26;
       /* as in his slide 33: the name near the top, the tagline just under it, the portrait in the last column level with the
          name's last line (on phones under the tagline, on the right) */

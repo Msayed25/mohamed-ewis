@@ -458,8 +458,8 @@ html.view-open,html.view-open body{overflow:hidden}
 .landing .low li+li::before{content:"/";margin-right:14px;color:var(--soft)}
 /* client round 2B (slide 33): "HELLO, I'M / MOHAMED / EWIS" in Hanken Grotesk Bold on three lines; greeting split
    left/right, surname set to the right edge; the tagline sits where the disciplines were */
-.landing h1{font:700 clamp(44px,9vw,156px)/.9 var(--body);letter-spacing:-.05em;text-transform:uppercase;width:max-content}
-.landing h1 span{display:block;padding-bottom:.02em}
+.landing h1{font:300 clamp(44px,9vw,156px)/.9 var(--body);letter-spacing:-.08em;text-transform:uppercase;width:max-content}
+.landing h1 span{display:block;padding-bottom:.02em;padding-inline:.12em;margin-inline:-.12em}  /* room so the tight last letters are not clipped by the slide-up mask */
 .landing h1 .l1 b{display:flex;justify-content:space-between;gap:.35em}
 .landing h1 .l1 i{font-style:normal}
 .landing h1 .l3{text-align:right}
@@ -643,8 +643,9 @@ html.view-open .sbar{display:none}
    (his mock uses Founders Grotesk Condensed Bold, a paid font; Archivo Condensed Black is the free stand-in) */
 /* every title in the same heavy condensed face as Services and Works (slide 34); the site uses three fonts:
    Hanken Grotesk for text, Archivo Condensed Black for titles, JetBrains Mono for small labels */
-.bar .brand,.nv .brand,.talk a.big,.film b,.lb .top b{font-weight:900;font-stretch:75%}
-.talk a.big{letter-spacing:-.03em}
+.bar .brand,.nv .brand,.film b,.lb .top b{font-weight:900;font-stretch:75%}
+/* Let's work together is set like the opening name: Hanken Grotesk Light, capitals, tight tracking (client) */
+.talk a.big{font-family:var(--body);font-weight:300;font-stretch:normal;letter-spacing:-.065em}
 .head h1,.head h2,.svc-head h2{font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;letter-spacing:-.05em;text-transform:none;line-height:.86}
 .ab-text p{margin:0}
 .ab-text p+p{margin-top:.9em}
