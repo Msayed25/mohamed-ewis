@@ -28,7 +28,7 @@ layout: default
   <div class="head"><h2>Works</h2></div>
   <div class="wk-info" id="wki" aria-hidden="true"><div class="wk-g"><span class="wk-lab">Project</span><span class="wk-l"><span class="tl-u"></span><span class="tl-t"></span></span></div><div class="wk-g"><span class="wk-lab">About</span><span class="wk-l tl-s"></span></div></div>
   <div class="tiles" id="tiles">
-    {% for p in works %}<a class="tile" data-kind="{{ p.kind }}" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" href="{{ p.url | relative_url }}" aria-label="{{ p.title }}"><span class="tl-img"><img src="{% if p.card_image and p.card_image != "" %}{{ p.card_image | relative_url }}{% else %}{{ p.cover | relative_url }}{% endif %}" alt="" loading="lazy" decoding="async"></span><span class="tl-tx"><span class="tl-u">{{ p.subtitle }}</span><span class="tl-t">{{ p.title }}</span><span class="tl-s">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 22 }}{% endif %}</span></span></a>{% endfor %}
+    {% for p in works %}<a class="tile" data-kind="{{ p.kind }}" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" href="{{ p.url | relative_url }}" aria-label="{{ p.title }}"><span class="tl-img">{% if p.card_image and p.card_image != "" %}{% assign tsrc = p.card_image %}{% else %}{% assign tsrc = p.cover %}{% endif %}<img src="{{ tsrc | relative_url }}" {% include img2x.html src=tsrc sizes="(max-width:860px) 50vw, 25vw" %} alt="" loading="lazy" decoding="async"></span><span class="tl-tx"><span class="tl-u">{{ p.subtitle }}</span><span class="tl-t">{{ p.title }}</span><span class="tl-s">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 22 }}{% endif %}</span></span></a>{% endfor %}
   </div>
 </section>
 {% endif %}
@@ -37,7 +37,7 @@ layout: default
 <section class="sec g" id="personal">
   <div class="head"><h2>Personal</h2></div>
   <div class="fc" id="fc" aria-roledescription="carousel" aria-label="Personal work">
-    <div class="fc-track">{% for ph in s.personal_images %}{% if ph.image %}{% assign src = ph.image %}{% else %}{% assign src = ph %}{% endif %}<button type="button" class="fc-it" data-title="{{ ph.title | escape }}" data-info="{{ ph.info | escape }}" aria-label="{% if ph.title %}{{ ph.title | escape }}{% else %}Photo {{ forloop.index }}{% endif %}"><img src="{{ src | relative_url }}" alt="" loading="lazy" decoding="async" draggable="false"></button>{% endfor %}</div>
+    <div class="fc-track">{% for ph in s.personal_images %}{% if ph.image %}{% assign src = ph.image %}{% else %}{% assign src = ph %}{% endif %}<button type="button" class="fc-it" data-title="{{ ph.title | escape }}" data-info="{{ ph.info | escape }}" aria-label="{% if ph.title %}{{ ph.title | escape }}{% else %}Photo {{ forloop.index }}{% endif %}"><img src="{{ src | relative_url }}" {% include img2x.html src=src sizes="(max-width:860px) 45vw, 240px" %} alt="" loading="lazy" decoding="async" draggable="false"></button>{% endfor %}</div>
     <div class="fc-cap" aria-live="polite"><b class="fc-t"></b><span class="fc-i mono"></span></div>
   </div>
 </section>
@@ -62,7 +62,7 @@ layout: default
     {% if p.kind == 'link' %}{% assign rk = 'case' %}{% else %}{% assign rk = p.kind %}{% endif %}<a class="row" style="--c:var(--c-{{ p.category }})" data-cat="{{ p.category }}" data-kind="{{ rk }}" data-img="{{ p.cover | relative_url }}" data-title="{{ p.title }}" data-sub="{{ p.subtitle }}" data-page="{{ p.url | relative_url }}"
        href="{{ p.url | relative_url }}">
       <span class="id mono">{{ catlabel | slice: 0 }}—{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="nm">{{ p.title }}</span><span class="sub">{{ p.subtitle }}</span><span class="sub mono">{{ catlabel }}</span><span class="act">{% include kind.html kind=rk %}</span>
-    <span class="peek" aria-hidden="true"><span class="pk-in"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy" decoding="async"><span class="pk-t">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 26 }}{% endif %}</span></span></span>
+    <span class="peek" aria-hidden="true"><span class="pk-in"><img src="{{ p.cover | relative_url }}" {% include img2x.html src=p.cover sizes="400px" %} alt="" loading="lazy" decoding="async"><span class="pk-t">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 26 }}{% endif %}</span></span></span>
     </a>{% endfor %}
   </div>
 </section>
@@ -73,7 +73,7 @@ layout: default
   <div class="films">
     {% for p in films %}
     <a class="film rv" href="{{ p.url | relative_url }}" data-kind="film" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" data-title="{{ p.title }}" data-sub="{{ p.subtitle }}" data-page="{{ p.url | relative_url }}">
-      <div class="fr"><img src="{{ p.cover | relative_url }}" alt="{{ p.title }}" loading="lazy" decoding="async"><span class="rec mono"><i></i>{% if p.video != "" %}Film{% else %}Stills{% endif %}</span><span class="play" aria-hidden="true">▶</span></div>
+      <div class="fr"><img src="{{ p.cover | relative_url }}" {% include img2x.html src=p.cover sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async"><span class="rec mono"><i></i>{% if p.video != "" %}Film{% else %}Stills{% endif %}</span><span class="play" aria-hidden="true">▶</span></div>
       <b>{{ p.title }}</b><small class="mono">{{ p.subtitle }}</small>
     </a>
     {% endfor %}
