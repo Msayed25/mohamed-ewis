@@ -623,7 +623,8 @@
   function embed(url) {
     if (!url) return '';
     var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
-    if (m) return '<iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Film"></iframe>';
+    var t = url.match(/[?&#](?:t|start)=(\d+)s?(?:&|$)/);   /* a link copied "at current time" (…&t=39) starts there */
+    if (m) return '<iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0' + (t ? '&start=' + t[1] : '') + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Film"></iframe>';
     m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if (m) return '<iframe src="https://player.vimeo.com/video/' + m[1] + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Film"></iframe>';
     return '<video src="' + url.replace(/"/g, '&quot;') + '" controls autoplay playsinline></video>';

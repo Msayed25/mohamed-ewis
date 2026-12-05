@@ -97,7 +97,7 @@ collections:
             widget: object
             summary: "Video · {{fields.video}}"
             fields:
-              - { name: video, label: "Video link (YouTube or Vimeo)", widget: string, hint: "The section is hidden until a link is pasted here." }
+              - { name: video, label: "Video link (YouTube or Vimeo)", widget: string, hint: "The section is hidden until a link is pasted here. To start at a moment, add &t= and the seconds, e.g. …watch?v=PK-Uj7QQHVs&t=39" }
               - { name: poster, label: "Picture shown before it plays (optional; the cover is used if empty)", widget: image, required: false }
           - label: Text
             name: text

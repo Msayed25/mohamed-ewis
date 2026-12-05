@@ -7,7 +7,8 @@ summary: "Art direction, 3D direction and visual development for STEM Racing Sau
 order: 6
 cover: /images/projects/stem-racing-ksa/cover.jpg
 cover_line: ""
-featured: false
+featured: true
+card_image: /images/projects/stem-racing-ksa/card.jpg
 tags:
   - "Art direction"
   - "3D"
@@ -27,7 +28,7 @@ dark_body: true
 intro: "Art direction, 3D direction, and visual development for STEM Racing Saudi Arabia, translating the speed, energy, and precision of motorsport into an immersive event experience across spatial, digital, and branded touchpoints."
 sections:
   - type: video
-    video: "https://www.youtube.com/watch?v=PK-Uj7QQHVs"
+    video: "https://www.youtube.com/watch?v=PK-Uj7QQHVs&t=39"
     poster: /images/projects/stem-racing-ksa/video-poster.jpg
   - type: image
     image: /images/projects/stem-racing-ksa/billboard.jpg
