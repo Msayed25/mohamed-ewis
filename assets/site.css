@@ -381,6 +381,7 @@ h1.line{font-weight:400}
 /* ...and the pictures take turns so no two in a row arrive the same way:
    v1 slides in from the right as it is uncovered right to left; v2 opens from the middle like curtains while it settles from a zoom;
    v3 rises and is uncovered from the bottom up (v0 is the base: rises and grows, uncovered left to right) */
+.cs-m-risewipe{overflow-x:clip}   /* the picture waiting to slide in from the right must not widen the page */
 .cs-m-risewipe .cs-v1{transform:translateX(120px) scale(.9);transform-origin:100% 50%}
 .cs-m-risewipe .cs-v1 img{clip-path:inset(0 0 0 100%)}
 .cs-m-risewipe .cs-v2{transform:scale(.92);transform-origin:50% 50%}
