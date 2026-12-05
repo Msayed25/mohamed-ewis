@@ -48,6 +48,7 @@
         <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.team and p.team != "" %}<div><dt>Project Team:</dt><dd>{{ p.team }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>
       </div>
     </section>
+    <div class="cs-body{% if p.dark_body %} cs-body-dark{% endif %}">
     {% if p.intro and p.intro != "" %}<p class="cs-intro g">{{ p.intro }}</p>{% endif %}
     {% for b in p.sections %}
     {% case b.type %}
@@ -56,8 +57,10 @@
     {% when "headline" %}{% assign hl = b.text | size %}<div class="cs-hl g cs-{{ b.size | default: 'fill' }}"><h2 style="--n:{{ hl }}">{{ b.text }}</h2>{% if b.sub and b.sub != "" %}<p>{{ b.sub }}</p>{% endif %}</div>
     {% when "pair" %}<div class="cs-pair g"><figure><img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}</figure><figure><img src="{{ b.image_2 | relative_url }}" {% include img2x.html src=b.image_2 sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text_2 and b.text_2 != "" %}<figcaption>{{ b.text_2 }}</figcaption>{% endif %}</figure></div>
     {% when "split" %}<div class="cs-split g{% if b.small %} cs-small{% endif %}"><div class="cs-st">{% if b.heading and b.heading != "" %}<h2>{{ b.heading }}</h2>{% endif %}{{ b.text | markdownify }}</div><figure>{% if b.caption and b.caption != "" %}<figcaption>{{ b.caption }}</figcaption>{% endif %}<img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image sizes="(max-width:860px) 100vw, 60vw" %} alt="{{ b.caption | default: b.heading | default: p.title }}" loading="lazy" decoding="async"></figure></div>
+    {% when "video" %}{% if b.video and b.video != "" %}{% if b.poster and b.poster != "" %}{% assign vp = b.poster %}{% else %}{% assign vp = p.cover %}{% endif %}<div class="cs-video g"><div class="player" data-video="{{ b.video | relative_url }}" data-title="{{ p.title }}"><button class="playbig" type="button" style="background-image:url('{{ vp | relative_url }}')"><span>▶</span><em class="mono">Play with sound</em></button></div></div>{% endif %}
     {% endcase %}
     {% endfor %}
+    </div>
 {% else %}
     <section class="phero">
       <img src="{{ p.cover | relative_url }}" {% include img2x.html src=p.cover %} alt="{{ p.title }}">

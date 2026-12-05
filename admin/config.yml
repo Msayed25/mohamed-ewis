@@ -74,6 +74,7 @@ collections:
       - { name: logo, label: "Case study: client logo (black on transparent PNG; it turns white in dark mode)", widget: image, required: false }
       - { name: logo_wide, label: "Case study: wide logo (shows the logo bigger, for logos with text beside or under them)", widget: boolean, default: false, required: false }
       - { name: logo_colour, label: "Case study: keep the logo's colours in dark mode (for colour logos)", widget: boolean, default: false, required: false }
+      - { name: dark_body, label: "Case study: black page under the heading (like his STEM Racing mockup)", widget: boolean, default: false, required: false }
       - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
       - name: sections
         label: "Case study: page sections (top to bottom)"
@@ -91,6 +92,13 @@ collections:
               - { name: full, label: Edge to edge (no side margins), widget: boolean, default: false, required: false }
               - { name: join, label: "Sits right under the image above (thin gap)", widget: boolean, default: false, required: false }
               - { name: dark, label: "On a black band (full width)", widget: boolean, default: false, required: false }
+          - label: Video
+            name: video
+            widget: object
+            summary: "Video · {{fields.video}}"
+            fields:
+              - { name: video, label: "Video link (YouTube or Vimeo)", widget: string, hint: "The section is hidden until a link is pasted here." }
+              - { name: poster, label: "Picture shown before it plays (optional; the cover is used if empty)", widget: image, required: false }
           - label: Text
             name: text
             widget: object

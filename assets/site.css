@@ -336,6 +336,12 @@ h1.line{font-weight:400}
 .cs-img.cs-join{--cs-w:1140px;margin-top:clamp(8px,1vw,14px)}
 .cs-img:has(+.cs-join){margin-bottom:0}
 .cs-img.cs-dark{--cs-w:1140px;max-width:none;background:#111;padding:clamp(48px,8vw,120px) max(var(--gp),calc((100% - 1140px) / 2));margin-bottom:0}
+/* STEM Racing (Dec 2026): a video in the page, and the whole page under the heading on black like his mockup ("dark_body") */
+.cs-video{--cs-w:1140px;max-width:calc(var(--cs-w) + 2 * var(--gp));margin:clamp(40px,6vw,80px) auto}
+.cs-video .player{margin-top:0}
+.cs-body-dark{background:#111;color:#eee;--soft:#a3a3a3;padding-block:1px clamp(48px,8vw,110px)}
+.cs-body-dark .cs-img{--cs-w:1140px}
+.cs-body-dark .cs-img:last-child{margin-bottom:0}
 .cs-logo-wide img{max-height:none;max-width:min(88%,clamp(110px,21vw,290px))}
 .cs-head .cs-logo.cs-logo-colour img{filter:none}
 .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}
@@ -586,8 +592,8 @@ html.view-open,html.view-open body{overflow:hidden}
 .row:hover .nm,.row:focus-visible .nm{color:var(--ink)}
 .row:hover .act .type,.row:focus-visible .act .type{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .peek{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.9,.2,1)}
-.pk-in{overflow:hidden;display:grid;grid-template-columns:70px 140px minmax(0,46ch);gap:14px;align-items:start;opacity:0;transition:opacity .3s}
-.pk-in img{grid-column:2;width:140px;aspect-ratio:4/3;object-fit:cover;margin-top:14px}
+.pk-in{overflow:hidden;display:grid;grid-template-columns:70px 160px minmax(0,46ch);gap:14px;align-items:start;opacity:0;transition:opacity .3s}
+.pk-in img{grid-column:2;width:160px;aspect-ratio:16/9;/* covers are 16:9 (1400 x 790): shown whole */object-fit:cover;margin-top:14px}
 .pk-t{grid-column:3;margin-top:14px;color:var(--soft);font-size:14px;line-height:1.55}
 @media (hover:hover){.row:hover .peek,.row:focus-visible .peek{grid-template-rows:1fr}.row:hover .pk-in,.row:focus-visible .pk-in{opacity:1;transition-delay:.08s}}
 @media (max-width:760px){.peek{display:none}}
