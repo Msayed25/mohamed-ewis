@@ -4,7 +4,7 @@
   --paper:#ffffff; --ink:#0e0e0e; --soft:#5e5e5b; --hair:#e2e1dd; --wash:#f3f2ef; --red:#e2231a; --green:#17a34a;
   --c-digital:#e8335a; --c-print:#1f7fe0; --c-pitch:#8f1f7a; --c-film:#0e0e0e; --c-photography:#1c7a2a; --c-branding:#f05a3c; --c-personal:#e0aa00;
   --yellow:#ffe600; --pink:#ff3d8b; --teal:#22b3a3;
-  --display:"Anton",Impact,sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace; --cond:"Antonio","Oswald",Impact,sans-serif;
+  --display:"Archivo","Hanken Grotesk",Impact,sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif; --serif:"Hanken Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --cond:"Archivo","Hanken Grotesk",Impact,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121211;--ink:#f2f1ed;--soft:#a3a29d;--hair:#2b2a28;--wash:#1b1b19;--red:#ff4335;--c-film:#f2f1ed;--c-pitch:#d35bbd;--c-photography:#3fbf55;--c-print:#4b9cff;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#121211;--ink:#f2f1ed;--soft:#a3a29d;--hair:#2b2a28;--wash:#1b1b19;--red:#ff4335;--c-film:#f2f1ed;--c-pitch:#d35bbd;--c-photography:#3fbf55;--c-print:#4b9cff;color-scheme:dark}
@@ -185,7 +185,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .entry.cur{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),transparent 70%)}
 .entry .lab{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .entry .tc{color:var(--c);border:1px solid var(--c);padding:3px 6px}
-.entry h3{font:800 clamp(28px,3.8vw,50px)/.95 var(--body);letter-spacing:-.045em;margin:0;text-wrap:balance}
+.entry h3{font:800 clamp(22px,2.6vw,36px)/1 var(--body);letter-spacing:-.045em;margin:0;text-wrap:balance}
 .entry .role{color:var(--soft);margin-top:8px}
 .entry p{margin:0;color:var(--soft);max-width:60ch}
 .entry ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:4px}
@@ -202,9 +202,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .talk-note{margin:14px 0 0;font-size:12px;letter-spacing:.04em}
 .talk-note a{color:inherit}
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 28px;border-top:1px solid var(--ink);margin-top:30px}
-.contacts div{border-bottom:1px solid var(--hair);min-width:0}
-/* only the names show (client round 2B, slide 36): each is a link, underlined on hover */
-.contacts a{display:block;padding:14px 0;text-decoration:none;color:var(--ink)}
+.contacts div{border-bottom:1px solid var(--hair);min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* only the names show (client round 2B, slide 36): each is a link, underlined on hover, with its Copy button */
+.contacts a{display:block;flex:1;padding:14px 0;text-decoration:none;color:var(--ink)}
+.copy-b{flex:none;border:1px solid var(--hair);padding:4px 7px;font:500 10px/1 var(--mono);text-transform:uppercase;transition:border-color .2s}
+.copy-b:hover,.copy-b:focus-visible{border-color:var(--ink)}
+/* availability, in the top bar next to HOME, with a green pulse */
+.avail{display:flex;align-items:center;gap:7px}
+.avail i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(2.75);opacity:0}}
+@media (prefers-reduced-motion:reduce){.avail i::after{animation:none}}
+/* narrow phones: HOME and the badge share the first line, so the clock (also in the footer) steps aside */
+@media (max-width:480px){.bar:has(.avail) .clock-wrap{display:none}}
 .contacts a:hover,.contacts a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px 30px;color:var(--soft)}
 
@@ -631,7 +641,10 @@ html.view-open .sbar{display:none}
 .ab-text{margin:0;font:400 clamp(15px,1.15vw,18px)/1.55 var(--body);text-wrap:pretty}
 /* client round 2B (slide 34): the About and Services titles in a heavy condensed grotesk, normal case, tight
    (his mock uses Founders Grotesk Condensed Bold, a paid font; Archivo Condensed Black is the free stand-in) */
-/* every section title in the same heavy condensed face as Services and Works (slide 34) */
+/* every title in the same heavy condensed face as Services and Works (slide 34); the site uses three fonts:
+   Hanken Grotesk for text, Archivo Condensed Black for titles, JetBrains Mono for small labels */
+.bar .brand,.nv .brand,.talk a.big,.film b,.lb .top b{font-weight:900;font-stretch:75%}
+.talk a.big{letter-spacing:-.03em}
 .head h1,.head h2,.svc-head h2{font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;letter-spacing:-.05em;text-transform:none;line-height:.86}
 .ab-text p{margin:0}
 .ab-text p+p{margin-top:.9em}

@@ -136,7 +136,7 @@ collections:
           - { name: location, label: Location, widget: string }
           - { name: timezone_offset, label: Hours ahead of UTC (for the clock), widget: number, value_type: float }
           - { name: timezone_label, label: Time zone name, widget: string }
-          - { name: status, label: Availability badge (not shown at the moment), widget: string, required: false }
+          - { name: status, label: Availability badge (top bar, next to HOME, with a green pulse), widget: string, required: false, hint: "Leave empty to hide." }
           - { name: portrait, label: Portrait photo, widget: image }
           - { name: portrait_landing, label: Landing photo (upper body, facing into the page), widget: image, required: false }
           - { name: greeting, label: "Landing greeting (before the name; first word on the left, last word on the right)", widget: string, required: false, default: "Hello, I’m" }

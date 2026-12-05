@@ -171,7 +171,7 @@
       var nw = lName.offsetWidth, nh = lName.offsetHeight, lowH = lLow ? lLow.offsetHeight : 0, helloH = lHello ? lHello.offsetHeight : 0;
       /* the opening is laid out on four columns on desktop (the name spans two, the photo sits in the last), two on phones */
       var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0;
-      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = (phone ? Math.min(170, W * 0.45) : Math.min(280, W * 0.2)) / nw;
+      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = Math.min((phone ? Math.min(300, W * 0.72) : Math.min(820, W * 0.4)) / nw, (H * (phone ? 0.3 : 0.5)) / nh);
       var bigH = nh * big, smallH = nh * small, top1 = phone ? 18 : 26;
       /* as in his slide 33: the name near the top, the tagline just under it, the portrait in the last column level with the
          name's last line (on phones under the tagline, on the right) */
@@ -182,7 +182,7 @@
       aw = Math.max(Math.min(aw, (H - 16 - roleH - ay) / 1.25), phone ? 110 : 140);
       if (lLow) { lLow.style.top = lowTop.toFixed(1) + 'px'; lLow.style.bottom = 'auto'; }
       var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.min(W * 0.32, 540, (H - 90) / 1.25);
-      var nameEnd = top1 + smallH - helloH * small, bioTop = phone ? nameEnd + 22 : Math.max(nameEnd + 40, H * 0.3);
+      var nameEnd = top1 + smallH, bioTop = phone ? nameEnd + 22 : Math.max(nameEnd + 40, H * 0.3);
       if (lBio) lBio.style.maxWidth = (phone ? W - 2 * g : Math.min(560, W - bw - 3 * g - 40)) + 'px';
       var bioH = lBio ? lBio.offsetHeight : 0;
       /* on phones the photo takes the room left under the text (never smaller than it started) */
@@ -201,7 +201,7 @@
     /* where everything sits at progress p (0 = start, 1 = end) */
     var pose = function (p) {
       /* scrolling, "HELLO, I'M" fades and the name moves up into its place, so the corner reads MOHAMED EWIS */
-      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1 - L.helloH * L.small, p);
+      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1, p);  /* HELLO, I’M stays with the name when it settles (client) */
       var w = lerp(L.aw, L.bw, p), h = w * 1.25, y = lerp(L.ay, L.by, p);
       /* the line stays just under the name while the name is still shrinking, and fades in */
       var bv = clamp01((p - 0.55) / 0.35), bioY = Math.max(L.bioTop, ny + L.nh * s + 18);
@@ -212,7 +212,7 @@
         pic: 'translate3d(' + (L.bw - w).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
         role: 'translate3d(0,' + (y + h + 8).toFixed(1) + 'px,0)',
         bioO: bv.toFixed(3), bio: 'translate3d(0,' + (bioY + (1 - bv) * 20).toFixed(1) + 'px,0)',
-        low: clamp01(1 - p / 0.25).toFixed(3), hello: clamp01(1 - p / 0.45).toFixed(3)
+        low: clamp01(1 - p / 0.25).toFixed(3), hello: '1'
       };
     };
     /* phones and tablets with scroll-linked CSS animations (Safari 26+, Chrome): the browser itself moves the name and
@@ -873,6 +873,13 @@
     $$('#films, #cv').forEach(function (s) { aio.observe(s); });
   }
 
+
+  /* copy buttons */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copy-b'); if (!b) return;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.v).then(done, function () {});
+  });
 
   /* gentle reveal: content is visible without JS; only lifts items that start below the fold */
   if (!reduce && !touchUI && 'IntersectionObserver' in window) {
