@@ -374,6 +374,21 @@ h1.line{font-weight:400}
 .cs-rv.cs-in{opacity:1;transform:none}
 .cs-rv.cs-in img{clip-path:inset(0);transform:none}
 .cs-hl.cs-rv.cs-in h2{transform:none}
+/* other ways for the pictures to appear (a project picks one with "motion"; STEM Racing): quicker and starting at once */
+/* motion: risewipe (set per project): each block lifts and grows into place while its picture is uncovered left to right, starting the moment its top edge shows */
+.cs-m-risewipe .cs-rv{opacity:0;transform:translateY(110px) scale(.86);transform-origin:50% 0;transition:opacity .5s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cs-m-risewipe .cs-rv img{clip-path:inset(0 100% 0 0);transform:none;transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+/* ...and the pictures take turns so no two in a row arrive the same way:
+   v1 slides in from the right as it is uncovered right to left; v2 opens from the middle like curtains while it settles from a zoom;
+   v3 rises and is uncovered from the bottom up (v0 is the base: rises and grows, uncovered left to right) */
+.cs-m-risewipe .cs-v1{transform:translateX(120px) scale(.9);transform-origin:100% 50%}
+.cs-m-risewipe .cs-v1 img{clip-path:inset(0 0 0 100%)}
+.cs-m-risewipe .cs-v2{transform:scale(.92);transform-origin:50% 50%}
+.cs-m-risewipe .cs-v2 img{clip-path:inset(0 50% 0 50%);transform:scale(1.18);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.cs-m-risewipe .cs-v3{transform:translateY(140px);transform-origin:50% 100%}
+.cs-m-risewipe .cs-v3 img{clip-path:inset(100% 0 0 0)}
+.cs-m-risewipe .cs-rv.cs-in{opacity:1;transform:none}
+.cs-m-risewipe .cs-rv.cs-in img{clip-path:inset(0);transform:none}
 .cs-fill h2{font-size:calc(100cqi * 2 / var(--n));white-space:nowrap}
 .cs-large{text-align:center;margin-block:clamp(56px,8vw,110px)}
 .cs-large h2{font-size:clamp(32px,4.7vw,60px)}

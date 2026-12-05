@@ -936,13 +936,16 @@
     /* a block plays in once 12% of it is on screen, but never later than when about a tenth of the screen of it shows:
        tall pictures (STEM Racing's on its black page) otherwise left a long stretch of empty black first */
     var ths = []; for (var k = 0; k <= 12; k++) ths.push(k / 100);
+    var cb = scope.querySelector('.cs-body');
+    var quick = cb && /(^|\s)cs-m-/.test(cb.className);   /* a chosen motion starts once a little of the picture shows, so its movement is seen */
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.1)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
+        if (e.isIntersecting && (quick ? e.intersectionRect.height >= innerHeight * 0.18 || e.intersectionRatio >= 0.12 : e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.1)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
       });
     }, { threshold: ths });
+    var nv = 0;   /* with a chosen motion, the pictures take turns among four ways of arriving, in this order: rise, curtains, from the right, from the bottom */
     scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
-      el.classList.add('cs-rv'); o.observe(el);
+      el.classList.add('cs-rv'); if (quick && el.querySelector('img')) el.classList.add('cs-v' + [0, 2, 1, 3][nv++ % 4]); o.observe(el);
     });
   }
   /* case studies: the pictures are fetched one after another from the top as soon as the page opens, rather than only

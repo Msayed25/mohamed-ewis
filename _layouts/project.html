@@ -48,7 +48,7 @@
         <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.team and p.team != "" %}<div><dt>Project Team:</dt><dd>{{ p.team }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>
       </div>
     </section>
-    <div class="cs-body{% if p.dark_body %} cs-body-dark{% endif %}">
+    <div class="cs-body{% if p.dark_body %} cs-body-dark{% endif %}{% if p.motion and p.motion != "" %} cs-m-{{ p.motion }}{% endif %}">
     {% if p.intro and p.intro != "" %}<p class="cs-intro g">{{ p.intro }}</p>{% endif %}
     {% for b in p.sections %}
     {% case b.type %}

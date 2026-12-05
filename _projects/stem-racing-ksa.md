@@ -25,6 +25,7 @@ year: "2026"
 logo: /images/projects/stem-racing-ksa/logo.png
 logo_wide: true
 dark_body: true
+motion: risewipe
 intro: "Art direction, 3D direction, and visual development for STEM Racing Saudi Arabia, translating the speed, energy, and precision of motorsport into an immersive event experience across spatial, digital, and branded touchpoints."
 sections:
   - type: video

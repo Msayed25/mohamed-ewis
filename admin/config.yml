@@ -75,6 +75,7 @@ collections:
       - { name: logo_wide, label: "Case study: wide logo (shows the logo bigger, for logos with text beside or under them)", widget: boolean, default: false, required: false }
       - { name: logo_colour, label: "Case study: keep the logo's colours in dark mode (for colour logos)", widget: boolean, default: false, required: false }
       - { name: dark_body, label: "Case study: black page under the heading (like his STEM Racing mockup)", widget: boolean, default: false, required: false }
+      - { name: motion, label: "Case study: how the pictures appear (Standard, or Rise and wipe: they lift into place while uncovered left to right, starting as soon as they show)", widget: select, options: [{ label: "Standard", value: "" }, { label: "Rise and wipe", value: "risewipe" }], default: "", required: false }
       - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
       - name: sections
         label: "Case study: page sections (top to bottom)"
