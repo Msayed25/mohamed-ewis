@@ -6,6 +6,7 @@ subtitle: "Product launch"
 summary: "Train Everything: the launch of Nike Air Zoom SuperRep 3 across retail, digital and social."
 order: 50
 cover: /images/projects/nike/cover.jpg
+card_image: /images/projects/nike/card.jpg
 cover_line: ""
 featured: true
 tags:
