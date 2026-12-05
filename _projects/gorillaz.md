@@ -7,7 +7,8 @@ subtitle: "Augmented reality"
 order: 10
 cover: /images/projects/gorillaz/cover.jpg
 cover_line: "Point your phone. The city becomes the album."
-featured: true
+featured: false
+hide_in_index: true
 tags:
   - "AR"
   - "Art direction"

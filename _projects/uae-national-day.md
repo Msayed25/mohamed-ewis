@@ -7,6 +7,7 @@ order: 120
 cover: /images/projects/uae-national-day/cover.jpg
 cover_line: ""
 featured: false
+hide_in_index: true
 tags:
   - "Concept"
   - "Film treatment"

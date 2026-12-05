@@ -6,7 +6,8 @@ subtitle: "Social campaign"
 order: 40
 cover: /images/projects/alcatel/cover.jpg
 cover_line: "It changes colour. So does the phone."
-featured: true
+featured: false
+hide_in_index: true
 tags:
   - "Social"
   - "Art direction"

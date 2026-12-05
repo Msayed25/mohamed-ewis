@@ -7,6 +7,7 @@ order: 170
 cover: /images/projects/kawkab/cover.jpg
 cover_line: ""
 featured: false
+hide_in_index: true
 tags:
   - "Branding"
   - "Social"

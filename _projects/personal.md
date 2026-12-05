@@ -7,6 +7,7 @@ order: 180
 cover: /images/projects/personal/cover.jpg
 cover_line: ""
 featured: false
+hide_in_index: true
 tags:
   - "Photography"
   - "#NoAI"

@@ -7,7 +7,7 @@ summary: "Train Everything: the launch of Nike Air Zoom SuperRep 3 across retail
 order: 50
 cover: /images/projects/nike/cover.jpg
 cover_line: ""
-featured: false
+featured: true
 tags:
   - "Art direction"
   - "Graphic design"

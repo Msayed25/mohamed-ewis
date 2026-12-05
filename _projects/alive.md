@@ -6,7 +6,7 @@ subtitle: "Experimental film"
 order: 130
 cover: /images/projects/alive/cover.jpg
 cover_line: "Shot in the dark. Literally."
-featured: true
+featured: false
 hide_in_index: true
 tags:
   - "Concept"

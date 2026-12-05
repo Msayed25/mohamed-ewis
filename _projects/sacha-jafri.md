@@ -7,7 +7,8 @@ subtitle: "Documentary film"
 order: 100
 cover: /images/projects/sacha-jafri/cover.jpg
 cover_line: "The power of words, painted live."
-featured: true
+featured: false
+hide_in_index: true
 tags:
   - "Concept"
   - "Art direction"

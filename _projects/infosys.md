@@ -7,6 +7,7 @@ order: 20
 cover: /images/projects/infosys/cover.jpg
 cover_line: ""
 featured: false
+hide_in_index: true
 tags:
   - "Art direction"
   - "AI"

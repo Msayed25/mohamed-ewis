@@ -7,6 +7,7 @@ order: 110
 cover: /images/projects/emirati-womens-day/cover.jpg
 cover_line: ""
 featured: false
+hide_in_index: true
 tags:
   - "Concept"
   - "Film treatment"

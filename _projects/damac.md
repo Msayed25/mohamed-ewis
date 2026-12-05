@@ -8,6 +8,7 @@ order: 30
 cover: /images/projects/damac/cover.jpg
 cover_line: "Happiness, built on four pillars."
 featured: false
+hide_in_index: true
 tags:
   - "Concept"
   - "Art direction"
