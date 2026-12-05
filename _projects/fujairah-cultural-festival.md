@@ -7,7 +7,8 @@ summary: "Creative direction and visual identity for Fujairah Cultural Festival,
 order: 5
 cover: /images/projects/fujairah-cultural-festival/cover.jpg
 cover_line: ""
-featured: false
+featured: true
+card_image: /images/projects/fujairah-cultural-festival/card.jpg
 tags:
   - "Art direction"
   - "Branding"
