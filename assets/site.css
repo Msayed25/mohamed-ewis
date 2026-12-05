@@ -332,6 +332,12 @@ h1.line{font-weight:400}
 .cs-img img,.cs-pair img,.cs-split img{display:block;width:100%;height:auto}
 .cs-full{max-width:none;margin-bottom:0}
 .cs-text{--cs-w:490px}
+/* Fujairah (Dec 2026): his pages stacked with a thin gap ("join"), and the 3D renders on a black band ("dark") */
+.cs-img.cs-join{--cs-w:1140px;margin-top:clamp(8px,1vw,14px)}
+.cs-img:has(+.cs-join){margin-bottom:0}
+.cs-img.cs-dark{--cs-w:1140px;max-width:none;background:#111;padding:clamp(48px,8vw,120px) max(var(--gp),calc((100% - 1140px) / 2));margin-bottom:0}
+.cs-logo-wide img{max-height:none;max-width:min(88%,clamp(110px,21vw,290px))}
+.cs-head .cs-logo.cs-logo-colour img{filter:none}
 .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}
 .cs-text p,.cs-st p{margin:0 0 .8em}
 .cs-text p:last-child,.cs-st p:last-child{margin-bottom:0}

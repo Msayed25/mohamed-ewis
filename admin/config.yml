@@ -69,8 +69,11 @@ collections:
       - { name: case_title, label: "Case study: page heading", widget: string, required: false, hint: "Big heading at the top of the page, e.g. MOVE THE CITY. The project name is used if empty." }
       - { name: client, label: "Case study: client", widget: string, required: false }
       - { name: discipline, label: "Case study: discipline", widget: string, required: false, hint: "e.g. Art Direction / Design" }
+      - { name: team, label: "Case study: project team (optional)", widget: string, required: false, hint: "e.g. Romeo Dellota - Senior 3D Designer" }
       - { name: year, label: "Case study: year", widget: string, required: false }
       - { name: logo, label: "Case study: client logo (black on transparent PNG; it turns white in dark mode)", widget: image, required: false }
+      - { name: logo_wide, label: "Case study: wide logo (shows the logo bigger, for logos with text beside or under them)", widget: boolean, default: false, required: false }
+      - { name: logo_colour, label: "Case study: keep the logo's colours in dark mode (for colour logos)", widget: boolean, default: false, required: false }
       - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
       - name: sections
         label: "Case study: page sections (top to bottom)"
@@ -86,6 +89,8 @@ collections:
               - { name: image, label: Image, widget: image }
               - { name: alt, label: Description (for screen readers), widget: string, required: false }
               - { name: full, label: Edge to edge (no side margins), widget: boolean, default: false, required: false }
+              - { name: join, label: "Sits right under the image above (thin gap)", widget: boolean, default: false, required: false }
+              - { name: dark, label: "On a black band (full width)", widget: boolean, default: false, required: false }
           - label: Text
             name: text
             widget: object

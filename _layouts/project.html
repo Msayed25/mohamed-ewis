@@ -42,16 +42,16 @@
 {% assign nsec = p.sections | size %}{% if nsec > 0 %}
     {% comment %} case-study layout (client round 3, Dec 2026): his Illustrator page, rebuilt section by section {% endcomment %}
     <section class="cs-head g">
-      <div class="cs-logo">{% if p.logo and p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{{ p.client | default: p.title }} logo">{% endif %}</div>
+      <div class="cs-logo{% if p.logo_wide %} cs-logo-wide{% endif %}{% if p.logo_colour %} cs-logo-colour{% endif %}">{% if p.logo and p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{{ p.client | default: p.title }} logo">{% endif %}</div>
       <div class="cs-id">
         <h1 class="cs-title">{{ p.case_title | default: p.title }}</h1>
-        <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>
+        <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.team and p.team != "" %}<div><dt>Project Team:</dt><dd>{{ p.team }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>
       </div>
     </section>
     {% if p.intro and p.intro != "" %}<p class="cs-intro g">{{ p.intro }}</p>{% endif %}
     {% for b in p.sections %}
     {% case b.type %}
-    {% when "image" %}<figure class="cs-img{% if b.full %} cs-full{% else %} g{% endif %}"><img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image %} alt="{{ b.alt | default: p.title }}" loading="lazy" decoding="async"></figure>
+    {% when "image" %}<figure class="cs-img{% if b.full %} cs-full{% else %} g{% endif %}{% if b.join %} cs-join{% endif %}{% if b.dark %} cs-dark{% endif %}"><img src="{{ b.image | relative_url }}" {% if b.full %}{% include img2x.html src=b.image %}{% else %}{% include img2x.html src=b.image sizes="(max-width:1228px) 100vw, 1140px" %}{% endif %} alt="{{ b.alt | default: p.title }}" loading="lazy" decoding="async"></figure>
     {% when "text" %}<div class="cs-text g">{{ b.text | markdownify }}</div>
     {% when "headline" %}{% assign hl = b.text | size %}<div class="cs-hl g cs-{{ b.size | default: 'fill' }}"><h2 style="--n:{{ hl }}">{{ b.text }}</h2>{% if b.sub and b.sub != "" %}<p>{{ b.sub }}</p>{% endif %}</div>
     {% when "pair" %}<div class="cs-pair g"><figure><img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}</figure><figure><img src="{{ b.image_2 | relative_url }}" {% include img2x.html src=b.image_2 sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text_2 and b.text_2 != "" %}<figcaption>{{ b.text_2 }}</figcaption>{% endif %}</figure></div>
