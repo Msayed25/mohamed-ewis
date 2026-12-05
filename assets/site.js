@@ -933,13 +933,14 @@
   function csReveal(scope) {
     csPreload(scope);
     if (reduce || touchUI || !('IntersectionObserver' in window)) return;
-    /* a block plays in once 12% of it is on screen; a very tall picture (a share of it was a long blank wait) once its
-       top is a quarter of the screen in */
+    /* a block plays in once 12% of it is on screen, but never later than when about a tenth of the screen of it shows:
+       tall pictures (STEM Racing's on its black page) otherwise left a long stretch of empty black first */
+    var ths = []; for (var k = 0; k <= 12; k++) ths.push(k / 100);
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.25)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
+        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.1)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
       });
-    }, { threshold: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12] });
+    }, { threshold: ths });
     scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
       el.classList.add('cs-rv'); o.observe(el);
     });
