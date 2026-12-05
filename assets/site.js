@@ -650,10 +650,43 @@
     lb.addEventListener('click', function (e) { if (e.target === lb) closeFilm(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFilm(); });
   }
-  /* inline player on a project page */
+  /* inline player on a project page. A YouTube film is loaded quietly under its picture as the reader scrolls near it, so
+     play starts at once instead of after a few seconds of black; the play button spins until the film is running.
+     Vimeo and video files load on the click, as before */
+  var ytId = function (url) { var m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/); return m && m[1]; };
+  function warmPlayer(p) {
+    if (p._yt) return p._yt;
+    var url = p.dataset.video, id = ytId(url); if (!id) return null;
+    var t = url.match(/[?&#](?:t|start)=(\d+)s?(?:&|$)/);
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1&rel=0&playsinline=1' + (t ? '&start=' + t[1] : '') + '&origin=' + encodeURIComponent(location.origin);
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = p.dataset.title || 'Film'; f.tabIndex = -1;
+    var yt = p._yt = { ready: false, want: false, heard: false };
+    var send = function (o) { try { f.contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} };
+    yt.play = function () { yt.want = true; if (yt.ready) send({ event: 'command', func: 'playVideo', args: '', id: 1, channel: 'widget' }); };
+    window.addEventListener('message', function (e) {
+      if (e.source !== f.contentWindow) return;
+      var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!d) return; yt.heard = true;
+      if ((d.event === 'onReady' || d.event === 'initialDelivery') && !yt.ready) { yt.ready = true; if (yt.want) yt.play(); }
+      if (d.info && d.info.playerState === 1) { p.classList.remove('wait'); p.classList.add('on'); }
+    });
+    f.addEventListener('load', function () {
+      var n = 0, hi = function () { if (yt.heard || n++ > 40) return; send({ event: 'listening', id: 1, channel: 'widget' }); setTimeout(hi, 250); }; hi();
+    });
+    p.insertBefore(f, p.firstChild);
+    return yt;
+  }
+  var warmO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { warmPlayer(e.target); warmO.unobserve(e.target); } }); }, { rootMargin: '1500px 0px' });
+  function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); }
+  watchPlayers(document);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.playbig'); if (!b) return;
-    var p = b.closest('.player'); p.innerHTML = embed(p.dataset.video);
+    var p = b.closest('.player'), yt = p.closest('.cs-video') && warmPlayer(p);
+    if (!yt) { p.innerHTML = embed(p.dataset.video); return; }
+    p.classList.add('wait'); yt.play();
+    /* a phone that wants its own tap on the film: after a few seconds show YouTube's player itself */
+    setTimeout(function () { if (!p.classList.contains('on')) { p.classList.remove('wait'); p.classList.add('on'); } }, 4500);
   });
 
   /* reading progress on project pages */
@@ -707,7 +740,7 @@
         absolutize(file, url);
         if (!opened) returnFocus = document.activeElement;
         view.innerHTML = ''; view.appendChild(document.importNode(file, true));
-        view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true); csReveal(view);
+        view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true); csReveal(view); watchPlayers(view);
         /* once the project fully covers the screen, stop drawing the page behind it (it is hidden anyway) */
         clearTimeout(stillT); stillT = setTimeout(function () { if (!view.hidden) root.classList.add('view-still'); }, reduce ? 0 : 600);
         if (!reduce && !fromNav) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
@@ -898,13 +931,29 @@
   /* case studies: each block fades and rises into place as it scrolls in, images unveil from the top and the full-width strip
      wipes in from the left, the big headline slides up out of a mask. Desktop only (phones keep everything simply there) */
   function csReveal(scope) {
+    csPreload(scope);
     if (reduce || touchUI || !('IntersectionObserver' in window)) return;
+    /* a block plays in once 12% of it is on screen; a very tall picture (a share of it was a long blank wait) once its
+       top is a quarter of the screen in */
     var o = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cs-in'); o.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+      es.forEach(function (e) {
+        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.25)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
+      });
+    }, { threshold: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12] });
     scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
       el.classList.add('cs-rv'); o.observe(el);
     });
+  }
+  /* case studies: the pictures are fetched one after another from the top as soon as the page opens, rather than only
+     when the reader scrolls near each one, so they are there by the time they play in */
+  function csPreload(scope) {
+    var imgs = [].slice.call(scope.querySelectorAll('.cs-img img, .cs-pair img, .cs-split img')), i = 0;
+    var next = function () {
+      var im = imgs[i++]; if (!im) return;
+      im.loading = 'eager';
+      if (im.complete) next(); else { im.addEventListener('load', next, { once: true }); im.addEventListener('error', next, { once: true }); }
+    };
+    setTimeout(next, 150);
   }
   if ($('.proj .cs-head')) csReveal(document);
 
