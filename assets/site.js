@@ -171,7 +171,7 @@
       var nw = lName.offsetWidth, nh = lName.offsetHeight, lowH = lLow ? lLow.offsetHeight : 0, helloH = lHello ? lHello.offsetHeight : 0;
       /* the opening is laid out on four columns on desktop (the name spans two, the photo sits in the last), two on phones */
       var cols = phone ? 2 : 4, cw = (W - 2 * g) / cols, roleH = lRole ? lRole.offsetHeight + 8 : 0;
-      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = Math.min((phone ? Math.min(300, W * 0.72) : Math.min(820, W * 0.4)) / nw, (H * (phone ? 0.3 : 0.5)) / nh);
+      var big = Math.min((phone ? W - 2 * g : 2 * cw) / nw, (H * (phone ? 0.34 : 0.46)) / nh), small = Math.min((phone ? Math.min(220, W * 0.58) : Math.min(420, W * 0.27)) / nw, (H * (phone ? 0.24 : 0.36)) / nh);
       var bigH = nh * big, smallH = nh * small, top1 = phone ? 18 : 26;
       /* as in his slide 33: the name near the top, the tagline just under it, the portrait in the last column level with the
          name's last line (on phones under the tagline, on the right) */
@@ -182,7 +182,8 @@
       aw = Math.max(Math.min(aw, (H - 16 - roleH - ay) / 1.25), phone ? 110 : 140);
       if (lLow) { lLow.style.top = lowTop.toFixed(1) + 'px'; lLow.style.bottom = 'auto'; }
       var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.min(W * 0.32, 540, (H - 90) / 1.25);
-      var nameEnd = top1 + smallH, bioTop = phone ? nameEnd + 22 : Math.max(nameEnd + 40, H * 0.3);
+      var nameEnd = top1 + smallH - helloH * small, lowTop1 = lowTop;  /* the tagline keeps its place from the opening (client) */
+      var bioTop = phone ? lowTop1 + lowH + 22 : Math.max(lowTop1 + lowH + 40, H * 0.3);
       if (lBio) lBio.style.maxWidth = (phone ? W - 2 * g : Math.min(560, W - bw - 3 * g - 40)) + 'px';
       var bioH = lBio ? lBio.offsetHeight : 0;
       /* on phones the photo takes the room left under the text (never smaller than it started) */
@@ -195,13 +196,14 @@
       if (lRole) lRole.style.top = '0px';
       if (lBio) lBio.style.top = '0px';
       var stTop = parseFloat(getComputedStyle(stage).top) || 0;
-      L = { W: W, H: H, g: g, nh: nh, helloH: helloH, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
+      L = { W: W, H: H, g: g, nh: nh, helloH: helloH, lowTop: lowTop, lowTop1: lowTop1, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
             start: landing.getBoundingClientRect().top + window.scrollY - stTop, run: (landing.offsetHeight - H) * 0.85 };
     };
     /* where everything sits at progress p (0 = start, 1 = end) */
     var pose = function (p) {
-      /* scrolling, "HELLO, I'M" fades and the name moves up into its place, so the corner reads MOHAMED EWIS */
-      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1, p);  /* HELLO, I’M stays with the name when it settles (client) */
+      /* scrolling, "HELLO, I'M" fades and the name moves up into its place, so the corner reads MOHAMED EWIS; the tagline
+         stays and moves up under it */
+      var s = lerp(L.big, L.small, p), ny = lerp(L.top0, L.top1 - L.helloH * L.small, p);
       var w = lerp(L.aw, L.bw, p), h = w * 1.25, y = lerp(L.ay, L.by, p);
       /* the line stays just under the name while the name is still shrinking, and fades in */
       var bv = clamp01((p - 0.55) / 0.35), bioY = Math.max(L.bioTop, ny + L.nh * s + 18);
@@ -212,7 +214,7 @@
         pic: 'translate3d(' + (L.bw - w).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
         role: 'translate3d(0,' + (y + h + 8).toFixed(1) + 'px,0)',
         bioO: bv.toFixed(3), bio: 'translate3d(0,' + (bioY + (1 - bv) * 20).toFixed(1) + 'px,0)',
-        low: clamp01(1 - p / 0.25).toFixed(3), hello: '1'
+        low: '1', lowT: 'translate3d(0,' + (lerp(L.lowTop, L.lowTop1, p) - L.lowTop).toFixed(1) + 'px,0)', hello: clamp01(1 - p / 0.45).toFixed(3)
       };
     };
     /* phones and tablets with scroll-linked CSS animations (Safari 26+, Chrome): the browser itself moves the name and
@@ -226,7 +228,7 @@
       for (var i = 0; i <= 24; i++) {
         var o = pose(easeIO(i / 24)), at = (i / 24 * 100).toFixed(3) + '%';
         k.n += at + '{transform:' + o.name + '}'; k.p += at + '{transform:' + o.pic + '}'; k.r += at + '{transform:' + o.role + '}';
-        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + '}'; k.h += at + '{opacity:' + o.hello + '}';
+        k.b += at + '{opacity:' + o.bioO + ';transform:' + o.bio + '}'; k.l += at + '{opacity:' + o.low + ';transform:' + o.lowT + '}'; k.h += at + '{opacity:' + o.hello + '}';
       }
       var a = function (id) { return 'animation:ewis-' + id + sdaN + ' auto linear both;animation-timeline:scroll(root);animation-range:' + L.start.toFixed(1) + 'px ' + (L.start + L.run).toFixed(1) + 'px}'; };
       if (!sdaCss) { sdaCss = document.createElement('style'); document.head.appendChild(sdaCss); }
@@ -243,7 +245,7 @@
       lName.style.transform = o.name; lPic.style.transform = o.pic;
       if (lRole) lRole.style.transform = o.role;
       if (lBio) { lBio.style.opacity = o.bioO; lBio.style.transform = o.bio; }
-      if (lLow && landing.classList.contains('ready')) lLow.style.opacity = o.low;
+      if (lLow && landing.classList.contains('ready')) { lLow.style.opacity = o.low; lLow.style.transform = o.lowT; }
       if (lHello) lHello.style.opacity = o.hello;
     };
     var landReq = function () { if (!landBusy) { landBusy = true; requestAnimationFrame(landFrame); } };
