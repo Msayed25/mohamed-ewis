@@ -30,7 +30,7 @@
 {% assign cats = "digital:Digital,print:Print,pitch:Pitch,film:Film,photography:Photography,branding:Branding,personal:Personal" | split: "," %}
 {% for c in cats %}{% assign kv = c | split: ":" %}{% if kv[0] == p.category %}{% assign catlabel = kv[1] %}{% endif %}{% endfor %}
 <body class="is-project">
-<div class="casefile cat-{{ p.category }}" data-slug="{{ p.slug }}">
+<div class="casefile cat-{{ p.category }}{% if p.dark_body %} cf-dark{% endif %}" data-slug="{{ p.slug }}">
   <div class="progress" aria-hidden="true"><i></i></div>
   <header class="casebar g mono">
     <a class="cb-close" href="{{ '/#work' | relative_url }}" data-close>✕ <span>All work</span></a>
@@ -52,12 +52,12 @@
     {% if p.intro and p.intro != "" %}<p class="cs-intro g">{{ p.intro }}</p>{% endif %}
     {% for b in p.sections %}
     {% case b.type %}
-    {% when "image" %}<figure class="cs-img{% if b.full %} cs-full{% else %} g{% endif %}{% if b.join %} cs-join{% endif %}{% if b.dark %} cs-dark{% endif %}"><img src="{{ b.image | relative_url }}" {% if b.full %}{% include img2x.html src=b.image %}{% else %}{% include img2x.html src=b.image sizes="(max-width:1228px) 100vw, 1140px" %}{% endif %} alt="{{ b.alt | default: p.title }}" loading="lazy" decoding="async"></figure>
+    {% when "image" %}<figure class="cs-img{% if b.full %} cs-full{% else %} g{% endif %}{% if b.join %} cs-join{% endif %}{% if b.dark %} cs-dark{% endif %}{% if b.width and b.width != "" %} cs-w-{{ b.width }}{% endif %}"><img src="{{ b.image | relative_url }}" {% if b.full %}{% include img2x.html src=b.image %}{% else %}{% include img2x.html src=b.image sizes="(max-width:1228px) 100vw, 1140px" %}{% endif %} alt="{{ b.alt | default: p.title }}" loading="lazy" decoding="async"></figure>
     {% when "text" %}<div class="cs-text g">{{ b.text | markdownify }}</div>
     {% when "headline" %}{% assign hl = b.text | size %}<div class="cs-hl g cs-{{ b.size | default: 'fill' }}"><h2 style="--n:{{ hl }}">{{ b.text }}</h2>{% if b.sub and b.sub != "" %}<p>{{ b.sub }}</p>{% endif %}</div>
     {% when "pair" %}<div class="cs-pair g"><figure><img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}</figure><figure><img src="{{ b.image_2 | relative_url }}" {% include img2x.html src=b.image_2 sizes="(max-width:860px) 100vw, 50vw" %} alt="{{ p.title }}" loading="lazy" decoding="async">{% if b.text_2 and b.text_2 != "" %}<figcaption>{{ b.text_2 }}</figcaption>{% endif %}</figure></div>
     {% when "split" %}<div class="cs-split g{% if b.small %} cs-small{% endif %}"><div class="cs-st">{% if b.heading and b.heading != "" %}<h2>{{ b.heading }}</h2>{% endif %}{{ b.text | markdownify }}</div><figure>{% if b.caption and b.caption != "" %}<figcaption>{{ b.caption }}</figcaption>{% endif %}<img src="{{ b.image | relative_url }}" {% include img2x.html src=b.image sizes="(max-width:860px) 100vw, 60vw" %} alt="{{ b.caption | default: b.heading | default: p.title }}" loading="lazy" decoding="async"></figure></div>
-    {% when "video" %}{% if b.video and b.video != "" %}{% if b.poster and b.poster != "" %}{% assign vp = b.poster %}{% else %}{% assign vp = p.cover %}{% endif %}<div class="cs-video g"><div class="player" data-video="{{ b.video | relative_url }}" data-title="{{ p.title }}"><button class="playbig" type="button" style="background-image:url('{{ vp | relative_url }}')"><span>▶</span><em class="mono">Play with sound</em></button></div></div>{% endif %}
+    {% when "video" %}{% if b.video and b.video != "" %}{% if b.poster and b.poster != "" %}{% assign vp = b.poster %}{% else %}{% assign vp = p.cover %}{% endif %}<div class="cs-video g{% if b.width and b.width != "" %} cs-w-{{ b.width }}{% endif %}"><div class="player" data-video="{{ b.video | relative_url }}"{% if b.video_hd and b.video_hd != "" %} data-video-hd="{{ b.video_hd | relative_url }}"{% endif %} data-title="{{ p.title }}"><button class="playbig" type="button" aria-label="Play the film" style="background-image:url('{{ vp | relative_url }}')"><span>▶</span><em class="mono">Play with sound</em></button></div></div>{% endif %}
     {% endcase %}
     {% endfor %}
     </div>

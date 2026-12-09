@@ -652,11 +652,22 @@
   }
   /* inline player on a project page. A YouTube film is loaded quietly under its picture as the reader scrolls near it, so
      play starts at once instead of after a few seconds of black; the play button spins until the film is running.
-     Vimeo and video files load on the click, as before */
+     A video file (his own film) is preloaded the same way. Vimeo loads on the click, as before */
   var ytId = function (url) { var m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/); return m && m[1]; };
   function warmPlayer(p) {
     if (p._yt) return p._yt;
-    var url = p.dataset.video, id = ytId(url); if (!id) return null;
+    var url = p.dataset.video, id = ytId(url);
+    if (!id && /\.(mp4|webm|mov)(\?|#|$)/i.test(url)) {
+      /* his own film file: loaded quietly under its picture, then played straight from the click */
+      var v = document.createElement('video');
+      /* full HD on computers and big screens; phones (or data saver) keep the lighter file */
+      var hd = p.dataset.videoHd, big = matchMedia('(min-width: 900px)').matches, save = navigator.connection && navigator.connection.saveData;
+      v.src = hd && big && !save ? hd : url; v.preload = 'auto'; v.playsInline = true; v.controls = true; v.tabIndex = -1;
+      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.tabIndex = 0; });
+      p.insertBefore(v, p.firstChild);
+      return (p._yt = { play: function () { var r = v.play(); if (r && r.catch) r.catch(function () { p.classList.remove('wait'); p.classList.add('on'); }); } });
+    }
+    if (!id) return null;
     var t = url.match(/[?&#](?:t|start)=(\d+)s?(?:&|$)/);
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1&rel=0&playsinline=1' + (t ? '&start=' + t[1] : '') + '&origin=' + encodeURIComponent(location.origin);

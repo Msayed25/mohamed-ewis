@@ -93,13 +93,16 @@ collections:
               - { name: full, label: Edge to edge (no side margins), widget: boolean, default: false, required: false }
               - { name: join, label: "Sits right under the image above (thin gap)", widget: boolean, default: false, required: false }
               - { name: dark, label: "On a black band (full width)", widget: boolean, default: false, required: false }
+              - { name: width, label: "Width", widget: select, options: [{ label: "Full (normal)", value: "" }, { label: "Medium", value: "medium" }, { label: "Small (e.g. a cut-out under the intro)", value: "small" }], default: "", required: false }
           - label: Video
             name: video
             widget: object
             summary: "Video · {{fields.video}}"
             fields:
-              - { name: video, label: "Video link (YouTube or Vimeo)", widget: string, hint: "The section is hidden until a link is pasted here. To start at a moment, add &t= and the seconds, e.g. …watch?v=PK-Uj7QQHVs&t=39" }
+              - { name: video, label: "Video (YouTube or Vimeo link, or an uploaded video file)", widget: string, hint: "The section is hidden until this is filled. A link: to start at a moment, add &t= and the seconds, e.g. …watch?v=PK-Uj7QQHVs&t=39. A file: upload an .mp4 (keep it under about 10 MB) and paste its address, e.g. /images/projects/stem-racing-ksa/film.mp4" }
+              - { name: video_hd, label: "Full HD file for computers (optional)", widget: string, required: false, hint: "Only for an uploaded video file. Computers play this one; phones play the lighter file above. E.g. /images/projects/stem-racing-ksa/film-hd.mp4" }
               - { name: poster, label: "Picture shown before it plays (optional; the cover is used if empty)", widget: image, required: false }
+              - { name: width, label: "Width", widget: select, options: [{ label: "Full (normal)", value: "" }, { label: "Medium", value: "medium" }, { label: "Small", value: "small" }], default: "", required: false }
           - label: Text
             name: text
             widget: object

@@ -19,8 +19,8 @@ link_label: ""
 gallery: []
 case_title: "STEM Racing KSA"
 client: "Ithra - King Abdulaziz Center for World Culture"
-discipline: "Art Direction / Graphic Design"
-team: "Nadine Ahmed - Senior Designer / Mohamed Bazadogh - 3D Designer"
+discipline: "Art Direction / Design"
+team: "Nadine Mahmoud - Senior Designer / Mohamed Bazadogh - 3D designer"
 year: "2026"
 logo: /images/projects/stem-racing-ksa/logo.png
 logo_wide: true
@@ -28,16 +28,29 @@ dark_body: true
 motion: risewipe
 intro: "Art direction, 3D direction, and visual development for STEM Racing Saudi Arabia, translating the speed, energy, and precision of motorsport into an immersive event experience across spatial, digital, and branded touchpoints."
 sections:
+  - type: image
+    image: /images/projects/stem-racing-ksa/car.png
+    alt: "A STEM Racing race car in black and magenta"
+    width: small
   - type: video
-    video: "https://www.youtube.com/watch?v=PK-Uj7QQHVs&t=39"
-    poster: /images/projects/stem-racing-ksa/video-poster.jpg
+    video: /images/projects/stem-racing-ksa/film.mp4
+    video_hd: /images/projects/stem-racing-ksa/film-hd.mp4
+    poster: /images/projects/stem-racing-ksa/film-poster.jpg
+    width: medium
   - type: image
     image: /images/projects/stem-racing-ksa/billboard.jpg
     alt: "STEM Racing Saudi Arabia billboards with a neon race track in a city underpass"
   - type: image
-    image: /images/projects/stem-racing-ksa/stickers.jpg
-    alt: "STEM Racing sticker pack: race cars, a driver, a trophy and Overtake the impossible"
+    image: /images/projects/stem-racing-ksa/flags.jpg
+    alt: "Accelerating Futures flags and screens at the event"
+  - type: image
+    image: /images/projects/stem-racing-ksa/lanyards.jpg
+    alt: "Team lanyards and the STEM Racing sticker pack"
+  - type: image
+    image: /images/projects/stem-racing-ksa/stage.jpg
+    alt: "The event stage with the race cars under the STEM Racing screen"
   - type: image
     image: /images/projects/stem-racing-ksa/renders.jpg
     alt: "3D renders of the event: the auditorium stage, the podium, race cars and the exhibition walls"
+    join: true
 ---
