@@ -364,6 +364,7 @@ h1.line{font-weight:400}
 .cs-intro+.cs-img.cs-w-small{margin-top:0}
 .cs-w-small+.cs-video{margin-top:clamp(60px,9vw,130px)}
 /* a black page keeps its frame black too: the top bar, the Back home / More work row and the last line (deck slide 37) */
+:root:has(.cf-dark){color-scheme:dark;background:#111}   /* the browser's scrollbar and overscroll stay dark on a black page, in light mode too */
 .cf-dark .proj{background:#111}.cf-dark .cs-head{background:var(--paper)}
 .cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
 .cf-dark .cb-close:hover{background:#eee;color:#111}
@@ -625,6 +626,16 @@ html.view-open,html.view-open body{overflow:hidden}
 .casebar{background:var(--ink);color:var(--paper)}
 .cb-close:hover{background:var(--paper);color:var(--ink)}
 .pfoot{border-top:1px solid var(--hair)}
+/* dark mode, every project (deck slide 37): the top bar and the Back home / More work row take the page's own black instead of a
+   cream bar and a lighter strip; a thin line marks them off. Black STEM-style pages keep their own #111 frame (cf-dark above) */
+:root[data-theme="dark"] .casefile:not(.cf-dark) .casebar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hair)}
+:root[data-theme="dark"] .casefile:not(.cf-dark) .cb-close:hover{background:var(--ink);color:var(--paper)}
+:root[data-theme="dark"] .casefile:not(.cf-dark) .pnext{background:var(--paper);border-top:1px solid var(--hair)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .casefile:not(.cf-dark) .casebar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hair)}
+  :root:not([data-theme="light"]) .casefile:not(.cf-dark) .cb-close:hover{background:var(--ink);color:var(--paper)}
+  :root:not([data-theme="light"]) .casefile:not(.cf-dark) .pnext{background:var(--paper);border-top:1px solid var(--hair)}
+}
 /* project footer (client feedback round 2): one plain row, Back home (top of the home page) on the left and
    More work (the Index list) on the right. On hover an underline draws in and the arrow nudges outward */
 .pnext{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:clamp(36px,4.6vw,64px);background:var(--wash)}
