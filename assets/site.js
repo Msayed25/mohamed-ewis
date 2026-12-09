@@ -662,10 +662,15 @@
       var v = document.createElement('video');
       /* full HD on computers and big screens; phones (or data saver) keep the lighter file */
       var hd = p.dataset.videoHd, big = matchMedia('(min-width: 900px)').matches, save = navigator.connection && navigator.connection.saveData;
-      v.src = hd && big && !save ? hd : url; v.preload = 'auto'; v.playsInline = true; v.controls = true; v.tabIndex = -1;
-      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.tabIndex = 0; });
+      v.src = hd && big && !save ? hd : url; v.preload = 'metadata'; v.playsInline = true; v.controls = false; v.tabIndex = -1;
+      var pic = (p.querySelector('.playbig').style.backgroundImage.match(/url\(['"]?([^'")]+)/) || [])[1]; if (pic) v.poster = pic;
+      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.controls = true; v.tabIndex = 0; });
+      var full = function () { if (v.preload !== 'auto') v.preload = 'auto'; };
+      if ('IntersectionObserver' in window) { var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { full(); seen.disconnect(); } }, { threshold: 0.3 }); seen.observe(p); } else full();
+      p.addEventListener('pointerenter', full); p.addEventListener('touchstart', full, { passive: true });
+      p._file = true;
       p.insertBefore(v, p.firstChild);
-      return (p._yt = { play: function () { var r = v.play(); if (r && r.catch) r.catch(function () { p.classList.remove('wait'); p.classList.add('on'); }); } });
+      return (p._yt = { play: function () { full(); var r = v.play(); if (r && r.catch) r.catch(function () { p.classList.remove('wait'); p.classList.add('on'); }); } });
     }
     if (!id) return null;
     var t = url.match(/[?&#](?:t|start)=(\d+)s?(?:&|$)/);
@@ -697,7 +702,7 @@
     if (!yt) { p.innerHTML = embed(p.dataset.video); return; }
     p.classList.add('wait'); yt.play();
     /* a phone that wants its own tap on the film: after a few seconds show YouTube's player itself */
-    setTimeout(function () { if (!p.classList.contains('on')) { p.classList.remove('wait'); p.classList.add('on'); } }, 4500);
+    if (!p._file) setTimeout(function () { if (!p.classList.contains('on')) { p.classList.remove('wait'); p.classList.add('on'); } }, 4500);
   });
 
   /* reading progress on project pages */
@@ -712,7 +717,8 @@
   /* projects open in the same tab: the case file slides up over the home page and starts at the top */
   var view = $('#view');
   if (view) {
-    var opened = false, returnFocus = null;
+    var opened = false, returnFocus = null, homePath = location.pathname + location.search;
+    var isWorkPath = function (path) { return /\/work\/[^/]+\/?(index\.html)?$/.test(path); };
     var isProjectHref = function (a) {
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return false; }
@@ -759,7 +765,10 @@
         var bar = $('.progress', view); view.onscroll = function () { progress(view, bar); };
         var close = $('.cb-close', view); if (close) close.focus({ preventScroll: true });
         var slug = file.getAttribute('data-slug');
-        try { if (!opened) history.pushState({ ewisView: slug }, '', '#work-' + slug); else history.replaceState({ ewisView: slug }, '', '#work-' + slug); } catch (e) {}
+        /* the address bar shows the project's own address (not #work-...), so a reload opens the project page straight away
+           instead of loading the home page first */
+        var own = new URL(url).pathname;
+        try { if (!opened) history.pushState({ ewisView: slug }, '', own); else history.replaceState({ ewisView: slug }, '', own); } catch (e) {}
         opened = true;
       }).catch(function () { location.href = url; }).then(function () { var l = $('#vload'); if (l) l.remove(); });
     };
@@ -780,7 +789,7 @@
         view.hidden = true; view.classList.remove('leave'); view.innerHTML = '';
         if (!target && returnFocus) returnFocus.focus({ preventScroll: true });
       };
-      if (opened) { opened = false; try { history.replaceState(null, '', location.pathname + location.search + (target && target !== 'top' ? '#' + target : '')); } catch (e) {} }
+      if (opened) { opened = false; try { history.replaceState(null, '', homePath + (target && target !== 'top' ? '#' + target : '')); } catch (e) {} }
       /* let the page draw once under the still-solid project, then fade the project away */
       if (reduce) done();
       else requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { view.classList.add('leave'); setTimeout(done, 650); }, 30); }); });
@@ -797,7 +806,10 @@
       if (isProjectHref(a)) { e.preventDefault(); openProject(a.href, !view.hidden); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !view.hidden && (!lb || lb.hidden)) closeProject(); });
-    window.addEventListener('popstate', function () { if (!view.hidden && !/^#work-/.test(location.hash)) { opened = false; closeProject(); } });
+    window.addEventListener('popstate', function () {
+      if (isWorkPath(location.pathname)) { if (view.hidden) openProject(location.href); return; }   /* forward button back into a project */
+      if (!view.hidden && !/^#work-/.test(location.hash)) { opened = false; closeProject(); }
+    });
     /* deep link: index.html#work-gorillaz */
     var m = location.hash.match(/^#work-([\w-]+)$/);
     if (m) { var link = $('a[href*="/work/' + m[1] + '/"], a[href*="work/' + m[1] + '/"]'); if (link) openProject(link.href); }
