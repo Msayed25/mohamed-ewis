@@ -83,10 +83,6 @@
   1400,
   1692
  ],
- "/images/projects/golds-gym/posters.jpg": [
-  1276,
-  1684
- ],
  "/images/projects/gorillaz/cover.jpg": [
   1400,
   1917
@@ -179,14 +175,6 @@
   1400,
   1920
  ],
- "/images/projects/stem-racing-ksa/lanyards.jpg": [
-  1400,
-  1920
- ],
- "/images/projects/stem-racing-ksa/renders.jpg": [
-  1400,
-  1920
- ],
  "/images/projects/stem-racing-ksa/stage.jpg": [
   1400,
   1900
@@ -238,5 +226,17 @@
  "/images/site/portrait.jpg": [
   1200,
   2000
+ ],
+ "/images/projects/stem-racing-ksa/lanyards.webp": [
+  1400,
+  1920
+ ],
+ "/images/projects/stem-racing-ksa/renders.webp": [
+  1400,
+  1920
+ ],
+ "/images/projects/golds-gym/posters.webp": [
+  1276,
+  1684
  ]
 }

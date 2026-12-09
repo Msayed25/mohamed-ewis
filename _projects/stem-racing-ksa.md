@@ -44,13 +44,13 @@ sections:
     image: /images/projects/stem-racing-ksa/flags.jpg
     alt: "Accelerating Futures flags and screens at the event"
   - type: image
-    image: /images/projects/stem-racing-ksa/lanyards.jpg
+    image: /images/projects/stem-racing-ksa/lanyards.webp
     alt: "Team lanyards and the STEM Racing sticker pack"
   - type: image
     image: /images/projects/stem-racing-ksa/stage.jpg
     alt: "The event stage with the race cars under the STEM Racing screen"
   - type: image
-    image: /images/projects/stem-racing-ksa/renders.jpg
+    image: /images/projects/stem-racing-ksa/renders.webp
     alt: "3D renders of the event: the auditorium stage, the podium, race cars and the exhibition walls"
     join: true
 ---

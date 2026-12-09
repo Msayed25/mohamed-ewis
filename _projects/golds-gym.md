@@ -45,7 +45,7 @@ sections:
     caption: "Gold’s Gym color palette"
     small: true
   - type: image
-    image: /images/projects/golds-gym/posters.jpg
+    image: /images/projects/golds-gym/posters.webp
     alt: "Four Move the City posters"
     full: true
 ---

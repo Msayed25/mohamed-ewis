@@ -350,11 +350,11 @@ h1.line{font-weight:400}
 /* Fujairah (Dec 2026): his pages stacked with a thin gap ("join"), and the 3D renders on a black band ("dark") */
 .cs-img.cs-join{--cs-w:1140px;margin-top:clamp(8px,1vw,14px)}
 .cs-img:has(+.cs-join){margin-bottom:0}
-.cs-img.cs-dark{--cs-w:1140px;max-width:none;background:#111;padding:clamp(48px,8vw,120px) max(var(--gp),calc((100% - 1140px) / 2));margin-bottom:0}
+.cs-img.cs-dark{--cs-w:1140px;max-width:none;background:var(--paper);padding:clamp(48px,8vw,120px) max(var(--gp),calc((100% - 1140px) / 2));margin-bottom:0}
 /* STEM Racing (Dec 2026): a video in the page, and the whole page under the heading on black like his mockup ("dark_body") */
 .cs-video{--cs-w:1140px;max-width:calc(var(--cs-w) + 2 * var(--gp));margin:clamp(40px,6vw,80px) auto}
 .cs-video .player{margin-top:0}
-.cs-body-dark{background:#111;color:#eee;--soft:#a3a3a3;padding-block:1px clamp(48px,8vw,110px)}
+.cs-body-dark{background:var(--paper);color:var(--ink);padding-block:1px clamp(48px,8vw,110px)}
 .cs-body-dark .cs-img{--cs-w:1140px}
 .cs-body-dark .cs-img:last-child{margin-bottom:0}
 /* narrower blocks ("width" in the admin): small for a cut-out like the STEM Racing car under the intro, medium for a film set in */
@@ -364,16 +364,28 @@ h1.line{font-weight:400}
 .cs-intro+.cs-img.cs-w-small{margin-top:0}
 .cs-w-small+.cs-video{margin-top:clamp(60px,9vw,130px)}
 /* a black page keeps its frame black too: the top bar, the Back home / More work row and the last line (deck slide 37) */
-:root:has(.cf-dark){color-scheme:dark;background:#111}   /* the browser's scrollbar and overscroll stay dark on a black page, in light mode too */
-.cf-dark .proj{background:#111}.cf-dark .cs-head{background:var(--paper)}
-.cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
-.cf-dark .cb-close:hover{background:#eee;color:#111}
-.cf-dark .progress{background:rgba(255,255,255,.12)}
-.cf-dark .progress i{background:#eee}
-.cf-dark .pnext{background:#111;border-top:1px solid #2a2a2a}
-.cf-dark .pnext a{color:#eee}
-.cf-dark .pfoot{background:#111;color:#a3a3a3;border-top-color:#2a2a2a}
-.cf-dark .pfoot a{color:#eee}
+/* pages and sections marked dark (STEM, Fujairah's renders) follow the theme: white behind the photos in light mode, black in dark mode,
+   where the top bar, footer and scrollbar go black too */
+:root[data-theme="dark"]:has(.cf-dark){color-scheme:dark;background:#111}
+:root[data-theme="dark"] .cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
+:root[data-theme="dark"] .cf-dark .cb-close:hover{background:#eee;color:#111}
+:root[data-theme="dark"] .cf-dark .progress{background:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .cf-dark .progress i{background:#eee}
+:root[data-theme="dark"] .cf-dark .pnext{background:#111;border-top:1px solid #2a2a2a}
+:root[data-theme="dark"] .cf-dark .pnext a{color:#eee}
+:root[data-theme="dark"] .cf-dark .pfoot{background:#111;color:#a3a3a3;border-top-color:#2a2a2a}
+:root[data-theme="dark"] .cf-dark .pfoot a{color:#eee}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):has(.cf-dark){color-scheme:dark;background:#111}
+  :root:not([data-theme="light"]) .cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
+  :root:not([data-theme="light"]) .cf-dark .cb-close:hover{background:#eee;color:#111}
+  :root:not([data-theme="light"]) .cf-dark .progress{background:rgba(255,255,255,.12)}
+  :root:not([data-theme="light"]) .cf-dark .progress i{background:#eee}
+  :root:not([data-theme="light"]) .cf-dark .pnext{background:#111;border-top:1px solid #2a2a2a}
+  :root:not([data-theme="light"]) .cf-dark .pnext a{color:#eee}
+  :root:not([data-theme="light"]) .cf-dark .pfoot{background:#111;color:#a3a3a3;border-top-color:#2a2a2a}
+  :root:not([data-theme="light"]) .cf-dark .pfoot a{color:#eee}
+}
 .cs-logo-wide img{max-height:none;max-width:min(88%,clamp(110px,21vw,290px))}
 .cs-head .cs-logo.cs-logo-colour img{filter:none}
 .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}
