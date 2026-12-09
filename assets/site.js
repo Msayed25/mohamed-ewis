@@ -666,7 +666,6 @@
       var pic = (p.querySelector('.playbig').style.backgroundImage.match(/url\(['"]?([^'")]+)/) || [])[1]; if (pic) v.poster = pic;
       v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.controls = true; v.tabIndex = 0; });
       var full = function () { if (v.preload !== 'auto') v.preload = 'auto'; };
-      if ('IntersectionObserver' in window) { var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { full(); seen.disconnect(); } }, { threshold: 0.3 }); seen.observe(p); } else full();
       p.addEventListener('pointerenter', full); p.addEventListener('touchstart', full, { passive: true });
       p._file = true;
       p.insertBefore(v, p.firstChild);
@@ -717,6 +716,8 @@
   /* projects open in the same tab: the case file slides up over the home page and starts at the top */
   var view = $('#view');
   if (view) {
+    /* a film file in a closed project stops downloading (otherwise it keeps using the connection in the background) */
+    var stopFilms = function (box) { $$('video', box).forEach(function (v) { try { v.pause(); v.src = ''; v.load(); } catch (e) {} }); };
     var opened = false, returnFocus = null, homePath = location.pathname + location.search;
     var isWorkPath = function (path) { return /\/work\/[^/]+\/?(index\.html)?$/.test(path); };
     var isProjectHref = function (a) {
@@ -756,7 +757,7 @@
         var file = doc.querySelector('.casefile'); if (!file) throw new Error('no casefile');
         absolutize(file, url);
         if (!opened) returnFocus = document.activeElement;
-        view.innerHTML = ''; view.appendChild(document.importNode(file, true));
+        stopFilms(view); view.innerHTML = ''; view.appendChild(document.importNode(file, true));
         view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true); csReveal(view); watchPlayers(view);
         /* once the project fully covers the screen, stop drawing the page behind it (it is hidden anyway) */
         clearTimeout(stillT); stillT = setTimeout(function () { if (!view.hidden) root.classList.add('view-still'); }, reduce ? 0 : 600);
@@ -786,7 +787,7 @@
       if (target === 'top') jumpTo(0);
       else if (target) { var el = document.getElementById(target); if (el) jumpTo(el.getBoundingClientRect().top + window.scrollY - (topBar ? topBar.offsetHeight : 0)); }
       var done = function () {
-        view.hidden = true; view.classList.remove('leave'); view.innerHTML = '';
+        view.hidden = true; view.classList.remove('leave'); stopFilms(view); view.innerHTML = '';
         if (!target && returnFocus) returnFocus.focus({ preventScroll: true });
       };
       if (opened) { opened = false; try { history.replaceState(null, '', homePath + (target && target !== 'top' ? '#' + target : '')); } catch (e) {} }
