@@ -41,6 +41,7 @@ sections:
     alt: "Social posts and phone stories: It's all about you and your wellness, business, happiness and family"
     full: true
   - type: image
-    image: /images/projects/damac/app.webp
+    image: /images/projects/damac/app.jpg
     alt: "The DAMAC community app: It's all about you, upcoming activities in wellness, family, investment and business"
+    full: true
 ---
