@@ -7,7 +7,7 @@ subtitle: "Brand campaign"
 order: 70
 cover: /images/projects/damac/cover.jpg
 cover_line: ""
-featured: true
+featured: false
 card_image: /images/projects/damac/card.jpg
 tags:
   - "Concept"
