@@ -38,6 +38,10 @@ sections:
     image: /images/projects/fujairah-cultural-festival/identity.jpg
     alt: "Primary and secondary colours, icons, brand applications, poster layouts, social media and billboards"
     join: true
+  - type: text
+    heading: "From identity to experience"
+    text: "The visual identity comes to life across the festival, drawing on Fujairah’s landscape and heritage to shape interactive installations, craft spaces, cultural showcases, and immersive experiences that invite people to explore and connect."
+    centre: true
   - type: image
     image: /images/projects/fujairah-cultural-festival/renders.jpg
     alt: "3D renders of the festival: the main stage under a glowing sun, a dome, tents and heritage pavilions"

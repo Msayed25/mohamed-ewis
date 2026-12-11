@@ -106,9 +106,11 @@ collections:
           - label: Text
             name: text
             widget: object
-            summary: "Text · {{fields.text}}"
+            summary: "Text · {{fields.heading}} {{fields.text}}"
             fields:
+              - { name: heading, label: "Small heading above (optional)", widget: string, required: false }
               - { name: text, label: Text, widget: text }
+              - { name: centre, label: "Centred", widget: boolean, default: false, required: false }
           - label: Big headline
             name: headline
             widget: object

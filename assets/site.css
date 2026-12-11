@@ -347,6 +347,9 @@ h1.line{font-weight:400}
 .cs-img img,.cs-pair img,.cs-split img{display:block;width:100%;height:auto}
 .cs-full{max-width:none;margin-bottom:0}
 .cs-text{--cs-w:490px}
+.cs-text.cs-centre{--cs-w:760px;text-align:center;hyphens:none;text-wrap:balance;margin-block:clamp(56px,8vw,120px)}
+.cs-text h2{margin:0 0 1.2em;font:400 var(--cs-fs)/1.2 var(--body);text-transform:uppercase;letter-spacing:.02em}
+.cs-text.cs-centre+.cs-img.cs-dark{padding-top:0}
 /* Fujairah (Dec 2026): his pages stacked with a thin gap ("join"), and the 3D renders on a black band ("dark") */
 .cs-img.cs-join{--cs-w:1140px;margin-top:clamp(8px,1vw,14px)}
 .cs-img:has(+.cs-join){margin-bottom:0}
