@@ -27,18 +27,6 @@
   1400,
   1915
  ],
- "/images/projects/damac/slide-1.jpg": [
-  1400,
-  2796
- ],
- "/images/projects/damac/slide-2.jpg": [
-  1400,
-  1916
- ],
- "/images/projects/damac/slide-3.jpg": [
-  1400,
-  2796
- ],
  "/images/projects/emirati-womens-day/cover.jpg": [
   1400,
   2800
@@ -238,5 +226,21 @@
  "/images/projects/golds-gym/posters.webp": [
   1276,
   1684
+ ],
+ "/images/projects/damac/all-about-you.jpg": [
+  1400,
+  1920
+ ],
+ "/images/projects/damac/billboard.jpg": [
+  1400,
+  1920
+ ],
+ "/images/projects/damac/social.jpg": [
+  1400,
+  1920
+ ],
+ "/images/projects/damac/app.webp": [
+  1400,
+  1920
  ]
 }

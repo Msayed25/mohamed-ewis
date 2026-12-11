@@ -2,13 +2,13 @@
 title: "Damac"
 category: digital
 kind: case
-summary: "A campaign to bring happiness to the Damac community through four pillars: wellness, family, investment and business."
+summary: "It's all about you: a brand campaign that shifts DAMAC's focus from real estate to the people who live in it."
 subtitle: "Brand campaign"
-order: 30
+order: 70
 cover: /images/projects/damac/cover.jpg
-cover_line: "Happiness, built on four pillars."
-featured: false
-hide_in_index: true
+cover_line: ""
+featured: true
+card_image: /images/projects/damac/card.jpg
 tags:
   - "Concept"
   - "Art direction"
@@ -16,12 +16,31 @@ tags:
 video: ""
 link: ""
 link_label: ""
-gallery:
-  - /images/projects/damac/slide-1.jpg
-  - /images/projects/damac/slide-2.jpg
-  - /images/projects/damac/slide-3.jpg
+gallery: []
+case_title: "Damac - Brand Campaign"
+client: "Damac"
+discipline: "Art Direction / Design"
+year: "2023"
+logo: /images/projects/damac/logo.png
+logo_wide: true
+intro: "Creative concept and art direction for DAMAC, shifting the focus from real estate to the people, aspirations, and experiences that give it meaning."
+sections:
+  - type: text
+    text: "Despite its reputation for developing exceptional properties, DAMAC faced challenges in customer satisfaction and after-sales support.\n\nThe campaign was conceived to rebuild trust and reshape brand perception by shifting the focus from properties to people. We chose to celebrate the people who live in them, using empowering low-angle portraits, intimate framing, and natural expressions creating a visual language that brings a human and emotionally engaging dimension to the brand."
+    centre: true
+  - type: image
+    image: /images/projects/damac/all-about-you.jpg
+    alt: "It's all about you! Built around wellness, family, investment, and business, with a girl's portrait: your family."
+    full: true
+  - type: image
+    image: /images/projects/damac/billboard.jpg
+    alt: "A billboard on an ivy-covered wall: It's all about you, your business, your wellness, your family, your happiness, your investment"
+    full: true
+  - type: image
+    image: /images/projects/damac/social.jpg
+    alt: "Social posts and phone stories: It's all about you and your wellness, business, happiness and family"
+    full: true
+  - type: image
+    image: /images/projects/damac/app.webp
+    alt: "The DAMAC community app: It's all about you, upcoming activities in wellness, family, investment and business"
 ---
-
-**Concept.** The campaign aims to bring happiness to the Damac community through four pillars: wellness, family, investment and business. Together they lead to one goal, happiness.
-
-Through talks, events and offers for existing and new clients, Damac is positioned as a human-focused brand that genuinely cares about its customers and community, rather than one that only talks about numbers and new projects. The approach lights the path to personal fulfilment, development and satisfaction, bringing the brand closer to its people.
