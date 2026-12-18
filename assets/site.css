@@ -372,7 +372,7 @@ h1.line{font-weight:400}
 :root[data-theme="dark"]:has(.cf-dark){color-scheme:dark;background:#111}
 :root[data-theme="dark"] .cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
 :root[data-theme="dark"] .cf-dark .cb-close:hover{background:#eee;color:#111}
-:root[data-theme="dark"] .cf-dark .progress{background:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .cf-dark .progress{background:#2b2b2b}
 :root[data-theme="dark"] .cf-dark .progress i{background:#eee}
 :root[data-theme="dark"] .cf-dark .pnext{background:#111;border-top:1px solid #2a2a2a}
 :root[data-theme="dark"] .cf-dark .pnext a{color:#eee}
@@ -382,7 +382,7 @@ h1.line{font-weight:400}
   :root:not([data-theme="light"]):has(.cf-dark){color-scheme:dark;background:#111}
   :root:not([data-theme="light"]) .cf-dark .casebar{background:#111;color:#eee;border-bottom:1px solid #2a2a2a}
   :root:not([data-theme="light"]) .cf-dark .cb-close:hover{background:#eee;color:#111}
-  :root:not([data-theme="light"]) .cf-dark .progress{background:rgba(255,255,255,.12)}
+  :root:not([data-theme="light"]) .cf-dark .progress{background:#2b2b2b}
   :root:not([data-theme="light"]) .cf-dark .progress i{background:#eee}
   :root:not([data-theme="light"]) .cf-dark .pnext{background:#111;border-top:1px solid #2a2a2a}
   :root:not([data-theme="light"]) .cf-dark .pnext a{color:#eee}
@@ -648,7 +648,7 @@ html.view-open,html.view-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dc-on .dc-card,.dc-on .dc-card::after,.dc-txt{transition:none}}
 
 /* ---------- black-and-white headers and footers on project pages (deck slide 12); the category colour stays inside the page body ---------- */
-.progress{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.progress{background:color-mix(in srgb,var(--ink) 14%,var(--paper))}   /* solid, so pictures scrolling underneath never show through the strip above the bar (client, 18 Dec) */
 .progress i{background:var(--ink)}
 .casebar{background:var(--ink);color:var(--paper)}
 .cb-close:hover{background:var(--paper);color:var(--ink)}
