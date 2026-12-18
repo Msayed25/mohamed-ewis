@@ -19,10 +19,10 @@
 
   /* smooth scrolling (Lenis): each wheel step moves the page a little less than the browser's default and the page
      glides to a stop, so scrolling never feels rushed. Touch screens keep their own native scrolling. */
-  var lenis = null;
+  var lenis = null, viewLenis = null;   /* viewLenis: the same smooth scrolling inside a project opened over the home page */
   if (!reduce && window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.07, wheelMultiplier: 0.7, smoothWheel: true });
-    var lenisFrame = function (t) { lenis.raf(t); requestAnimationFrame(lenisFrame); };
+    var lenisFrame = function (t) { lenis.raf(t); if (viewLenis) viewLenis.raf(t); requestAnimationFrame(lenisFrame); };
     requestAnimationFrame(lenisFrame);
   }
   /* current scroll position; with Lenis it comes from Lenis itself, which avoids asking the page (asking can force a layout) */
@@ -759,6 +759,7 @@
         if (!opened) returnFocus = document.activeElement;
         stopFilms(view); view.innerHTML = ''; view.appendChild(document.importNode(file, true));
         view.hidden = false; view.scrollTop = 0; root.classList.add('view-open'); holdScroll(true); csReveal(view); watchPlayers(view);
+        if (lenis) { if (viewLenis) viewLenis.destroy(); viewLenis = new window.Lenis({ wrapper: view, content: view.firstElementChild, lerp: 0.07, wheelMultiplier: 0.7, smoothWheel: true }); }
         /* once the project fully covers the screen, stop drawing the page behind it (it is hidden anyway) */
         clearTimeout(stillT); stillT = setTimeout(function () { if (!view.hidden) root.classList.add('view-still'); }, reduce ? 0 : 600);
         if (!reduce && !fromNav) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
@@ -787,6 +788,7 @@
       if (target === 'top') jumpTo(0);
       else if (target) { var el = document.getElementById(target); if (el) jumpTo(el.getBoundingClientRect().top + window.scrollY - (topBar ? topBar.offsetHeight : 0)); }
       var done = function () {
+        if (viewLenis) { viewLenis.destroy(); viewLenis = null; }
         view.hidden = true; view.classList.remove('leave'); stopFilms(view); view.innerHTML = '';
         if (!target && returnFocus) returnFocus.focus({ preventScroll: true });
       };

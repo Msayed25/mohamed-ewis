@@ -1,0 +1,1 @@
+{% comment %} The picture's own width and height (_data/imgsize.json), so the page keeps its place for it before it loads and nothing jumps on reload. Pictures uploaded in the admin without an entry simply size themselves when they load. {% endcomment %}{% assign _d = site.data.imgsize[include.src] %}{% if _d %}width="{{ _d[0] }}" height="{{ _d[1] }}"{% endif %}
