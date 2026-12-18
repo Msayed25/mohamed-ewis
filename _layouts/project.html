@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@75,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@75,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Permanent+Marker&text=EWISewis&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script>try{var t=localStorage.getItem('ewis-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -30,7 +30,7 @@
 {% assign cats = "digital:Digital,print:Print,pitch:Pitch,film:Film,photography:Photography,branding:Branding,personal:Personal" | split: "," %}
 {% for c in cats %}{% assign kv = c | split: ":" %}{% if kv[0] == p.category %}{% assign catlabel = kv[1] %}{% endif %}{% endfor %}
 <body class="is-project">
-<div class="casefile cat-{{ p.category }}{% if p.dark_body %} cf-dark{% endif %}" data-slug="{{ p.slug }}">
+<div class="casefile cat-{{ p.category }}{% if p.dark_body %} cf-dark{% endif %}{% if p.always_dark %} cf-always-dark{% endif %}" data-slug="{{ p.slug }}">
   <div class="progress" aria-hidden="true"><i></i></div>
   <header class="casebar g mono">
     <a class="cb-close" href="{{ '/#work' | relative_url }}" data-close>✕ <span>All work</span></a>
@@ -42,7 +42,7 @@
 {% assign nsec = p.sections | size %}{% if nsec > 0 %}
     {% comment %} case-study layout (client round 3, Dec 2026): his Illustrator page, rebuilt section by section {% endcomment %}
     <section class="cs-head g">
-      <div class="cs-logo{% if p.logo_wide %} cs-logo-wide{% endif %}{% if p.logo_colour %} cs-logo-colour{% endif %}">{% if p.logo and p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{{ p.client | default: p.title }} logo">{% endif %}</div>
+      <div class="cs-logo{% if p.logo_wide %} cs-logo-wide{% endif %}{% if p.logo_colour %} cs-logo-colour{% endif %}">{% if p.logo and p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{{ p.client | default: p.title }} logo">{% elsif p.logo_text and p.logo_text != "" %}<span class="cs-logo-word">{{ p.logo_text }}</span>{% endif %}</div>
       <div class="cs-id">
         <h1 class="cs-title">{{ p.case_title | default: p.title }}</h1>
         <dl class="cs-meta">{% if p.client and p.client != "" %}<div><dt>Client:</dt><dd>{{ p.client }}</dd></div>{% endif %}{% if p.discipline and p.discipline != "" %}<div><dt>Discipline:</dt><dd>{{ p.discipline }}</dd></div>{% endif %}{% if p.team and p.team != "" %}<div><dt>Project Team:</dt><dd>{{ p.team }}</dd></div>{% endif %}{% if p.year and p.year != "" %}<div><dt>Year:</dt><dd>{{ p.year }}</dd></div>{% endif %}</dl>

@@ -73,9 +73,11 @@ collections:
       - { name: year, label: "Case study: year", widget: string, required: false }
       - { name: logo, label: "Case study: client logo (black on transparent PNG; it turns white in dark mode)", widget: image, required: false }
       - { name: logo_wide, label: "Case study: wide logo (shows the logo bigger, for logos with text beside or under them)", widget: boolean, default: false, required: false }
+      - { name: logo_text, label: "Case study: name in place of a logo (thin capitals, shown when there is no logo picture)", widget: string, required: false }
       - { name: logo_colour, label: "Case study: keep the logo's colours in dark mode (for colour logos)", widget: boolean, default: false, required: false }
+      - { name: always_dark, label: "Case study: always dark (the page stays dark in light mode too, and the light/dark switch is hidden)", widget: boolean, default: false, required: false }
       - { name: dark_body, label: "Case study: black page under the heading (like his STEM Racing mockup)", widget: boolean, default: false, required: false }
-      - { name: motion, label: "Case study: how the pictures appear (Standard, or Rise and wipe: they lift into place while uncovered left to right, starting as soon as they show)", widget: select, options: [{ label: "Standard", value: "" }, { label: "Rise and wipe", value: "risewipe" }], default: "", required: false }
+      - { name: motion, label: "Case study: how the pictures appear (Standard, or Rise and wipe: they lift into place while uncovered left to right, starting as soon as they show)", widget: select, options: [{ label: "Standard", value: "" }, { label: "Rise and wipe", value: "risewipe" }, { label: "Mix (small, a different way for each picture)", value: "mix" }], default: "", required: false }
       - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
       - name: sections
         label: "Case study: page sections (top to bottom)"

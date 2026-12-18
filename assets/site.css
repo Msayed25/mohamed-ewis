@@ -331,8 +331,8 @@ h1.line{font-weight:400}
 .cs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.08fr);border-bottom:1px solid var(--ink)}
 .cs-logo{display:grid;place-items:center;border-right:1px solid var(--ink);padding:clamp(28px,4vw,52px) 12px}
 .cs-logo img{display:block;width:auto;height:auto;max-height:clamp(52px,11.7vw,150px);max-width:min(85%,clamp(84px,11.7vw,150px))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs-logo img{filter:invert(1)}}
-:root[data-theme="dark"] .cs-logo img{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs-logo img{filter:invert(1) hue-rotate(180deg)}}
+:root[data-theme="dark"] .cs-logo img{filter:invert(1) hue-rotate(180deg)}   /* hue-rotate keeps a colour logo's hue (MBRSC blue) while dark text turns light; black logos are unchanged */
 .cs-id{display:grid;align-content:center;gap:clamp(8px,1vw,12px);padding:clamp(24px,4vw,52px) 0 clamp(24px,4vw,52px) clamp(18px,4.6vw,60px);min-width:0}
 .cs-title,.cs-hl h2,.cs-st h2{margin:0;font-family:Archivo,var(--body);font-weight:900;font-stretch:75%;line-height:.92;letter-spacing:-.012em;overflow-wrap:anywhere}
 .cs-title{font-size:clamp(24px,3.75vw,48px)}
@@ -389,6 +389,7 @@ h1.line{font-weight:400}
   :root:not([data-theme="light"]) .cf-dark .pfoot{background:#111;color:#a3a3a3;border-top-color:#2a2a2a}
   :root:not([data-theme="light"]) .cf-dark .pfoot a{color:#eee}
 }
+.cs-logo-word{font:200 clamp(26px,3.4vw,46px)/1 var(--body);text-transform:uppercase;letter-spacing:.02em;text-align:center}
 .cs-logo-wide img{max-height:none;max-width:min(88%,clamp(110px,21vw,290px))}
 .cs-head .cs-logo.cs-logo-colour img{filter:none}
 .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}
@@ -431,6 +432,17 @@ h1.line{font-weight:400}
 .cs-m-risewipe .cs-v3 img{clip-path:inset(100% 0 0 0)}
 .cs-m-risewipe .cs-rv.cs-in{opacity:1;transform:none}
 .cs-m-risewipe .cs-rv.cs-in img{clip-path:inset(0);transform:none}
+/* motion: mix (client, 18 Dec: MBRSC, Arrogante): small and different for each picture. The frame stays put, so pictures that
+   touch keep touching; only the picture inside moves. v0 uncovers left to right, v1 opens from the middle, v2 rises from the
+   bottom, v3 uncovers right to left, v4 fades in from a slight zoom. Each also settles from a small zoom */
+.cs-m-mix .cs-img.cs-rv{opacity:1;transform:none}
+.cs-m-mix .cs-rv img{transform:scale(1.06);transition:clip-path 1.25s cubic-bezier(.65,0,.25,1),transform 1.8s cubic-bezier(.2,.9,.2,1),opacity 1s ease}
+.cs-m-mix .cs-v0 img{clip-path:inset(0 100% 0 0)}
+.cs-m-mix .cs-v1 img{clip-path:inset(0 50% 0 50%)}
+.cs-m-mix .cs-v2 img{clip-path:inset(100% 0 0 0);transform:translateY(5%) scale(1.04)}
+.cs-m-mix .cs-v3 img{clip-path:inset(0 0 0 100%)}
+.cs-m-mix .cs-v4 img{clip-path:inset(0);opacity:0;transform:scale(1.12)}
+.cs-m-mix .cs-rv.cs-in img{clip-path:inset(0);transform:none;opacity:1}
 .cs-fill h2{font-size:calc(100cqi * 2 / var(--n));white-space:nowrap}
 .cs-large{text-align:center;margin-block:clamp(56px,8vw,110px)}
 .cs-large h2{font-size:clamp(32px,4.7vw,60px)}
@@ -651,6 +663,14 @@ html.view-open,html.view-open body{overflow:hidden}
   :root:not([data-theme="light"]) .casefile:not(.cf-dark) .cb-close:hover{background:var(--ink);color:var(--paper)}
   :root:not([data-theme="light"]) .casefile:not(.cf-dark) .pnext{background:var(--paper);border-top:1px solid var(--hair)}
 }
+/* always dark (client, 18 Dec: MBRSC, Arrogante): the page keeps the dark-mode colours whatever the theme, and the light/dark switch is hidden */
+.casefile.cf-always-dark{--paper:#121211;--ink:#f2f1ed;--soft:#a3a29d;--hair:#2b2a28;--wash:#1b1b19;--red:#ff4335;--c-film:#f2f1ed;--c-pitch:#d35bbd;--c-photography:#3fbf55;--c-print:#4b9cff;color-scheme:dark;color:var(--ink)}
+:root:has(.cf-always-dark){color-scheme:dark;background:#121211}
+.cf-always-dark .casebar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hair)}
+.cf-always-dark .cb-close:hover{background:var(--ink);color:var(--paper)}
+.cf-always-dark .pnext{background:var(--paper);border-top:1px solid var(--hair)}
+.cf-always-dark .cs-logo img{filter:invert(1) hue-rotate(180deg)}
+.cf-always-dark [data-tog]{display:none}
 /* project footer (client feedback round 2): one plain row, Back home (top of the home page) on the left and
    More work (the Index list) on the right. On hover an underline draws in and the arrow nudges outward */
 .pnext{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:clamp(36px,4.6vw,64px);background:var(--wash)}

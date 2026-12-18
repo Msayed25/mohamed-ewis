@@ -964,12 +964,15 @@
     var quick = cb && /(^|\s)cs-m-/.test(cb.className);   /* a chosen motion starts once a little of the picture shows, so its movement is seen */
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && (quick ? e.intersectionRect.height >= innerHeight * 0.18 || e.intersectionRatio >= 0.12 : e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.1)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
+        if (e.isIntersecting && e.boundingClientRect.height > 1 && (quick ? e.intersectionRect.height >= innerHeight * 0.18 || e.intersectionRatio >= 0.12 : e.intersectionRatio >= 0.12 || e.intersectionRect.height >= innerHeight * 0.1)) { e.target.classList.add('cs-in'); o.unobserve(e.target); }
       });
     }, { threshold: ths });
+    var mix = /(^|\s)cs-m-mix(\s|$)/.test(cb && cb.className);   /* mix: five small ways, one after another */
     var nv = 0;   /* with a chosen motion, the pictures take turns among four ways of arriving, in this order: rise, curtains, from the right, from the bottom */
     scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
-      el.classList.add('cs-rv'); if (quick && el.querySelector('img')) el.classList.add('cs-v' + [0, 2, 1, 3][nv++ % 4]); o.observe(el);
+      var im = el.querySelector('img');   /* once a picture has loaded and has its size, look again whether it is on screen */
+      if (im && !im.complete) im.addEventListener('load', function () { if (!el.classList.contains('cs-in')) { o.unobserve(el); o.observe(el); } }, { once: true });
+      el.classList.add('cs-rv'); if (quick && el.querySelector('img')) el.classList.add('cs-v' + (mix ? nv++ % 5 : [0, 2, 1, 3][nv++ % 4])); o.observe(el);
     });
   }
   /* case studies: the pictures are fetched one after another from the top as soon as the page opens, rather than only
