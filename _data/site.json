@@ -76,11 +76,13 @@
     },
     {
       "image": "/images/site/personal-5.jpg",
+      "hidden": true,
       "title": "Untitled 03",
       "info": "Personal photography"
     },
     {
       "image": "/images/site/personal-2.jpg",
+      "hidden": true,
       "title": "Untitled 04",
       "info": "Personal photography"
     },
@@ -91,11 +93,13 @@
     },
     {
       "image": "/images/site/personal-6.jpg",
+      "hidden": true,
       "title": "Untitled 06",
       "info": "Personal photography"
     },
     {
       "image": "/images/site/personal-7.jpg",
+      "hidden": true,
       "title": "Untitled 07",
       "info": "Personal photography"
     }

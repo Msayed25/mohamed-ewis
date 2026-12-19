@@ -834,7 +834,7 @@
       var base = ph ? Math.min(W * 0.54, 300) : Math.min(400, Math.max(200, W * 0.28));
       var cw = base * 0.75;   /* the centre photo is a quarter smaller than the size the side photos are worked out from */
       var gap = base * 0.055, sw = base * 0.4, side = Math.min(3, Math.floor((N - 1) / 2));
-      if (!ph && side > 0) {   /* fill the row to both edges: side photos between 30% and 50% of the base size, spacing takes the rest */
+      if (!ph && side >= 3) {   /* (only with 7 or more photos; fewer stay close together) fill the row to both edges: side photos between 30% and 50% of the base size, spacing takes the rest */
         var room = W / 2 - cw / 2;
         sw = Math.max(base * 0.3, Math.min(base * 0.5, (room - side * gap) / side));
         gap = Math.max(gap, (room - side * sw) / side);
