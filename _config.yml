@@ -14,3 +14,6 @@ defaults:
 exclude:
   - README.md
   - preview/
+  - HANDOFF.md
+  - CLAUDE.md
+  - tools/
