@@ -152,17 +152,21 @@
   /* top-bar height, used by the pinned landing */
   var topBar = $('.bar');
   var setBarH = function () { root.style.setProperty('--barh', (topBar ? topBar.offsetHeight : 60) + 'px'); };
+  /* the labels change width when their font arrives, so the bar can go from three lines to two: measure it again, then lay the landing out again */
+  var barWas = 0;
+  if (topBar && window.ResizeObserver) new ResizeObserver(function () { var h = topBar.offsetHeight; if (h === barWas) return; barWas = h; setBarH(); if (landRedo) landRedo(); }).observe(topBar);
+  var landRedo = null;
   setBarH(); window.addEventListener('resize', setBarH, { passive: true });
   /* landing on scroll (client feedback round 2): the stage stays pinned while the full-width name shrinks into the
      top-left corner, the portrait grows on the right, the disciplines fade out and a short line fades in */
   var landing = $('.landing'), stage = landing && $('.stage', landing);
   if (landing && stage && !reduce) {
     landing.classList.add('pinned');
-    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lHello = $('h1 .l1', lGrid = $('.gl', landing), landing);
+    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lHello = $('h1 .l1', landing), lGrid = $('.gl', landing);
     var lerp = function (a, b, t) { return a + (b - a) * t; };
     var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
     var easeIO = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
-    var L = null, landBusy = false;
+    var L = null, landBusy = false, LBEAR = 0.078;   /* the blank space before the H and M, so the letters themselves start on the first grid line */
     var measure = function () {
       var W = stage.clientWidth, H = stage.clientHeight, g = parseFloat(getComputedStyle(landing).paddingLeft) || 0, phone = W < 760 || H > W * 1.15;
       if (!g) { landing.classList.remove('pinned'); g = parseFloat(getComputedStyle(landing).paddingLeft) || 16; landing.classList.add('pinned'); }
@@ -182,10 +186,14 @@
       var top0 = phone ? Math.max(24, H * 0.07) : Math.max(30, H * 0.12);
       var lowTop = top0 + bigH + (phone ? 26 : Math.max(36, H * 0.07));
       var ay = phone ? lowTop + lowH + 28 : top0 + bigH * 0.62;
-      var aw = phone ? Math.min(W * 0.42, 220) : Math.min(cw * 0.72, 260);
+      /* the photo starts exactly on a grid line (.gl: 27.9 / 55.9 / 84%): the last one, or the third on phones; it moves up
+         a little when the screen is too low for it */
+      var ext = phone ? 0 : g * 0.6;   /* on desktop it also covers the end of the line across, which runs .6 of the margin further (client) */
+      var aw = (W - 2 * g - 1) * (phone ? 0.441 : 0.16) + 1 + ext;
+      ay = Math.max(phone ? lowTop + lowH + 10 : top0, Math.min(ay, H - 16 - roleH - aw * 1.25));
       aw = Math.max(Math.min(aw, (H - 16 - roleH - ay) / 1.25), phone ? 110 : 140);
       if (lLow) { lLow.style.top = lowTop.toFixed(1) + 'px'; lLow.style.bottom = 'auto'; }
-      var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.min(W * 0.32, 540, (H - 90) / 1.25);
+      var bw = phone ? Math.min(W * 0.62, (H * 0.5) / 1.25) : Math.max(aw, Math.min(W * 0.32, 540, (H - 90) / 1.25));
       var nameEnd = top1 + smallH - helloH * small, lowTop1 = lowTop;  /* the tagline keeps its place from the opening (client) */
       var bioTop = phone ? lowTop1 + lowH + 22 : Math.max(lowTop1 + lowH + 40, H * 0.3);
       if (lBio) lBio.style.maxWidth = (phone ? W - 2 * g : Math.min(560, W - bw - 3 * g - 40)) + 'px';
@@ -202,7 +210,7 @@
       /* grid lines behind the opening: across at the top of the capitals and under the last line */
       if (lGrid) { var gf = nfs * big, over = gf * 0.34, c1 = gf * 0.0985; lGrid.style.top = (top0 + c1 - over).toFixed(1) + 'px'; lGrid.style.height = (gf * 2.54 + over * 2).toFixed(1) + 'px'; lGrid.style.setProperty('--g1', over.toFixed(1) + 'px'); lGrid.style.setProperty('--g2', over.toFixed(1) + 'px'); }
       var stTop = parseFloat(getComputedStyle(stage).top) || 0;
-      L = { W: W, H: H, g: g, nh: nh, helloH: helloH, lowTop: lowTop, lowTop1: lowTop1, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
+      L = { W: W, H: H, g: g, bear: nfs * LBEAR, ext: ext, nh: nh, helloH: helloH, lowTop: lowTop, lowTop1: lowTop1, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
             start: landing.getBoundingClientRect().top + window.scrollY - stTop, run: (landing.offsetHeight - H) * 0.85 };
     };
     /* where everything sits at progress p (0 = start, 1 = end) */
@@ -216,9 +224,9 @@
       /* on phones the photo sits under the line: the line only shows once the photo has moved clear of it */
       if (L.phone) bv = Math.min(bv, clamp01((y - (bioY + L.bioH) - 30) / 20));
       return {
-        name: 'translate3d(' + L.g + 'px,' + ny.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')',
-        pic: 'translate3d(' + (L.bw - w).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
-        role: 'translate3d(0,' + (y + h + 8).toFixed(1) + 'px,0)',
+        name: 'translate3d(' + (L.g - L.bear * s).toFixed(1) + 'px,' + ny.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')',
+        pic: 'translate3d(' + (L.bw - w + L.ext * (1 - p)).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / L.bw).toFixed(4) + ')',
+        role: 'translate3d(' + (L.ext * (1 - p)).toFixed(1) + 'px,' + (y + h + 8).toFixed(1) + 'px,0)',
         bioO: bv.toFixed(3), bio: 'translate3d(0,' + (bioY + (1 - bv) * 20).toFixed(1) + 'px,0)',
         low: '1', lowT: 'translate3d(0,' + (lerp(L.lowTop, L.lowTop1, p) - L.lowTop).toFixed(1) + 'px,0)', hello: clamp01(1 - p / 0.45).toFixed(3)
       };
@@ -260,13 +268,13 @@
       buildSda();
       /* after the opening animation the disciplines follow the scroll */
       setTimeout(function () { landing.classList.add('ready'); }, 2600);
-      onResize(buildSda);
+      onResize(buildSda); landRedo = buildSda;
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSda);
     } else {
       /* after the opening animation the disciplines follow the scroll directly (no transition delay) */
       setTimeout(function () { landing.classList.add('ready'); lastP = -1; landReq(); }, 2600);
       window.addEventListener('scroll', landReq, { passive: true });
-      onResize(function () { L = null; landReq(); });
+      landRedo = function () { L = null; landReq(); }; onResize(landRedo);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; landReq(); });
       landFrame();
     }
