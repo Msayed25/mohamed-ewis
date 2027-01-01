@@ -17,8 +17,8 @@ link: ""
 link_label: ""
 gallery: []
 case_title: "DOTS CAFE"
-client: "DOTS"
-discipline: "Creative Direction / Film Direction"
+client: "Trace Hospitality"
+discipline: "Strategy / Creative Direction / Film Direction / Design / Photography"
 team: ""
 year: ""
 logo: /images/projects/dots-cafe/logo.png
