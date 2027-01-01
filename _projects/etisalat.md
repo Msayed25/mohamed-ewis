@@ -23,6 +23,7 @@ year: ""
 logo_text: "Etisalat"
 always_light: true
 motion: mix
+motion_phone: true
 intro: "Product film for Etisalat. Concept and art direction."
 sections:
   - type: video

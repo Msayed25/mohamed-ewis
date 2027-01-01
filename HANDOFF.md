@@ -91,6 +91,7 @@ _Last updated: 2027-01-01_
 - Films: no YouTube/Vimeo links yet. CV: real roles and dates. "Infosys pitch" name to confirm.
 
 ## 7. Log (newest first; one line per change: date, device, what, commit)
+- 2027-01-01, PC 1: DOTS, Sacha Jafri and Etisalat play the same picture animations on phones (`motion_phone`); the DOTS labels lift one after another there and on a tap. On phones, videos load only while the page is still, one at a time (they caused stutters).
 - 2027-01-01, PC 1: DOTS Cafe, Sacha Jafri and Etisalat pages; section types `film`, `mosaic`, `panel`; `label` on videos; one film plays at a time; DOTS coffee labels lift on hover (`pieces` on an image: outlines in %, tied to that exact picture); DOTS, Sacha Jafri and Etisalat are light only (`always_light`, the opposite of `always_dark`); `tools/fullcheck3.py` and `clipchk.py` take `CHK_SIZES` (and `CHK_PORT`) to run sizes in parallel.
 - 2026-12-20, PC 1: added this HANDOFF.md, CLAUDE.md and `tools/` so a second computer can continue.
 - 2026-12-19, PC 1: Personal carousel: 4 photos hidden (admin "Hide this photo" switch); a short carousel keeps its photos close together. Compared 3:4 vs 4:5 frames; user chose to keep 3:4. `0ead40d`

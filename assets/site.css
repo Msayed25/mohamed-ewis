@@ -725,13 +725,21 @@ body:has(.cf-always-light){background:#fff}
 /* a flat picture of overlapping cards: each card is the same picture cut to its outline, stacked as in the picture, so a
    hovered card lifts and tilts but still slides under the ones on top. It only grows, so its printed self stays covered */
 .pc{display:none}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
   .cs-pcs{position:relative;clip-path:inset(-24px 0 0 0)}
+  .cs-img.cs-pcs,.cs-img.cs-pcs.cs-rv{overflow-x:clip;overflow-y:visible}
   .pc{display:block;position:absolute;inset:0;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.5,.64,1),filter .35s}
   .pc i{position:absolute;inset:0;background-size:100% 100%;pointer-events:auto}
+  .cs-rv .pc{visibility:hidden}   /* the picture itself arrives first, then the cards take over */
+  .cs-rv.cs-in .pc{visibility:visible;transition:transform .55s cubic-bezier(.34,1.5,.64,1),filter .35s,visibility 0s 1.85s}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .pc:hover{transform:scale(1.07) rotate(-1.6deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.28))}
   .pc:nth-of-type(even):hover{transform:scale(1.07) rotate(1.6deg)}
 }
+/* phones: no blurred shadow while moving, it costs too much there */
+.pc.lift{transform:scale(1.1) rotate(-2.2deg)}
+.pc.lift:nth-of-type(even){transform:scale(1.1) rotate(2.2deg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs-ink img{filter:invert(1)}}
 :root[data-theme="dark"] .cs-ink img{filter:invert(1)}
 .cs-m-mix .cs-pn figure.cs-rv{opacity:1;transform:none}

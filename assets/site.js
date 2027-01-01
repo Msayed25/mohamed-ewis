@@ -693,14 +693,30 @@
     p.insertBefore(f, p.firstChild);
     return yt;
   }
-  var warmO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { warmPlayer(e.target); warmO.unobserve(e.target); } }); }, { rootMargin: '1500px 0px' });
+  /* phones: setting up a video freezes the page for about a tenth of a second, felt as a stutter mid-scroll. So there the
+     videos wait until the page is still, then start one at a time (their first picture shows meanwhile) */
+  var vidQ = [], vidT = 0, lastMove = 0;
+  function runStill() {
+    vidT = 0; if (!vidQ.length) return;
+    var idle = Date.now() - lastMove;
+    if (idle >= 180) vidQ.shift()();
+    if (vidQ.length) vidT = setTimeout(runStill, idle >= 180 ? 90 : 180 - idle);
+  }
+  function whenStill(fn) { if (!touchUI) { fn(); return; } vidQ.push(fn); if (!vidT) vidT = setTimeout(runStill, 60); }
+  if (touchUI) ['scroll', 'touchmove'].forEach(function (t) { document.addEventListener(t, function () { lastMove = Date.now(); }, { capture: true, passive: true }); });
+  var warmO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target; warmO.unobserve(p); whenStill(function () { if (p.isConnected) warmPlayer(p); }); } }); }, { rootMargin: '1500px 0px' });
   /* short silent clips on a photo wall: each loads when it is near the screen and plays only while it is on it */
   var loopO = 'IntersectionObserver' in window && !reduce && new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
       if (!v.isConnected) { loopO.unobserve(v); return; }
-      if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.loop; v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
-      else v.pause();
+      v._on = e.isIntersecting;
+      if (!v._on) { v.pause(); return; }
+      whenStill(function () {
+        if (!v._on || !v.isConnected || !v.paused) return;
+        if (!v.getAttribute('src')) v.src = v.dataset.loop;
+        v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {});
+      });
     });
   }, { rootMargin: '120px 0px' });
   function watchLoops(scope) { if (loopO) [].forEach.call(scope.querySelectorAll('video[data-loop]'), function (v) { loopO.observe(v); }); }
@@ -977,10 +993,11 @@
   }
 
   /* case studies: each block fades and rises into place as it scrolls in, images unveil from the top and the full-width strip
-     wipes in from the left, the big headline slides up out of a mask. Desktop only (phones keep everything simply there) */
+     wipes in from the left, the big headline slides up out of a mask. On phones only where the project asks for it (motion_phone) */
   function csReveal(scope) {
     csPreload(scope);
-    if (reduce || touchUI || !('IntersectionObserver' in window)) return;
+    watchCards(scope);
+    if (reduce || (touchUI && !scope.querySelector('.cs-phone-too')) || !('IntersectionObserver' in window)) return;
     /* a block plays in once 12% of it is on screen, but never later than when about a tenth of the screen of it shows:
        tall pictures (STEM Racing's on its black page) otherwise left a long stretch of empty black first */
     var ths = []; for (var k = 0; k <= 12; k++) ths.push(k / 100);
@@ -997,6 +1014,22 @@
       var im = el.querySelector('img');   /* once a picture has loaded and has its size, look again whether it is on screen */
       if (im && !im.complete) im.addEventListener('load', function () { if (!el.classList.contains('cs-in')) { o.unobserve(el); o.observe(el); } }, { once: true });
       el.classList.add('cs-rv'); if (quick && el.querySelector('img')) el.classList.add('cs-v' + (mix ? nv++ % 5 : [0, 2, 1, 3][nv++ % 4])); o.observe(el);
+    });
+  }
+  /* phones have no hover: the cards of a cut-out picture (.cs-pcs) lift one after another the first time it is well on
+     screen, and a tap lifts the card that was touched */
+  function watchCards(scope) {
+    if (reduce || !touchUI || !('IntersectionObserver' in window)) return;
+    [].forEach.call(scope.querySelectorAll('.cs-pcs'), function (fig) {
+      var cards = [].slice.call(fig.querySelectorAll('.pc'));
+      var lift = function (c, ms) { clearTimeout(c._t); c.classList.add('lift'); c._t = setTimeout(function () { c.classList.remove('lift'); }, ms); };
+      fig.addEventListener('click', function (e) { var c = e.target.closest('.pc'); if (c) lift(c, 900); });
+      var o = new IntersectionObserver(function (es) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        o.disconnect();
+        cards.forEach(function (c, i) { setTimeout(function () { lift(c, 520); }, (fig.classList.contains('cs-rv') ? 1900 : 300) + i * 230); });
+      }, { threshold: 0.6 });
+      o.observe(fig);
     });
   }
   /* case studies: the pictures are fetched one after another from the top as soon as the page opens, rather than only

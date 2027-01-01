@@ -25,6 +25,7 @@ logo: /images/projects/dots-cafe/logo.png
 logo_wide: true
 always_light: true
 motion: mix
+motion_phone: true
 intro: "As Creative Director at DOTS, I built and led an in-house creative team, shaping how the brand looked, spoke and connected with its audience. My role extended from developing campaign strategies and directing films to introducing new products, designing packaging and shaping the everyday brand experience."
 sections:
   - type: film

@@ -23,6 +23,7 @@ team: "DOP Mohamed Fathi / DOP Izzat Alsalihi"
 year: "2025"
 always_light: true
 motion: mix
+motion_phone: true
 intro: ""
 sections:
   - type: panel
