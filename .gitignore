@@ -1,2 +1,4 @@
 _site/
 .jekyll-cache/
+# Formula Condensed: its licence forbids putting the files anywhere public
+assets/fonts/

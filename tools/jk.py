@@ -64,4 +64,6 @@ for p in projects:
     write(f"work/{p['slug']}/index.html", proj.render(site=site, page=p, content=p["content"]))
 for d in ("assets", "images"):
     shutil.copytree(os.path.join(REPO, d), os.path.join(OUT, d), dirs_exist_ok=True)
+for f in ('favicon.ico', 'icon-192.png', 'apple-touch-icon.png'):   # the tab icons live in the root
+    shutil.copy(os.path.join(REPO, f), OUT)
 print("rendered: home, about,", len(projects), "projects")

@@ -11,6 +11,7 @@ layout: default
 <section class="landing g" aria-label="{{ s.name }}, {{ s.title }}">
   <div class="stage">
     <div class="tc" aria-hidden="true"><b>00:00:00:00</b><span class="mono">Rolling</span></div>
+    <i class="gl" aria-hidden="true"></i>
     {% assign nm = s.name | split: " " %}{% assign gr = s.greeting | default: "Hello, I’m" | split: " " %}
     <h1 aria-label="{{ gr | join: ' ' }} {{ s.name }}"><span class="l1" aria-hidden="true"><b><i>{{ gr | first }}</i>{% if gr.size > 1 %}<i>{{ gr | last }}</i>{% endif %}</b></span><span aria-hidden="true"><b>{{ nm | first }}</b></span><span class="l3" aria-hidden="true"><b>{{ nm | last }}</b></span></h1>
     <figure class="vf"><div class="pic"><img src="{% if s.portrait_landing and s.portrait_landing != "" %}{{ s.portrait_landing | relative_url }}{% else %}{{ s.portrait | relative_url }}{% endif %}" alt="{{ s.name }}" fetchpriority="high"></div></figure>
@@ -21,11 +22,11 @@ layout: default
 </section>
 
 {% assign works = featured | slice: 0, 4 %}{% if works.size > 0 %}
-<section class="sec g wk" id="selected" aria-label="Works">
+<section class="sec g wk" id="selected" aria-label="Selected">
   <!-- client round 2B (slide 35): Works in place of the Selected work carousel, after his reference: the first four featured
        projects; hovering one shows its type, title and line beside the title (on touch screens, which have no hover, the
        type and title sit on the picture instead) -->
-  <div class="head"><h2>Works</h2></div>
+  <div class="head"><h2>Selected</h2></div>
   <div class="wk-info" id="wki" aria-hidden="true"><div class="wk-g"><span class="wk-lab">Project</span><span class="wk-l"><span class="tl-u"></span><span class="tl-t"></span></span></div><div class="wk-g"><span class="wk-lab">About</span><span class="wk-l tl-s"></span></div></div>
   <div class="tiles" id="tiles">
     {% for p in works %}<a class="tile" data-kind="{{ p.kind }}" data-video="{% if p.video != "" %}{{ p.video | relative_url }}{% endif %}" href="{{ p.url | relative_url }}" aria-label="{{ p.title }}"><span class="tl-img">{% if p.card_image and p.card_image != "" %}{% assign tsrc = p.card_image %}{% else %}{% assign tsrc = p.cover %}{% endif %}<img src="{{ tsrc | relative_url }}" {% include img2x.html src=tsrc sizes="(max-width:860px) 50vw, 25vw" %} alt="" loading="lazy" decoding="async"></span><span class="tl-tx"><span class="tl-u">{{ p.subtitle }}</span><span class="tl-t">{{ p.title }}</span><span class="tl-s">{% if p.summary and p.summary != "" %}{{ p.summary }}{% else %}{{ p.content | strip_html | strip_newlines | truncatewords: 22 }}{% endif %}</span></span></a>{% endfor %}
@@ -51,7 +52,7 @@ layout: default
 {% endif %}
 
 <section class="sec g" id="work">
-  <div class="head"><h2>Index</h2></div>
+  <div class="head"><h2>Library</h2></div>
   <div class="filters" id="filters">
     <button type="button" aria-pressed="true" data-cat="all" style="--c:var(--ink)"><i></i>All <span>{{ listed.size }}</span></button>
     {% for c in cats %}{% assign kv = c | split: ":" %}{% assign n = listed | where: "category", kv[0] %}{% if n.size > 0 %}<button type="button" aria-pressed="false" data-cat="{{ kv[0] }}" style="--c:var(--c-{{ kv[0] }})"><i></i>{{ kv[1] }} <span>{{ n.size }}</span></button>{% endif %}{% endfor %}

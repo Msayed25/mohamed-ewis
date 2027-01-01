@@ -30,6 +30,7 @@ Private details (Drive link, sign-in notes) stay in each computer's own `CLAUDE.
 
 ## 4. How to work
 **Site:** https://mohamedewis.com (GitHub Pages, Jekyll, branch `main`, built from the repo root; usually live 1 to 2 minutes after a push).
+**Publishing:** every push to `main` runs `.github/workflows/pages.yml`, which builds with Jekyll and adds the Formula Condensed font (small labels, HOME) from the private repo `mohamed-ewis-fonts`, read with the `FONTS_KEY` secret. Never commit the font here (its licence; `assets/fonts/` is git-ignored). On a new PC copy the two `.otf` files from that repo into `assets/fonts/` to see the font locally. To go back to the old way: repo Settings > Pages > Source > Deploy from a branch (main, root); the labels then fall back to Big Shoulders Display (free, Google), the backup he chose. The user decided on 2027-01-01 to use the free personal version without writing to the font maker; if they object, buy the web licence or remove the font.
 **Admin:** https://mohamedewis.com/admin/ (Sveltia CMS; "Sign In Using Access Token" with a fine-grained GitHub token for this repo, Contents read/write). Saving in the admin publishes straight to the live site. There is deliberately no link to /admin on the site.
 
 **Files**
@@ -63,7 +64,7 @@ python tools/ovl.py        http://127.0.0.1:8811 ../chk-ovl             # expect
 python tools/clipchk.py    http://127.0.0.1:8811 ../chk-clip            # expect CLIP OK
 python tools/wk.py         http://127.0.0.1:8811 ../chk-wk              # iPhone/WebKit: expect "screens: 38 errors: 0"
 ```
-Expected: overflow all 0, broken=[], hiddenAtEnd all 0, errors=1 (only the local favicon 404).
+Expected: overflow all 0, broken=[], hiddenAtEnd all 0, errors=0.
 WebKit on Windows checks correctness, not real iPhone speed: ask the user to look on their iPhone after big motion changes.
 After pushing: `gh api repos/Msayed25/mohamed-ewis/pages/builds/latest` must show `built <commit>`, then fetch the live page to confirm.
 
@@ -77,20 +78,22 @@ _Last updated: 2027-01-01_
 - **New on 2027-01-01:** three project pages, DOTS Cafe (new), Sacha Jafri and Etisalat (both were hidden), with three new section types: `film` (dark panel: film, text, credits, storyboard that opens large), `mosaic` (photo and video wall, positions in %) and `panel` (pictures and text in a row, optional colour).
 - **Stand-ins on those pages:** the DOTS logo and tumbler (and the small summer stickers) are cut from his 1280 px layout (a bit soft on big screens). Two wall photos from his layout are not in his files, so the matcha cups clip and the pool drink picture stand in. His layout showed Summer Finale twice; the first slot has Scream for DOTS. Etisalat has no layout or text from him, so the page is a simple one. The old joined films (`summer/women/smile*.mp4`, Etisalat `film*.mp4`) are still in the repo but not used.
 - **Projects:** Gold's Gym and Nike are the finished case studies. Fujairah, DAMAC, STEM Racing are updated. New in Dec: MBRSC - Cospar and Arrogante Dubai (both always dark, "mix" picture motion). All other projects will get new content from Ewis; don't polish their old images.
-- **Home Works** shows 4 projects; DAMAC is in the Index only.
+- **Home "Selected"** (was Works) shows 4 projects; DAMAC is in the Library (was Index) only.
 - **Personal carousel** (home page): 3:4 frames, 5 photos: 2 of the first ones and 3 new artworks from Ewis (personal-8, 9, 10; 4:5, 1080 x 1350). Titles are hidden for now (admin switch "Hide the titles under the Personal photos"). Five old photos are hidden with "Hide this photo" (personal-3 red dress by the sea, personal-2 beach walk, personal-5 Malta, personal-6 bike, personal-7 tram).
 
 ## 6. Waiting on Ewis
 - **DOTS:** original files for the logo and tumbler; the orange-pattern cup and red dress photos; project team and year (his layout had MBRSC's details); spelling of "Maria Dvasaokfa".
 - **Sacha Jafri:** OK to publish the paragraph saying the project was stopped.
 - **Etisalat:** text, credits, year and logo, or a layout.
+- (Decided 2027-01-01: the About text stays as it is; the new wording in his picture is not used.)
 - **Rafal:** discipline, team, year and logo (the name shows as text); OK on the moodboard going first.
 - **Nike:** the RUN picture with a white background.
 - Optional: MBRSC logo file and Arrogante logo (now shown as text).
 - Films: no YouTube/Vimeo links yet. CV: real roles and dates. "Infosys pitch" name to confirm.
 
 ## 7. Log (newest first; one line per change: date, device, what, commit)
-- 2027-01-01, PC 1: new project page Rafal (Index, after Sacha Jafri), from his full layout `1.png`: moodboard, his text, five pictures edge to edge, always black. Names shown in place of a logo (Etisalat, Arrogante, Rafal) now shrink to fit their box on phones.
+- 2027-01-01, PC 1: Ewis's round of Jan 2027: About line in small letters, its text extra light, his photo replaced by his name in Arabic (`about_mark`, turns light in dark mode); "Let's Work Together" is one line of squeezed letters that opens on hover (on touch: when it comes into view); thin grid lines (`.gl`) behind the About title and the opening name, drawn from his picture; the About title, lines, Arabic name and text sit where they do in his picture; small labels and HOME in Formula Condensed; the About page opens with an animation (grid draws, About rises, his name is written right to left, text fades in; CSS only, off with reduced motion); tab icon from his ME logo (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`); section names Works > Selected, Index > Library, Services > Things I do (links and ids unchanged).
+- 2027-01-01, PC 1: new project page Rafal (Index, after Sacha Jafri), from his full layout `1.png`: moodboard, his text, five pictures edge to edge, always black. Names shown in place of a logo (Etisalat, Arrogante, Rafal) now shrink to fit their box on phones. `1de7582`
 - 2027-01-01, PC 1: Personal: 3 new artworks added, the red dress by the sea hidden (5 photos now), titles hidden; with an even number of photos the farthest one fades out so both sides stay equal.
 - 2027-01-01, PC 1: Etisalat discipline is Art Direction only ("Concept" also taken out of its tags and summary), and the description line under the header is removed.
 - 2027-01-01, PC 1: DOTS client is now Trace Hospitality, discipline Strategy / Creative Direction / Film Direction / Design / Photography. `5d673ea`

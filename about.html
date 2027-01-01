@@ -6,8 +6,8 @@ contact: list
 ---
 {% assign s = site.data.site %}
 <section class="sec g ab" id="about">
-  <!-- client round 2B (slide 34): a huge 'About' with his portrait (the first About photo) small on the right -->
-  <div class="head ab-top"><h1>About</h1>{% if s.about_photos.size > 0 %}<img class="ab-me" src="{{ s.about_photos[0] | relative_url }}" alt="" decoding="async">{% endif %}</div>
+  <!-- client, Jan 2027: a huge 'About' on thin grid lines, with his name in Arabic calligraphy (a picture) at the right end, on the title's baseline -->
+  <div class="head ab-top"><h1><i class="gl" aria-hidden="true"></i><span class="ab-t">About</span>{% if s.about_mark and s.about_mark != "" %}<img class="ab-mk" src="{{ s.about_mark | relative_url }}" alt="" decoding="async">{% endif %}</h1></div>
   <div class="ab-body">
     {% if s.about_line and s.about_line != "" %}<p class="ab-line">{{ s.about_line }}</p>{% endif %}
     <div class="ab-text">{{ s.about_text | markdownify }}</div>

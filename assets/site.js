@@ -158,7 +158,7 @@
   var landing = $('.landing'), stage = landing && $('.stage', landing);
   if (landing && stage && !reduce) {
     landing.classList.add('pinned');
-    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lHello = $('h1 .l1', landing);
+    var lName = $('h1', landing), lPic = $('.vf', landing), lRole = $('.role', landing), lBio = $('.bio', landing), lLow = $('.low', landing), lHello = $('h1 .l1', lGrid = $('.gl', landing), landing);
     var lerp = function (a, b, t) { return a + (b - a) * t; };
     var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
     var easeIO = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
@@ -199,6 +199,8 @@
       lPic.style.left = (W - g - bw).toFixed(1) + 'px'; lPic.style.top = '0px';
       if (lRole) lRole.style.top = '0px';
       if (lBio) lBio.style.top = '0px';
+      /* grid lines behind the opening: across at the top of the capitals and under the last line */
+      if (lGrid) { var gf = nfs * big, over = gf * 0.34, c1 = gf * 0.0985; lGrid.style.top = (top0 + c1 - over).toFixed(1) + 'px'; lGrid.style.height = (gf * 2.54 + over * 2).toFixed(1) + 'px'; lGrid.style.setProperty('--g1', over.toFixed(1) + 'px'); lGrid.style.setProperty('--g2', over.toFixed(1) + 'px'); }
       var stTop = parseFloat(getComputedStyle(stage).top) || 0;
       L = { W: W, H: H, g: g, nh: nh, helloH: helloH, lowTop: lowTop, lowTop1: lowTop1, phone: phone, bioH: bioH, bioTop: bioTop, big: big, small: small, top0: top0, top1: top1, aw: aw, ay: ay, bw: bw, by: by,
             start: landing.getBoundingClientRect().top + window.scrollY - stTop, run: (landing.offsetHeight - H) * 0.85 };
@@ -237,7 +239,7 @@
       var a = function (id) { return 'animation:ewis-' + id + sdaN + ' auto linear both;animation-timeline:scroll(root);animation-range:' + L.start.toFixed(1) + 'px ' + (L.start + L.run).toFixed(1) + 'px}'; };
       if (!sdaCss) { sdaCss = document.createElement('style'); document.head.appendChild(sdaCss); }
       sdaCss.textContent = '@keyframes ewis-n' + sdaN + '{' + k.n + '}@keyframes ewis-p' + sdaN + '{' + k.p + '}@keyframes ewis-r' + sdaN + '{' + k.r + '}@keyframes ewis-b' + sdaN + '{' + k.b + '}@keyframes ewis-l' + sdaN + '{' + k.l + '}@keyframes ewis-h' + sdaN + '{' + k.h + '}' +
-        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l') + '.landing.sda h1 .l1{' + a('h');
+        '.landing.sda h1{' + a('n') + '.landing.sda .vf{' + a('p') + '.landing.sda .role{' + a('r') + '.landing.sda .bio{' + a('b') + '.landing.sda.ready .low{' + a('l') + '.landing.sda h1 .l1,.landing.sda .gl{' + a('h');
       landing.classList.add('sda');
     };
     var lastP = -1;
@@ -251,6 +253,7 @@
       if (lBio) { lBio.style.opacity = o.bioO; lBio.style.transform = o.bio; }
       if (lLow && landing.classList.contains('ready')) { lLow.style.opacity = o.low; lLow.style.transform = o.lowT; }
       if (lHello) lHello.style.opacity = o.hello;
+      if (lGrid) lGrid.style.opacity = o.hello;
     };
     var landReq = function () { if (!landBusy) { landBusy = true; requestAnimationFrame(landFrame); } };
     if (sda) {
@@ -291,7 +294,7 @@
     $$('body > section').forEach(function (sec) {
       if (sec.classList.contains('landing')) return;
       Array.prototype.forEach.call(sec.children, function (c, k) {
-        if (c.classList.contains('films')) return;   /* the films strip slides sideways instead */
+        if (c.classList.contains('films') || sec.id === 'about') return;   /* About has its own opening, in the CSS */   /* the films strip slides sideways instead */
         var h = c.querySelector && c.querySelector('h2'); if (h) { h.classList.add('rise-h'); rio.observe(h); }
         c.classList.add('rise-r'); c.style.transitionDelay = Math.min(k, 4) * 0.08 + 's'; rio.observe(c);
       });
@@ -995,6 +998,10 @@
     onResize(function () { D = dims(); size(); render(); });
     size(); render();
   }
+
+  /* Let's Work Together: a touch screen has no pointer to open it, so it opens when it comes into view and closes again after */
+  var bigTalk = $('.talk a.big');
+  if (bigTalk && touchUI && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { bigTalk.classList.toggle('open', e.isIntersecting); }); }, { rootMargin: '0px 0px -22% 0px', threshold: 1 }).observe(bigTalk);
 
   /* pin-board drifts with the cursor */
   var board = $('#board');

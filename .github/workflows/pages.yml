@@ -1,0 +1,36 @@
+# Builds the site and publishes it on every push to main (the admin's saves too).
+# It adds the Formula font from the private repo mohamed-ewis-fonts: the font's licence forbids keeping it in this public one.
+name: Publish the site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # if the font can't be fetched the site still publishes, with its backup font (Big Shoulders Display)
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          repository: Msayed25/mohamed-ewis-fonts
+          ssh-key: ${{ secrets.FONTS_KEY }}
+          path: .fonts
+      - run: mkdir -p assets/fonts && cp .fonts/*.otf assets/fonts/ || echo "::warning::Formula font missing, the site uses its backup font"
+      - uses: actions/configure-pages@v6
+      - uses: actions/jekyll-build-pages@v1
+      - run: test -s _site/index.html && test -s _site/v1/index.html && test -s _site/admin/index.html
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5
