@@ -706,7 +706,7 @@ body:has(.cf-always-light){background:#fff}
 /* a film shown as short shots: one large in the middle, its neighbours dimmed at the sides (client: like his example) */
 .reel{--w:min(66vw,1080px,calc(78vh*var(--ar)));position:relative;height:calc(var(--w)/var(--ar));overflow:hidden;touch-action:pan-y;outline:0;cursor:grab;user-select:none}
 .reel:active{cursor:grabbing}
-.rs{position:absolute;top:0;left:50%;width:var(--w);height:100%;margin:0;background:#000;transform:translateX(calc(-50% + var(--o,0)*(100% + clamp(8px,1vw,16px)) + var(--d,0px)));opacity:.32;transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .6s}
+.rs{position:absolute;top:0;left:50%;width:var(--w);height:100%;margin:0;background:#000;transform:translateX(calc(-50% + var(--o,0)*(100% + clamp(8px,1vw,16px)) + var(--d,0px)));opacity:.32;transition:transform 1.2s cubic-bezier(.45,.05,.15,1),opacity 1s}
 .rs.on{opacity:1}
 .rs.far{visibility:hidden;transition:none}
 .reel.drag .rs{transition:none}
@@ -714,7 +714,6 @@ body:has(.cf-always-light){background:#fff}
 .rb{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(8,9,9,.55);color:#fff;font-size:17px;cursor:pointer;z-index:2;transition:background .2s}
 .rb:hover,.rb:focus-visible{background:#fff;color:#111}
 .rp{left:clamp(10px,2.4vw,36px)}.rn{right:clamp(10px,2.4vw,36px)}
-.rc{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:4px 9px;border-radius:20px;background:rgba(8,9,9,.55);color:#fff;font-size:11px}
 .reel:focus-visible .rs.on{box-shadow:0 0 0 2px #fff}
 .reel-i{max-width:1500px;margin:clamp(20px,2.6vw,38px) auto 0}
 .reel-i .cs-ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,90px);align-items:start}

@@ -749,17 +749,17 @@
     document.addEventListener('keydown', key, true); z.addEventListener('click', off);
   });
   /* a film as short shots: arrows, arrow keys or a swipe; a shot that ends moves on to the next (a very short one repeats
-     until about 3 seconds have passed). A click on the shot pauses it. Only the shot on show and the next one load */
+     until about 3 seconds have passed). There is no pause. Only the shot on show and the next one load */
   function shotReel(box) {
     if (box._reel) return; box._reel = true;
-    var S = [].slice.call(box.querySelectorAll('.rs')), n = S.length, cur = 0, seen = false, held = false, since = 0;
+    var S = [].slice.call(box.querySelectorAll('.rs')), n = S.length, cur = 0, seen = false, since = 0;
     if (!n) return;
-    var V = S.map(function (s) { return s.firstElementChild; }), count = box.querySelector('.rc');
+    var V = S.map(function (s) { return s.firstElementChild; });
     var src = function (v, pre) { if (!v.getAttribute('src')) { v.preload = pre; v.src = (touchUI && v.dataset.phone) || v.dataset.src; } };
     var off = function (i) { var o = ((i - cur) % n + n) % n; return o > n / 2 ? o - n : o; };
     var play = function () {
-      var v = V[cur]; if (!seen || held || reduce) return;
-      whenStill(function () { if (v !== V[cur] || !seen || held || !box.isConnected) return;
+      var v = V[cur]; if (!seen || reduce) return;
+      whenStill(function () { if (v !== V[cur] || !seen || !box.isConnected) return;
         src(v, 'auto'); v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); });
     };
     var show = function () {
@@ -769,9 +769,9 @@
         if (seen && a <= 2 && !V[i].poster) V[i].poster = V[i].dataset.poster;
         if (o) V[i].pause(); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { S.forEach(function (s) { if (Math.abs(s._o) <= 2) s.classList.remove('far'); }); }); });
-      count.textContent = (cur + 1) + ' / ' + n; since = Date.now();
+      since = Date.now();
     };
-    var go = function (d) { cur = (cur + d + n) % n; held = false; var v = V[cur]; if (v.readyState) v.currentTime = 0; show(); play(); };
+    var go = function (d) { cur = (cur + d + n) % n; var v = V[cur]; if (v.readyState) v.currentTime = 0; show(); play(); };
     V.forEach(function (v) {
       v.addEventListener('playing', function () { var x = V[(cur + 1) % n]; if (v === V[cur]) whenStill(function () { src(x, 'auto'); }); });
       v.addEventListener('ended', function () { if (v !== V[cur]) return; if (Date.now() - since < 2600) { v.currentTime = 0; play(); } else go(1); });
@@ -786,7 +786,7 @@
       if (x0 === null) return; x0 = null; box.classList.remove('drag'); box.style.setProperty('--d', '0px');
       if (e.type === 'pointercancel') return;
       if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
-      else if (Math.abs(dx) <= 6) { var v = V[cur]; if (v.paused) { held = false; if (reduce) { src(v, 'auto'); v.play(); } else play(); } else { held = true; v.pause(); } }
+      else if (Math.abs(dx) <= 6) { var v = V[cur]; if (v.paused) { if (reduce) { src(v, 'auto'); v.play(); } else play(); } } /* only starts a shot that isn't playing */
     };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
     show();
