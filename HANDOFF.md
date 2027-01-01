@@ -86,13 +86,14 @@ _Last updated: 2027-01-01_
 - **Sacha Jafri:** OK to publish the paragraph saying the project was stopped.
 - **Etisalat:** text, credits, year and logo, or a layout.
 - (Decided 2027-01-01: the About text stays as it is; the new wording in his picture is not used.)
-- **Rafal:** discipline, team, year and logo (the name shows as text); OK on the moodboard going first.
+- **Rafal:** logo (the name shows as text); OK on the moodboard going first.
 - **Nike:** the RUN picture with a white background.
 - Optional: MBRSC logo file and Arrogante logo (now shown as text).
 - Films: no YouTube/Vimeo links yet. CV: real roles and dates. "Infosys pitch" name to confirm.
 
 ## 7. Log (newest first; one line per change: date, device, what, commit)
-- 2027-01-01, PC 1: "Creative/Art Director" under his photo on the home page is bigger (16 px on phones, up to 24 px on big screens). All small labels are bigger too, because Formula is narrow: 10-12 px became 13-15 px, the top bars 16 px (15 on phones), HOME 27 px. The time in the bar is as thin as the words around it. The opening photo starts exactly on the last grid line (third on phones), on computers it runs to the right end of the line across, and HELLO starts on the first. Fixed: "HELLO, I'M" fades again when scrolling (it had stopped on computers in `5ba59b1`).
+- 2027-01-01, PC 1: Rafal shows discipline, project team and year, the same as MBRSC - Cospar; client is RAFAL Real Estate Development - Saudi.
+- 2027-01-01, PC 1: "Creative/Art Director" under his photo on the home page is bigger (16 px on phones, up to 24 px on big screens). All small labels are bigger too, because Formula is narrow: 10-12 px became 13-15 px, the top bars 16 px (15 on phones), HOME 27 px. The time in the bar is as thin as the words around it. The opening photo starts exactly on the last grid line (third on phones), on computers it runs to the right end of the line across, and HELLO starts on the first. Fixed: "HELLO, I'M" fades again when scrolling (it had stopped on computers in `5ba59b1`). `d132521`
 - 2027-01-01, PC 1: Ewis's round of Jan 2027: About line in small letters, its text extra light, his photo replaced by his name in Arabic (`about_mark`, turns light in dark mode); "Let's Work Together" is one line of squeezed letters that opens on hover (on touch: when it comes into view); thin grid lines (`.gl`) behind the About title and the opening name, drawn from his picture; the About title, lines, Arabic name and text sit where they do in his picture; small labels and HOME in Formula Condensed; the About page opens with an animation (grid draws, About rises, his name is written right to left, text fades in; CSS only, off with reduced motion); tab icon from his ME logo (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`); section names Works > Selected, Index > Library, Services > Things I do (links and ids unchanged). `5ba59b1`
 - 2027-01-01, PC 1: new project page Rafal (Index, after Sacha Jafri), from his full layout `1.png`: moodboard, his text, five pictures edge to edge, always black. Names shown in place of a logo (Etisalat, Arrogante, Rafal) now shrink to fit their box on phones. `1de7582`
 - 2027-01-01, PC 1: Personal: 3 new artworks added, the red dress by the sea hidden (5 photos now), titles hidden; with an even number of photos the farthest one fades out so both sides stay equal.

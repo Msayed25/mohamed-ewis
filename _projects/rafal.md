@@ -15,10 +15,10 @@ link: ""
 link_label: ""
 gallery: []
 case_title: "Rafal"
-client: "Rafal"
-discipline: ""
-team: ""
-year: ""
+client: "RAFAL Real Estate Development - Saudi"
+discipline: "Creative Direction / 3D Direction"
+team: "Loui Carmona - Senior 3D Designer"
+year: "2026"
 logo_text: "Rafal"
 always_dark: true
 motion: mix
