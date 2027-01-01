@@ -6,7 +6,7 @@ import sys, os
 from playwright.sync_api import sync_playwright
 URL, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 SIZES = [(360,780),(390,844),(430,932),(768,1024),(1024,768),(1280,800),(1440,900),(1680,1050),(1920,1080),(2560,1080)]
-PAGES = ['/', '/about/', '/work/golds-gym/', '/work/fujairah-cultural-festival/', '/work/stem-racing-ksa/']
+PAGES = ['/', '/about/', '/work/golds-gym/', '/work/fujairah-cultural-festival/', '/work/stem-racing-ksa/', '/work/dots-cafe/', '/work/sacha-jafri/', '/work/etisalat/']
 JS = r"""() => {
   const out = [];
   const clipper = el => { for (let n = el; n && n !== document.body; n = n.parentElement) {
@@ -34,6 +34,7 @@ JS = r"""() => {
   }
   return out; }"""
 if len(sys.argv) > 3: SIZES = [(1920,1080),(390,844)]; PAGES = ['/']
+if os.environ.get('CHK_SIZES'): SIZES = [tuple(map(int, s.split('x'))) for s in os.environ['CHK_SIZES'].split(',')]   # run sizes in parallel: one process each
 bad = 0
 with sync_playwright() as pw:
     br = pw.chromium.launch()

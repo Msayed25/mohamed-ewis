@@ -6,7 +6,8 @@ DARK = len(sys.argv) > 3
 os.makedirs(OUT, exist_ok=True)
 CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 SIZES = [(2000, 1100), (360, 780), (390, 844), (430, 932), (768, 1024), (1024, 768), (1280, 800), (1440, 900), (1680, 1050), (1920, 1080), (2560, 1080)]
-PORT = 9358 if DARK else 9357
+if os.environ.get('CHK_SIZES'): SIZES = [tuple(map(int, s.split('x'))) for s in os.environ['CHK_SIZES'].split(',')]   # run sizes in parallel: one process each
+PORT = int(os.environ.get('CHK_PORT', 9358 if DARK else 9357))
 p = subprocess.Popen([CH, "--headless=new", f"--remote-debugging-port={PORT}", "--user-data-dir=" + os.path.abspath(os.path.join(OUT, "_prof")), "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 errs = []
 HID = "(()=>[...document.querySelectorAll('.rise-r:not(.in),h2.rise-h:not(.in)')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).length)()"
@@ -43,7 +44,7 @@ try:
         ov.append(ev("document.documentElement.scrollWidth-innerWidth")); ev("scrollTo(0,document.documentElement.scrollHeight);new Promise(r=>setTimeout(r,1200))"); ba = ev(broken); HB = ev(HID)
         hidden = [HB]
         bp = []
-        for slug in ("golds-gym", "nike", "gorillaz", "fujairah-cultural-festival", "stem-racing-ksa"):
+        for slug in ("golds-gym", "nike", "gorillaz", "fujairah-cultural-festival", "stem-racing-ksa", "dots-cafe", "sacha-jafri", "etisalat"):
             call("Page.navigate", url=BASE + f"/work/{slug}/"); time.sleep(3.5); shot(f"{w}x{h}-{slug}.png")
             ov.append(ev("document.documentElement.scrollWidth-innerWidth"))
             ev("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}scrollTo(0,document.documentElement.scrollHeight);await new Promise(r=>setTimeout(r,1200))})()")

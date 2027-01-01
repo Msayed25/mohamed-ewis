@@ -71,14 +71,19 @@ After pushing: `gh api repos/Msayed25/mohamed-ewis/pages/builds/latest` must sho
 `python -I tools/drive_list.py <folder id>` lists every file with its date. He replaces files in place, so compare dates with the log below.
 
 ## 5. Current state (update this every time)
-_Last updated: 2026-12-20_
+_Last updated: 2027-01-01_
 - **Live:** everything in the log below is on mohamedewis.com (`git log -1` shows the latest commit).
 - **Local only, not pushed:** nothing.
+- **New on 2027-01-01:** three project pages, DOTS Cafe (new), Sacha Jafri and Etisalat (both were hidden), with three new section types: `film` (dark panel: film, text, credits, storyboard that opens large), `mosaic` (photo and video wall, positions in %) and `panel` (pictures and text in a row, optional colour).
+- **Stand-ins on those pages:** DOTS logo, café at sunset photo, summer group and tumbler are cut from his 1280 px layout (a bit soft on big screens). Two wall photos from his layout are not in his files, so the matcha cups clip and the pool drink picture stand in. DOTS films are his short clips joined together. His layout showed Summer Finale twice; the first slot has Scream for DOTS. Etisalat has no layout or text from him, so the page is a simple one.
 - **Projects:** Gold's Gym and Nike are the finished case studies. Fujairah, DAMAC, STEM Racing are updated. New in Dec: MBRSC - Cospar and Arrogante Dubai (both always dark, "mix" picture motion). All other projects will get new content from Ewis; don't polish their old images.
 - **Home Works** shows 4 projects; DAMAC is in the Index only.
 - **Personal carousel** (home page): 3:4 frames. Four photos are hidden with the admin's "Hide this photo" switch (personal-2 beach walk, personal-5 Malta, personal-6 bike, personal-7 tram) until Ewis sends replacements. Ask him for **3:4 portrait, at least 1200 x 1600 px, JPG**. When they arrive: replace the files (+@2x), turn the switch off, keep the titles.
 
 ## 6. Waiting on Ewis
+- **DOTS:** original files for the logo, café at sunset photo, summer group and tumbler; the orange-pattern cup and red dress photos; project team and year (his layout had MBRSC's details); spelling of "Maria Dvasaokfa".
+- **Sacha Jafri:** OK to publish the paragraph saying the project was stopped.
+- **Etisalat:** text, credits, year and logo, or a layout.
 - 4 new Personal photos (3:4, 1200 x 1600 px or more).
 - **Rafal** project: title, client, discipline, team, year, description and logo, before the page can be built (his Drive folder has only pictures).
 - **Nike:** the RUN picture with a white background.
@@ -86,6 +91,7 @@ _Last updated: 2026-12-20_
 - Films: no YouTube/Vimeo links yet. CV: real roles and dates. "Infosys pitch" name to confirm.
 
 ## 7. Log (newest first; one line per change: date, device, what, commit)
+- 2027-01-01, PC 1: DOTS Cafe, Sacha Jafri and Etisalat pages; section types `film`, `mosaic`, `panel`; `label` on videos; one film plays at a time; DOTS coffee labels lift on hover (`pieces` on an image: outlines in %, tied to that exact picture); DOTS, Sacha Jafri and Etisalat are light only (`always_light`, the opposite of `always_dark`); `tools/fullcheck3.py` and `clipchk.py` take `CHK_SIZES` (and `CHK_PORT`) to run sizes in parallel.
 - 2026-12-20, PC 1: added this HANDOFF.md, CLAUDE.md and `tools/` so a second computer can continue.
 - 2026-12-19, PC 1: Personal carousel: 4 photos hidden (admin "Hide this photo" switch); a short carousel keeps its photos close together. Compared 3:4 vs 4:5 frames; user chose to keep 3:4. `0ead40d`
 - 2026-12-18, PC 1: solid strip above the project bar (no pictures showing through); brighter text on MBRSC's first render. `ebcddde`

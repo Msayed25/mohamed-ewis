@@ -664,7 +664,8 @@
       var hd = p.dataset.videoHd, big = matchMedia('(min-width: 900px)').matches, save = navigator.connection && navigator.connection.saveData;
       v.src = hd && big && !save ? hd : url; v.preload = 'metadata'; v.playsInline = true; v.controls = false; v.tabIndex = -1;
       var pic = (p.querySelector('.playbig').style.backgroundImage.match(/url\(['"]?([^'")]+)/) || [])[1]; if (pic) v.poster = pic;
-      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.controls = true; v.tabIndex = 0; });
+      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.controls = true; v.tabIndex = 0;
+        [].forEach.call(document.querySelectorAll('.player video'), function (o) { if (o !== v) o.pause(); }); });   /* one film at a time */
       var full = function () { if (v.preload !== 'auto') v.preload = 'auto'; };
       p.addEventListener('pointerenter', full); p.addEventListener('touchstart', full, { passive: true });
       p._file = true;
@@ -693,7 +694,28 @@
     return yt;
   }
   var warmO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { warmPlayer(e.target); warmO.unobserve(e.target); } }); }, { rootMargin: '1500px 0px' });
-  function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); }
+  /* short silent clips on a photo wall: each loads when it is near the screen and plays only while it is on it */
+  var loopO = 'IntersectionObserver' in window && !reduce && new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (!v.isConnected) { loopO.unobserve(v); return; }
+      if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.loop; v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '120px 0px' });
+  function watchLoops(scope) { if (loopO) [].forEach.call(scope.querySelectorAll('video[data-loop]'), function (v) { loopO.observe(v); }); }
+  /* a storyboard opens large; Esc, the cross or a tap closes it */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zoom]'); if (!b) return;
+    var z = document.createElement('div'); z.className = 'zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('data-lenis-prevent', '');
+    var im = new Image(); im.src = b.dataset.zoom; im.alt = b.querySelector('img').alt;
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Close');
+    z.appendChild(im); z.appendChild(x); document.body.appendChild(z); x.focus({ preventScroll: true });
+    var off = function () { z.remove(); document.removeEventListener('keydown', key, true); b.focus({ preventScroll: true }); };
+    var key = function (k) { if (k.key === 'Escape') { k.stopPropagation(); k.preventDefault(); off(); } else if (k.key === 'Tab') k.preventDefault(); };
+    document.addEventListener('keydown', key, true); z.addEventListener('click', off);
+  });
+  function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); watchLoops(scope); }
   watchPlayers(document);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.playbig'); if (!b) return;
@@ -726,8 +748,8 @@
       return u.origin === location.origin && /\/work\/[^/]+\/?(index\.html)?$/.test(u.pathname);
     };
     var absolutize = function (node, base) {
-      $$('[src],[href],[data-page],[data-img]', node).forEach(function (el) {
-        ['src', 'href', 'data-page', 'data-img'].forEach(function (k) {
+      $$('[src],[href],[data-page],[data-img],[data-zoom],[data-loop],[poster]', node).forEach(function (el) {
+        ['src', 'href', 'data-page', 'data-img', 'data-zoom', 'data-loop', 'poster'].forEach(function (k) {
           var v = el.getAttribute(k);
           if (v && !/^(#|mailto:|tel:|https?:|data:)/.test(v)) el.setAttribute(k, new URL(v, base).href);
         });
@@ -971,7 +993,7 @@
     }, { threshold: ths });
     var mix = /(^|\s)cs-m-mix(\s|$)/.test(cb && cb.className);   /* mix: five small ways, one after another */
     var nv = 0;   /* with a chosen motion, the pictures take turns among four ways of arriving, in this order: rise, curtains, from the right, from the bottom */
-    scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure').forEach(function (el) {
+    scope.querySelectorAll('.cs-intro, .cs-img, .cs-text, .cs-pair figure, .cs-hl, .cs-st, .cs-split figure, .cs-pn figure, .cs-pt, .cs-ft, .mz').forEach(function (el) {
       var im = el.querySelector('img');   /* once a picture has loaded and has its size, look again whether it is on screen */
       if (im && !im.complete) im.addEventListener('load', function () { if (!el.classList.contains('cs-in')) { o.unobserve(el); o.observe(el); } }, { once: true });
       el.classList.add('cs-rv'); if (quick && el.querySelector('img')) el.classList.add('cs-v' + (mix ? nv++ % 5 : [0, 2, 1, 3][nv++ % 4])); o.observe(el);
@@ -980,7 +1002,7 @@
   /* case studies: the pictures are fetched one after another from the top as soon as the page opens, rather than only
      when the reader scrolls near each one, so they are there by the time they play in */
   function csPreload(scope) {
-    var imgs = [].slice.call(scope.querySelectorAll('.cs-img img, .cs-pair img, .cs-split img')), i = 0;
+    var imgs = [].slice.call(scope.querySelectorAll('.cs-img img, .cs-pair img, .cs-split img, .cs-board img, .mz img, .cs-pn img')), i = 0;
     var next = function () {
       var im = imgs[i++]; if (!im) return;
       im.loading = 'eager';

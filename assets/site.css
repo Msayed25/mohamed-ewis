@@ -671,6 +671,86 @@ html.view-open,html.view-open body{overflow:hidden}
 .cf-always-dark .pnext{background:var(--paper);border-top:1px solid var(--hair)}
 .cf-always-dark .cs-logo img{filter:invert(1) hue-rotate(180deg)}
 .cf-always-dark [data-tog]{display:none}
+/* always light (DOTS, Sacha Jafri, Etisalat, 1 Jan 2027): the opposite. The dark-theme rules above are more specific, hence the !important */
+.casefile.cf-always-light{--paper:#ffffff;--ink:#0e0e0e;--soft:#5e5e5b;--hair:#e2e1dd;--wash:#f3f2ef;--red:#e2231a;--c-film:#0e0e0e;--c-pitch:#8f1f7a;--c-photography:#1c7a2a;--c-print:#1f7fe0;color-scheme:light;background:var(--paper);color:var(--ink)}
+:root:root:has(.cf-always-light){color-scheme:light;background:#fff}
+body:has(.cf-always-light){background:#fff}
+.cf-always-light .casebar{background:var(--ink)!important;color:var(--paper)!important;border-bottom:0!important}
+.cf-always-light .cb-close:hover{background:var(--paper)!important;color:var(--ink)!important}
+.cf-always-light .pnext{background:var(--wash)!important;border-top:0!important}
+.cf-always-light .cs-logo img,.cf-always-light .cs-ink img{filter:none!important}
+.cf-always-light [data-tog]{display:none}
+/* ---------- DOTS, Sacha Jafri, Etisalat (Jan 2027): film panels with a storyboard, a photo and video wall, coloured panels.
+   Sizes are his, measured on the 1280 artboard ---------- */
+.cs-film,.cs-mz,.cs-panel{margin:0;overflow-x:clip}   /* pictures sliding in from the side never widen the page */
+.cs-film{background:var(--bg,#101312);color:#dcdbd6;padding-block:clamp(36px,5.5vw,84px)}
+.cs-film+.cs-film{padding-top:clamp(8px,1.5vw,24px)}
+.cs-film-in{display:grid;grid-template-columns:minmax(0,672fr) minmax(0,474fr);gap:clamp(24px,3.5vw,56px);align-items:center;max-width:1500px;margin-inline:auto}
+.cs-flip .cs-fv{order:2}
+.cs-film-in>.cs-fv{max-width:none;margin:0;width:100%}
+.cs-fv .player{aspect-ratio:4/3}
+.cs-fv .player video{object-fit:cover}
+.cs-fv .player video:fullscreen{object-fit:contain}
+.cs-fv .playbig{place-items:end start;align-content:end;padding:clamp(14px,1.8vw,24px)}   /* in the corner, so it never covers a face or the film's title */
+.cs-ft{display:grid;gap:clamp(16px,2.2vw,32px);font-size:clamp(13px,1.05vw,15px);line-height:1.35}
+.cs-fx{max-width:30em;text-align:justify}
+.cs-fx p,.cs-fc,.cs-pt p{margin:0}
+.cs-fc{font-size:.9em;color:#a9a8a3}
+.cs-board{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cs-board img{display:block;width:100%;height:auto;transition:opacity .25s}
+.cs-board:hover img{opacity:.82}
+.cs-vl{position:absolute;left:0;right:0;bottom:12%;font:400 clamp(24px,4.6vw,60px)/1 Georgia,"Times New Roman",serif;color:#fff;text-align:center;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.zoom{position:fixed;inset:0;z-index:200;background:#080909;overflow:auto;display:grid;cursor:zoom-out;padding:clamp(14px,3vw,48px)}
+.zoom img{display:block;margin:auto;width:min(100%,1700px);min-width:900px;height:auto}
+.zoom button{position:fixed;top:14px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(8,9,9,.7);color:#fff;font-size:16px;cursor:pointer}
+.cs-mz{position:relative;width:min(100% - 24px,1600px);margin-inline:auto;aspect-ratio:var(--r)}
+.mz{position:absolute;margin:0;overflow:hidden;background:var(--wash);left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%)}
+.mz img,.mz video{display:block;width:100%;height:100%;object-fit:cover}
+.cs-mz+.cs-panel{margin-top:clamp(12px,2vw,28px)}
+.cs-panel{padding-block:clamp(36px,6vw,92px)}
+.cs-bg{background:var(--bg);color:#111}
+.cs-close{padding-top:0}
+.cs-pn{display:grid;grid-template-columns:var(--cols);gap:clamp(12px,1.4vw,20px);align-items:center;max-width:1360px;margin-inline:auto}
+.cs-pn figure{margin:0;min-width:0}
+.cs-pn img{display:block;width:100%;height:auto}
+.cs-pt{font-size:clamp(14px,1.15vw,16px);line-height:1.25;max-width:19em;margin-inline:auto;text-align:justify}
+.cs-pt p+p{margin-top:1em}
+.cs-pt-wide{max-width:27em}
+.cs-pt-right{text-align-last:right}
+.cs-ptop{margin-bottom:clamp(28px,4vw,56px)}
+.cs-sun{display:block;width:108px;height:64px;margin:0 auto clamp(28px,3.6vw,48px);border-radius:54px 54px 0 0/64px 64px 0 0;background:linear-gradient(90deg,#fbd08a,#fcd9a4 55%,rgba(252,217,164,0))}
+.cs-flush{padding-block:0;border-block:1px solid var(--hair)}
+.cs-flush .cs-pn{max-width:none;padding-right:0}
+.cs-pnote{margin:clamp(20px,3vw,40px) auto 0;max-width:1360px;font-size:12px}
+/* a flat picture of overlapping cards: each card is the same picture cut to its outline, stacked as in the picture, so a
+   hovered card lifts and tilts but still slides under the ones on top. It only grows, so its printed self stays covered */
+.pc{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .cs-pcs{position:relative;clip-path:inset(-24px 0 0 0)}
+  .pc{display:block;position:absolute;inset:0;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.5,.64,1),filter .35s}
+  .pc i{position:absolute;inset:0;background-size:100% 100%;pointer-events:auto}
+  .pc:hover{transform:scale(1.07) rotate(-1.6deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.28))}
+  .pc:nth-of-type(even):hover{transform:scale(1.07) rotate(1.6deg)}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs-ink img{filter:invert(1)}}
+:root[data-theme="dark"] .cs-ink img{filter:invert(1)}
+.cs-m-mix .cs-pn figure.cs-rv{opacity:1;transform:none}
+@media (max-width:860px){
+  .cs-film-in{grid-template-columns:minmax(0,1fr)}
+  .cs-flip .cs-fv{order:0}
+  .cs-fx,.cs-pt{max-width:none;text-align:left;text-align-last:auto}
+  /* the wall splits down the middle: his left half, then his right half, each across the phone */
+  .cs-mz{aspect-ratio:calc(var(--r)/4);margin-bottom:6px}
+  .mz{left:calc(var(--x)*2% + .47%);width:calc(var(--w)*2%);top:calc(var(--y)*.5%);height:calc(var(--h)*.5%)}
+  .mz-r{left:calc((var(--x) - 50)*2% - .47%);top:calc(50% + var(--y)*.5% + 6px)}
+  .cs-pn{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-pt{order:-1;grid-column:1/-1;margin-block:0 8px}
+  .cs-sun{margin-inline:0}
+  .cs-pn figure:last-of-type:nth-of-type(odd){grid-column:1/-1}
+  .cs-flush .cs-pn{padding-right:var(--gp)}
+  .cs-flush{padding-block:clamp(28px,8vw,44px)}
+}
+
 /* project footer (client feedback round 2): one plain row, Back home (top of the home page) on the left and
    More work (the Index list) on the right. On hover an underline draws in and the arrow nudges outward */
 .pnext{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:clamp(36px,4.6vw,64px);background:var(--wash)}

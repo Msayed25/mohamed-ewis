@@ -76,6 +76,7 @@ collections:
       - { name: logo_text, label: "Case study: name in place of a logo (thin capitals, shown when there is no logo picture)", widget: string, required: false }
       - { name: logo_colour, label: "Case study: keep the logo's colours in dark mode (for colour logos)", widget: boolean, default: false, required: false }
       - { name: always_dark, label: "Case study: always dark (the page stays dark in light mode too, and the light/dark switch is hidden)", widget: boolean, default: false, required: false }
+      - { name: always_light, label: "Case study: always light (the page stays light in dark mode too, and the light/dark switch is hidden)", widget: boolean, default: false, required: false }
       - { name: dark_body, label: "Case study: black page under the heading (like his STEM Racing mockup)", widget: boolean, default: false, required: false }
       - { name: motion, label: "Case study: how the pictures appear (Standard, or Rise and wipe: they lift into place while uncovered left to right, starting as soon as they show)", widget: select, options: [{ label: "Standard", value: "" }, { label: "Rise and wipe", value: "risewipe" }, { label: "Mix (small, a different way for each picture)", value: "mix" }], default: "", required: false }
       - { name: intro, label: "Case study: intro (small centred line under the heading)", widget: text, required: false }
@@ -93,6 +94,7 @@ collections:
               - { name: image, label: Image, widget: image }
               - { name: alt, label: Description (for screen readers), widget: string, required: false }
               - { name: full, label: Edge to edge (no side margins), widget: boolean, default: false, required: false }
+              - { name: pieces, label: "Cards that lift on hover (advanced; remove them if the picture changes)", label_singular: Card, widget: list, required: false, collapsed: true, fields: [ { name: centre, label: Centre (x% y%), widget: string }, { name: outline, label: "Corners (x% y%, ...), bottom card first", widget: string } ] }
               - { name: join, label: "Sits right under the image above (thin gap)", widget: boolean, default: false, required: false }
               - { name: dark, label: "On a black band (full width)", widget: boolean, default: false, required: false }
               - { name: width, label: "Width", widget: select, options: [{ label: "Full (normal)", value: "" }, { label: "Medium", value: "medium" }, { label: "Small (e.g. a cut-out under the intro)", value: "small" }], default: "", required: false }
@@ -105,6 +107,7 @@ collections:
               - { name: video_hd, label: "Full HD file for computers (optional)", widget: string, required: false, hint: "Only for an uploaded video file. Computers play this one; phones play the lighter file above. E.g. /images/projects/stem-racing-ksa/film-hd.mp4" }
               - { name: poster, label: "Picture shown before it plays (optional; the cover is used if empty)", widget: image, required: false }
               - { name: width, label: "Width", widget: select, options: [{ label: "Full (normal)", value: "" }, { label: "Medium", value: "medium" }, { label: "Small", value: "small" }], default: "", required: false }
+              - { name: label, label: "Words over the picture (optional, e.g. The teaser)", widget: string, required: false }
           - label: Text
             name: text
             widget: object
@@ -140,6 +143,55 @@ collections:
               - { name: image, label: Image, widget: image }
               - { name: caption, label: Small label above the image (optional), widget: string, required: false }
               - { name: small, label: Small image (e.g. a colour palette), widget: boolean, default: false, required: false }
+          - label: Film with a storyboard (dark panel)
+            name: film
+            widget: object
+            summary: "Film · {{fields.title}}"
+            fields:
+              - { name: title, label: Film name, widget: string, required: false }
+              - { name: video, label: "Video file (light version, for phones) or a YouTube / Vimeo link", widget: string }
+              - { name: video_hd, label: "Full HD file for computers (optional)", widget: string, required: false }
+              - { name: poster, label: Picture shown before it plays, widget: image, required: false }
+              - { name: text, label: Text beside the film, widget: text, required: false }
+              - { name: credits, label: "Credits line (e.g. Director / DOP)", widget: string, required: false }
+              - { name: board, label: "Storyboard (a transparent picture looks best; opens large on a click)", widget: image, required: false }
+              - { name: flip, label: Film on the right, widget: boolean, default: false, required: false }
+              - { name: background, label: "Background colour (optional, e.g. #101312)", widget: string, required: false }
+          - label: Photo and video wall
+            name: mosaic
+            widget: object
+            summary: "Photo and video wall"
+            fields:
+              - { name: ratio, label: "Shape of the whole wall, width / height (e.g. 0.813)", widget: number, value_type: float, step: 0.001, default: 1 }
+              - name: items
+                label: Pictures and clips
+                label_singular: Picture or clip
+                widget: list
+                hint: "Position and size are percentages of the wall. On phones the left half shows first, then the right half, so a picture should not cross the middle."
+                summary: "{{fields.alt}}"
+                fields:
+                  - { name: image, label: "Picture (for a clip: its first frame)", widget: image }
+                  - { name: video, label: "Silent clip (.mp4, optional)", widget: string, required: false }
+                  - { name: alt, label: Description (for screen readers), widget: string, required: false }
+                  - { name: x, label: From the left %, widget: number, value_type: float, step: 0.1, default: 0 }
+                  - { name: y, label: From the top %, widget: number, value_type: float, step: 0.1, default: 0 }
+                  - { name: w, label: Width %, widget: number, value_type: float, step: 0.1, default: 25 }
+                  - { name: h, label: Height %, widget: number, value_type: float, step: 0.1, default: 25 }
+          - label: Panel (pictures in a row with text, optional colour behind)
+            name: panel
+            widget: object
+            summary: "Panel · {{fields.text}}"
+            fields:
+              - { name: background, label: "Background colour (empty = page colour)", widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: text_at, label: "Where the text sits: 0 = above the pictures, 1 = first in the row, 2 = after the first picture, 3 = after the second...", widget: number, value_type: int, default: 1, min: 0, required: false }
+              - { name: align, label: Text style, widget: select, options: [{ label: "Narrow", value: "" }, { label: "Wide", value: "wide" }, { label: "Wide, last line to the right", value: "wide cs-pt-right" }], default: "", required: false }
+              - { name: columns, label: "Column widths, text included (e.g. 1fr 1fr 2fr)", widget: string, required: false }
+              - { name: images, label: Pictures, label_singular: Picture, widget: list, fields: [ { name: image, label: Picture, widget: image }, { name: alt, label: Description (for screen readers), widget: string, required: false }, { name: ink, label: Black artwork (turns white in dark mode), widget: boolean, default: false, required: false } ] }
+              - { name: note, label: Small credit under the pictures (optional), widget: string, required: false }
+              - { name: sun, label: Sun symbol above the text (DOTS), widget: boolean, default: false, required: false }
+              - { name: flush, label: Last picture touches the right edge, widget: boolean, default: false, required: false }
+              - { name: close, label: Less space above, widget: boolean, default: false, required: false }
 
   - name: site
     label: Site settings
