@@ -157,6 +157,21 @@ collections:
               - { name: credits, label: "Credits line (e.g. Director / DOP)", widget: string, required: false }
               - { name: board, label: "Storyboard (a transparent picture looks best; opens large on a click)", widget: image, required: false }
               - { name: flip, label: Film on the right, widget: boolean, default: false, required: false }
+              - { name: stack, label: "Film in the middle, text under it", widget: boolean, default: false, required: false }
+              - { name: background, label: "Background colour (optional, e.g. #101312)", widget: string, required: false }
+          - label: Film as short shots (carousel)
+            name: reel
+            widget: object
+            summary: "Shots · {{fields.title}}"
+            fields:
+              - { name: title, label: Film name, widget: string, required: false }
+              - { name: side, label: "Beside the text (off = across the whole page)", widget: boolean, default: false, required: false }
+              - { name: flip, label: "Shots on the right (when beside the text)", widget: boolean, default: false, required: false }
+              - { name: ratio, label: "Shape, width / height (1.7778 = 16:9, 1.3333 = 4:3)", widget: number, value_type: float, step: 0.0001, default: 1.7778 }
+              - { name: clips, label: Shots, label_singular: Shot, widget: list, fields: [ { name: image, label: "First picture", widget: image }, { name: video, label: "Clip for computers (.mp4)", widget: string }, { name: video_phone, label: "Lighter copy for phones (.mp4, optional)", widget: string, required: false }, { name: alt, label: Description (for screen readers), widget: string, required: false } ] }
+              - { name: text, label: Text under the shots, widget: text, required: false }
+              - { name: credits, label: "Credits line (e.g. Director / DOP)", widget: string, required: false }
+              - { name: board, label: "Storyboard (opens large on a click)", widget: image, required: false }
               - { name: background, label: "Background colour (optional, e.g. #101312)", widget: string, required: false }
           - label: Photo and video wall
             name: mosaic
@@ -171,7 +186,8 @@ collections:
                 hint: "Position and size are percentages of the wall. On phones the left half shows first, then the right half, so a picture should not cross the middle."
                 summary: "{{fields.alt}}"
                 fields:
-                  - { name: image, label: "Picture (for a clip: its first frame)", widget: image }
+                  - { name: image, label: "Picture (for a clip: its first frame)", widget: image, required: false }
+                  - { name: text, label: "Text instead of a picture (optional)", widget: text, required: false }
                   - { name: video, label: "Silent clip (.mp4, optional)", widget: string, required: false }
                   - { name: video_phone, label: "Lighter copy of the clip for phones (.mp4, optional)", widget: string, required: false }
                   - { name: alt, label: Description (for screen readers), widget: string, required: false }
@@ -189,7 +205,7 @@ collections:
               - { name: text_at, label: "Where the text sits: 0 = above the pictures, 1 = first in the row, 2 = after the first picture, 3 = after the second...", widget: number, value_type: int, default: 1, min: 0, required: false }
               - { name: align, label: Text style, widget: select, options: [{ label: "Narrow", value: "" }, { label: "Wide", value: "wide" }, { label: "Wide, last line to the right", value: "wide cs-pt-right" }], default: "", required: false }
               - { name: columns, label: "Column widths, text included (e.g. 1fr 1fr 2fr)", widget: string, required: false }
-              - { name: images, label: Pictures, label_singular: Picture, widget: list, fields: [ { name: image, label: Picture, widget: image }, { name: alt, label: Description (for screen readers), widget: string, required: false }, { name: ink, label: Black artwork (turns white in dark mode), widget: boolean, default: false, required: false } ] }
+              - { name: images, label: Pictures, label_singular: Picture, widget: list, fields: [ { name: image, label: Picture, widget: image }, { name: video, label: "Silent clip instead (.mp4, optional)", widget: string, required: false }, { name: video_phone, label: "Lighter copy for phones (optional)", widget: string, required: false }, { name: alt, label: Description (for screen readers), widget: string, required: false }, { name: ink, label: Black artwork (turns white in dark mode), widget: boolean, default: false, required: false } ] }
               - { name: note, label: Small credit under the pictures (optional), widget: string, required: false }
               - { name: sun, label: Sun symbol above the text (DOTS), widget: boolean, default: false, required: false }
               - { name: flush, label: Last picture touches the right edge, widget: boolean, default: false, required: false }

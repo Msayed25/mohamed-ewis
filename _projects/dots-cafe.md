@@ -30,33 +30,143 @@ intro: "As Creative Director at DOTS, I built and led an in-house creative team,
 sections:
   - type: film
     title: "Scream for DOTS"
+    stack: true
     video: /images/projects/dots-cafe/scream.mp4
     video_hd: /images/projects/dots-cafe/scream-hd.mp4
     poster: /images/projects/dots-cafe/scream-poster.jpg
     text: "Scream for DOTS rewarded customers for screaming their frustrations away, with a chance to get their entire order for free or even more."
     credits: "Director Mohamed Ewis / DOP Ashiq"
     board: /images/projects/dots-cafe/scream-board.webp
-  - type: film
+  - type: reel
     title: "The Summer Finale"
-    video: /images/projects/dots-cafe/summer.mp4
-    video_hd: /images/projects/dots-cafe/summer-hd.mp4
-    poster: /images/projects/dots-cafe/summer-poster.jpg
+    side: true
+    ratio: 1.3333
+    clips:
+      - image: /images/projects/dots-cafe/summer-clip-1.jpg
+        video: /images/projects/dots-cafe/summer-clip-1.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-1-phone.mp4
+        alt: "The Summer Finale, shot 1"
+      - image: /images/projects/dots-cafe/summer-clip-2.jpg
+        video: /images/projects/dots-cafe/summer-clip-2.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-2-phone.mp4
+        alt: "The Summer Finale, shot 2"
+      - image: /images/projects/dots-cafe/summer-clip-3.jpg
+        video: /images/projects/dots-cafe/summer-clip-3.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-3-phone.mp4
+        alt: "The Summer Finale, shot 3"
+      - image: /images/projects/dots-cafe/summer-clip-4.jpg
+        video: /images/projects/dots-cafe/summer-clip-4.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-4-phone.mp4
+        alt: "The Summer Finale, shot 4"
+      - image: /images/projects/dots-cafe/summer-clip-5.jpg
+        video: /images/projects/dots-cafe/summer-clip-5.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-5-phone.mp4
+        alt: "The Summer Finale, shot 5"
+      - image: /images/projects/dots-cafe/summer-clip-6.jpg
+        video: /images/projects/dots-cafe/summer-clip-6.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-6-phone.mp4
+        alt: "The Summer Finale, shot 6"
+      - image: /images/projects/dots-cafe/summer-clip-7.jpg
+        video: /images/projects/dots-cafe/summer-clip-7.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-7-phone.mp4
+        alt: "The Summer Finale, shot 7"
+      - image: /images/projects/dots-cafe/summer-clip-8.jpg
+        video: /images/projects/dots-cafe/summer-clip-8.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-8-phone.mp4
+        alt: "The Summer Finale, shot 8"
+      - image: /images/projects/dots-cafe/summer-clip-9.jpg
+        video: /images/projects/dots-cafe/summer-clip-9.mp4
+        video_phone: /images/projects/dots-cafe/summer-clip-9-phone.mp4
+        alt: "The Summer Finale, shot 9"
     text: "The campaign positioned Lemon Slush as a playful rescue from the UAE’s extreme summer heat, with a playful exaggeration of the need for refreshment."
     credits: "Director Mohamed Ewis / DOP Ashiq"
     board: /images/projects/dots-cafe/summer-board.webp
-  - type: film
+  - type: reel
     title: "Emirati Women’s Day"
-    video: /images/projects/dots-cafe/women.mp4
-    video_hd: /images/projects/dots-cafe/women-hd.mp4
-    poster: /images/projects/dots-cafe/women-poster.jpg
+    side: true
+    flip: true
+    ratio: 1.3333
+    clips:
+      - image: /images/projects/dots-cafe/women-clip-1.jpg
+        video: /images/projects/dots-cafe/women-clip-1.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-1-phone.mp4
+        alt: "Emirati Women’s Day, shot 1"
+      - image: /images/projects/dots-cafe/women-clip-2.jpg
+        video: /images/projects/dots-cafe/women-clip-2.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-2-phone.mp4
+        alt: "Emirati Women’s Day, shot 2"
+      - image: /images/projects/dots-cafe/women-clip-3.jpg
+        video: /images/projects/dots-cafe/women-clip-3.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-3-phone.mp4
+        alt: "Emirati Women’s Day, shot 3"
+      - image: /images/projects/dots-cafe/women-clip-4.jpg
+        video: /images/projects/dots-cafe/women-clip-4.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-4-phone.mp4
+        alt: "Emirati Women’s Day, shot 4"
+      - image: /images/projects/dots-cafe/women-clip-5.jpg
+        video: /images/projects/dots-cafe/women-clip-5.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-5-phone.mp4
+        alt: "Emirati Women’s Day, shot 5"
+      - image: /images/projects/dots-cafe/women-clip-6.jpg
+        video: /images/projects/dots-cafe/women-clip-6.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-6-phone.mp4
+        alt: "Emirati Women’s Day, shot 6"
+      - image: /images/projects/dots-cafe/women-clip-7.jpg
+        video: /images/projects/dots-cafe/women-clip-7.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-7-phone.mp4
+        alt: "Emirati Women’s Day, shot 7"
+      - image: /images/projects/dots-cafe/women-clip-8.jpg
+        video: /images/projects/dots-cafe/women-clip-8.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-8-phone.mp4
+        alt: "Emirati Women’s Day, shot 8"
+      - image: /images/projects/dots-cafe/women-clip-9.jpg
+        video: /images/projects/dots-cafe/women-clip-9.mp4
+        video_phone: /images/projects/dots-cafe/women-clip-9-phone.mp4
+        alt: "Emirati Women’s Day, shot 9"
     text: "Why celebrate Emirati women for just one day? I directed the film, refined the script and selected the location, grounding the campaign in authentic Emirati culture and storytelling."
     credits: "Director Mohamed Ewis / DOP Karam Hussein / Creative Abdelrahman"
     board: /images/projects/dots-cafe/women-board.webp
-  - type: film
+  - type: reel
     title: "Smile for DOTS"
-    video: /images/projects/dots-cafe/smile.mp4
-    video_hd: /images/projects/dots-cafe/smile-hd.mp4
-    poster: /images/projects/dots-cafe/smile-poster.jpg
+    side: true
+    ratio: 1.3333
+    clips:
+      - image: /images/projects/dots-cafe/smile-clip-1.jpg
+        video: /images/projects/dots-cafe/smile-clip-1.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-1-phone.mp4
+        alt: "Smile for DOTS, shot 1"
+      - image: /images/projects/dots-cafe/smile-clip-2.jpg
+        video: /images/projects/dots-cafe/smile-clip-2.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-2-phone.mp4
+        alt: "Smile for DOTS, shot 2"
+      - image: /images/projects/dots-cafe/smile-clip-3.jpg
+        video: /images/projects/dots-cafe/smile-clip-3.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-3-phone.mp4
+        alt: "Smile for DOTS, shot 3"
+      - image: /images/projects/dots-cafe/smile-clip-4.jpg
+        video: /images/projects/dots-cafe/smile-clip-4.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-4-phone.mp4
+        alt: "Smile for DOTS, shot 4"
+      - image: /images/projects/dots-cafe/smile-clip-5.jpg
+        video: /images/projects/dots-cafe/smile-clip-5.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-5-phone.mp4
+        alt: "Smile for DOTS, shot 5"
+      - image: /images/projects/dots-cafe/smile-clip-6.jpg
+        video: /images/projects/dots-cafe/smile-clip-6.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-6-phone.mp4
+        alt: "Smile for DOTS, shot 6"
+      - image: /images/projects/dots-cafe/smile-clip-7.jpg
+        video: /images/projects/dots-cafe/smile-clip-7.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-7-phone.mp4
+        alt: "Smile for DOTS, shot 7"
+      - image: /images/projects/dots-cafe/smile-clip-8.jpg
+        video: /images/projects/dots-cafe/smile-clip-8.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-8-phone.mp4
+        alt: "Smile for DOTS, shot 8"
+      - image: /images/projects/dots-cafe/smile-clip-9.jpg
+        video: /images/projects/dots-cafe/smile-clip-9.mp4
+        video_phone: /images/projects/dots-cafe/smile-clip-9-phone.mp4
+        alt: "Smile for DOTS, shot 9"
     text: "For Smile for DOTS, we gave customers a reason to smile before their coffee arrived. An interactive drive-thru challenge with many rewards."
     credits: "Director Mohamed Ewis / DOP Ashiq"
     board: /images/projects/dots-cafe/smile-board.webp
@@ -86,7 +196,9 @@ sections:
         y: 61.37
         w: 23.98
         h: 15.88
-      - image: /images/projects/dots-cafe/grid-p12.jpg
+      - image: /images/projects/dots-cafe/grid-12.jpg
+        video: /images/projects/dots-cafe/grid-12.mp4
+        video_phone: /images/projects/dots-cafe/grid-12-phone.mp4
         alt: "A guest outside the DOTS café at sunset"
         x: 0.00
         y: 78.02
@@ -164,9 +276,13 @@ sections:
     columns: "273fr 278fr 571fr"
     note: "Content: Maria Dvasaokfa"
     images:
-      - image: /images/projects/dots-cafe/summer-1.jpg
+      - image: /images/projects/dots-cafe/summer-lemon.jpg
+        video: /images/projects/dots-cafe/summer-lemon.mp4
+        video_phone: /images/projects/dots-cafe/summer-lemon-phone.mp4
         alt: "A giant lemon in a tree above a woman walking past"
-      - image: /images/projects/dots-cafe/summer-2.jpg
+      - image: /images/projects/dots-cafe/summer-pool.jpg
+        video: /images/projects/dots-cafe/summer-pool.mp4
+        video_phone: /images/projects/dots-cafe/summer-pool-phone.mp4
         alt: "A red DOTS summer drink by the pool"
       - image: /images/projects/dots-cafe/summer-3.jpg
         alt: "A DOTS Instagram post, a pink pool float and the summer sticker set"
@@ -222,21 +338,36 @@ sections:
         alt: "A box of six DOTS desserts"
       - image: /images/projects/dots-cafe/gathering-3.jpg
         alt: "A DOTS coffee dispenser box with cups"
-  - type: panel
-    text: "I developed a range of branded merchandise and staff uniforms, drawing inspiration from contemporary product design."
-    text_at: 2
-    columns: "215fr 130fr 215fr"
-    images:
-      - image: /images/projects/dots-cafe/tumbler.jpg
-        alt: "A DOTS steel tumbler"
+  - type: mosaic
+    ratio: 1.55
+    items:
+      - image: /images/projects/dots-cafe/umbrella.jpg
+        alt: "A white DOTS umbrella"
+        x: 0
+        y: 0
+        w: 24.6
+        h: 49.6
       - image: /images/projects/dots-cafe/tshirt.jpg
         alt: "A DOTS T-shirt: Warmth brews and time melts slow"
-  - type: panel
-    text: "I led the website redesign."
-    text_at: 1
-    columns: "320fr 270fr"
-    flush: true
-    images:
+        x: 0
+        y: 50.4
+        w: 24.6
+        h: 49.6
+      - text: "I led the website redesign and developed a range of branded merchandise and staff uniforms, drawing inspiration from contemporary product design."
+        x: 25.1
+        y: 0
+        w: 24.6
+        h: 49.6
+      - image: /images/projects/dots-cafe/tumbler.jpg
+        alt: "A DOTS steel tumbler"
+        x: 25.1
+        y: 50.4
+        w: 24.6
+        h: 49.6
       - image: /images/projects/dots-cafe/website.jpg
         alt: "The DOTS website on a laptop: Everything starts with a dot"
+        x: 50.3
+        y: 0
+        w: 49.7
+        h: 100
 ---

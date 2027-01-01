@@ -26,10 +26,30 @@ motion: mix
 motion_phone: true
 intro: "Product film for Etisalat. Concept and art direction."
 sections:
-  - type: video
-    video: /images/projects/etisalat/film.mp4
-    video_hd: /images/projects/etisalat/film-hd.mp4
-    poster: /images/projects/etisalat/film-poster.jpg
+  - type: reel
+    title: "Etisalat"
+    ratio: 1.7778
+    clips:
+      - image: /images/projects/etisalat/film-clip-1.jpg
+        video: /images/projects/etisalat/film-clip-1.mp4
+        video_phone: /images/projects/etisalat/film-clip-1-phone.mp4
+        alt: "Etisalat film, shot 1"
+      - image: /images/projects/etisalat/film-clip-2.jpg
+        video: /images/projects/etisalat/film-clip-2.mp4
+        video_phone: /images/projects/etisalat/film-clip-2-phone.mp4
+        alt: "Etisalat film, shot 2"
+      - image: /images/projects/etisalat/film-clip-3.jpg
+        video: /images/projects/etisalat/film-clip-3.mp4
+        video_phone: /images/projects/etisalat/film-clip-3-phone.mp4
+        alt: "Etisalat film, shot 3"
+      - image: /images/projects/etisalat/film-clip-4.jpg
+        video: /images/projects/etisalat/film-clip-4.mp4
+        video_phone: /images/projects/etisalat/film-clip-4-phone.mp4
+        alt: "Etisalat film, shot 4"
+      - image: /images/projects/etisalat/film-clip-5.jpg
+        video: /images/projects/etisalat/film-clip-5.mp4
+        video_phone: /images/projects/etisalat/film-clip-5-phone.mp4
+        alt: "Etisalat film, shot 5"
   - type: image
     image: /images/projects/etisalat/stills.webp
     alt: "Two stills from the film: friends on their phones at night, and two boys sharing music"

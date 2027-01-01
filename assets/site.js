@@ -748,7 +748,53 @@
     var key = function (k) { if (k.key === 'Escape') { k.stopPropagation(); k.preventDefault(); off(); } else if (k.key === 'Tab') k.preventDefault(); };
     document.addEventListener('keydown', key, true); z.addEventListener('click', off);
   });
-  function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); watchLoops(scope); }
+  /* a film as short shots: arrows, arrow keys or a swipe; a shot that ends moves on to the next (a very short one repeats
+     until about 3 seconds have passed). A click on the shot pauses it. Only the shot on show and the next one load */
+  function shotReel(box) {
+    if (box._reel) return; box._reel = true;
+    var S = [].slice.call(box.querySelectorAll('.rs')), n = S.length, cur = 0, seen = false, held = false, since = 0;
+    if (!n) return;
+    var V = S.map(function (s) { return s.firstElementChild; }), count = box.querySelector('.rc');
+    var src = function (v, pre) { if (!v.getAttribute('src')) { v.preload = pre; v.src = (touchUI && v.dataset.phone) || v.dataset.src; } };
+    var off = function (i) { var o = ((i - cur) % n + n) % n; return o > n / 2 ? o - n : o; };
+    var play = function () {
+      var v = V[cur]; if (!seen || held || reduce) return;
+      whenStill(function () { if (v !== V[cur] || !seen || held || !box.isConnected) return;
+        src(v, 'auto'); v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+    };
+    var show = function () {
+      S.forEach(function (s, i) { var o = off(i), a = Math.abs(o), far = a > 2;
+        s.classList.toggle('far', far || (s._o != null && Math.abs(s._o - o) > 2)); s._o = o;
+        s.style.setProperty('--o', o); s.classList.toggle('on', !o); s.setAttribute('aria-hidden', o ? 'true' : 'false');
+        if (seen && a <= 2 && !V[i].poster) V[i].poster = V[i].dataset.poster;
+        if (o) V[i].pause(); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { S.forEach(function (s) { if (Math.abs(s._o) <= 2) s.classList.remove('far'); }); }); });
+      count.textContent = (cur + 1) + ' / ' + n; since = Date.now();
+    };
+    var go = function (d) { cur = (cur + d + n) % n; held = false; var v = V[cur]; if (v.readyState) v.currentTime = 0; show(); play(); };
+    V.forEach(function (v) {
+      v.addEventListener('playing', function () { var x = V[(cur + 1) % n]; if (v === V[cur]) whenStill(function () { src(x, 'auto'); }); });
+      v.addEventListener('ended', function () { if (v !== V[cur]) return; if (Date.now() - since < 2600) { v.currentTime = 0; play(); } else go(1); });
+    });
+    box.querySelector('.rp').addEventListener('click', function () { go(-1); });
+    box.querySelector('.rn').addEventListener('click', function () { go(1); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(e.key === 'ArrowLeft' ? -1 : 1); } });
+    var x0 = null, dx = 0;
+    box.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.rb')) return; x0 = e.clientX; dx = 0; });
+    box.addEventListener('pointermove', function (e) { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) { if (!box.classList.contains('drag')) { box.classList.add('drag'); try { box.setPointerCapture(e.pointerId); } catch (x) {} } box.style.setProperty('--d', dx + 'px'); } });
+    var end = function (e) {
+      if (x0 === null) return; x0 = null; box.classList.remove('drag'); box.style.setProperty('--d', '0px');
+      if (e.type === 'pointercancel') return;
+      if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
+      else if (Math.abs(dx) <= 6) { var v = V[cur]; if (v.paused) { held = false; if (reduce) { src(v, 'auto'); v.play(); } else play(); } else { held = true; v.pause(); } }
+    };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    show();
+    if (!('IntersectionObserver' in window)) { seen = true; show(); play(); return; }
+    new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); V.forEach(function (v, i) { if (Math.abs(off(i)) <= 2) v.poster = v.dataset.poster; }); } }, { rootMargin: '900px 0px' }).observe(box);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen) { since = Date.now(); play(); } else V[cur].pause(); }); }, { threshold: 0.35 }).observe(box);
+  }
+  function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('[data-reel]'), shotReel); [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); watchLoops(scope); }
   watchPlayers(document);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.playbig'); if (!b) return;
