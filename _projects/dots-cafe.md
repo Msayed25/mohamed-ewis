@@ -74,6 +74,7 @@ sections:
         h: 24.65
       - image: /images/projects/dots-cafe/grid-1.jpg
         video: /images/projects/dots-cafe/grid-1.mp4
+        video_phone: /images/projects/dots-cafe/grid-1-phone.mp4
         alt: "Coffee boxes held by a seat belt: Safety first, then coffee"
         x: 0.00
         y: 25.41
@@ -99,6 +100,7 @@ sections:
         h: 28.91
       - image: /images/projects/dots-cafe/grid-6.jpg
         video: /images/projects/dots-cafe/grid-6.mp4
+        video_phone: /images/projects/dots-cafe/grid-6-phone.mp4
         alt: "DOTS matcha cups on a zebra crossing"
         x: 24.92
         y: 29.67
@@ -112,6 +114,7 @@ sections:
         h: 21.98
       - image: /images/projects/dots-cafe/grid-3.jpg
         video: /images/projects/dots-cafe/grid-3.mp4
+        video_phone: /images/projects/dots-cafe/grid-3-phone.mp4
         alt: "The DOTS paper bag around town"
         x: 50.47
         y: 0.00
@@ -119,6 +122,7 @@ sections:
         h: 32.85
       - image: /images/projects/dots-cafe/grid-4.jpg
         video: /images/projects/dots-cafe/grid-4.mp4
+        video_phone: /images/projects/dots-cafe/grid-4-phone.mp4
         alt: "Coffee and desserts at the DOTS drive-thru"
         x: 75.70
         y: 0.00
@@ -126,6 +130,7 @@ sections:
         h: 32.85
       - image: /images/projects/dots-cafe/grid-7.jpg
         video: /images/projects/dots-cafe/grid-7.mp4
+        video_phone: /images/projects/dots-cafe/grid-7-phone.mp4
         alt: "A woman drinking DOTS coffee seen through a round window"
         x: 50.47
         y: 33.61
@@ -133,6 +138,7 @@ sections:
         h: 22.74
       - image: /images/projects/dots-cafe/grid-10.jpg
         video: /images/projects/dots-cafe/grid-10.mp4
+        video_phone: /images/projects/dots-cafe/grid-10-phone.mp4
         alt: "A DOTS barista making iced drinks"
         x: 50.47
         y: 57.12
@@ -146,6 +152,7 @@ sections:
         h: 17.92
       - image: /images/projects/dots-cafe/grid-11.jpg
         video: /images/projects/dots-cafe/grid-11.mp4
+        video_phone: /images/projects/dots-cafe/grid-11-phone.mp4
         alt: "One dot at a time: a DOTS cup travels through the city"
         x: 69.84
         y: 57.12

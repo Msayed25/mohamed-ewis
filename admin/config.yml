@@ -173,6 +173,7 @@ collections:
                 fields:
                   - { name: image, label: "Picture (for a clip: its first frame)", widget: image }
                   - { name: video, label: "Silent clip (.mp4, optional)", widget: string, required: false }
+                  - { name: video_phone, label: "Lighter copy of the clip for phones (.mp4, optional)", widget: string, required: false }
                   - { name: alt, label: Description (for screen readers), widget: string, required: false }
                   - { name: x, label: From the left %, widget: number, value_type: float, step: 0.1, default: 0 }
                   - { name: y, label: From the top %, widget: number, value_type: float, step: 0.1, default: 0 }

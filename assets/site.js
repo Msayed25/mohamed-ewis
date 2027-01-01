@@ -711,14 +711,31 @@
       var v = e.target;
       if (!v.isConnected) { loopO.unobserve(v); return; }
       v._on = e.isIntersecting;
-      if (!v._on) { v.pause(); return; }
-      whenStill(function () {
+      if (!v._on) {
+        v.pause();
+        /* phones: a clip passed before it arrived stops loading, so it does not hold up the photos further down */
+        if (touchUI && v.getAttribute('src') && v.readyState < 3) { v.removeAttribute('src'); v.load(); }
+        return;
+      }
+      whenStill(function go() {
         if (!v._on || !v.isConnected || !v.paused) return;
-        if (!v.getAttribute('src')) v.src = v.dataset.loop;
+        /* phones: the photos on the screen come first, then the clips (after 4 seconds at the latest) */
+        if (touchUI && !v.getAttribute('src')) {
+          v._w = v._w || Date.now();
+          if (Date.now() - v._w < 4000 && photosComing()) { setTimeout(function () { whenStill(go); }, 200); return; }
+        }
+        v._w = 0;
+        if (!v.getAttribute('src')) v.src = (touchUI && v.dataset.loopPhone) || v.dataset.loop;
         v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {});
       });
     });
   }, { rootMargin: '120px 0px' });
+  function photosComing() {
+    return [].some.call(document.querySelectorAll('.cs-body img'), function (im) {
+      if (im.complete) return false;
+      var r = im.getBoundingClientRect(); return r.width && r.top < innerHeight * 1.5 && r.bottom > 0;
+    });
+  }
   function watchLoops(scope) { if (loopO) [].forEach.call(scope.querySelectorAll('video[data-loop]'), function (v) { loopO.observe(v); }); }
   /* a storyboard opens large; Esc, the cross or a tap closes it */
   document.addEventListener('click', function (e) {
@@ -1041,7 +1058,8 @@
       im.loading = 'eager';
       if (im.complete) next(); else { im.addEventListener('load', next, { once: true }); im.addEventListener('error', next, { once: true }); }
     };
-    setTimeout(next, 150);
+    /* phones: three at a time, so the photos stay ahead of the reader on a slower connection */
+    setTimeout(function () { for (var n = touchUI ? 3 : 1; n--;) next(); }, 150);
   }
   if ($('.proj .cs-head')) csReveal(document);
 
