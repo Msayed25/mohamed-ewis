@@ -2,14 +2,13 @@
 title: "Etisalat"
 category: film
 kind: case
-summary: "Product film for Etisalat. Concept and art direction."
+summary: "Product film for Etisalat. Art direction."
 subtitle: "Product film"
 order: 74
 cover: /images/projects/etisalat/cover.jpg
 cover_line: ""
 featured: false
 tags:
-  - "Concept"
   - "Art direction"
 video: ""
 link: ""
@@ -17,14 +16,14 @@ link_label: ""
 gallery: []
 case_title: "Etisalat"
 client: "Etisalat"
-discipline: "Concept / Art Direction"
+discipline: "Art Direction"
 team: ""
 year: ""
 logo_text: "Etisalat"
 always_light: true
 motion: mix
 motion_phone: true
-intro: "Product film for Etisalat. Concept and art direction."
+intro: ""
 sections:
   - type: reel
     title: "Etisalat"

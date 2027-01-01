@@ -390,6 +390,8 @@ h1.line{font-weight:400}
   :root:not([data-theme="light"]) .cf-dark .pfoot a{color:#eee}
 }
 .cs-logo-word{font:200 clamp(26px,3.4vw,46px)/1 var(--body);text-transform:uppercase;letter-spacing:.02em;text-align:center}
+.cs-logo:has(.cs-logo-word){container-type:inline-size}
+.cs-logo .cs-logo-word{font-size:min(clamp(26px,3.4vw,46px),100cqw/(var(--n,8)*.66))}   /* a long name gets smaller so that it stays inside its box on phones */
 .cs-logo-wide img{max-height:none;max-width:min(88%,clamp(110px,21vw,290px))}
 .cs-head .cs-logo.cs-logo-colour img{filter:none}
 .cs-text,.cs-pair figcaption,.cs-st,.cs-hl p{font-size:var(--cs-fs);line-height:1.2;text-align:justify;hyphens:auto}

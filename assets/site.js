@@ -950,10 +950,11 @@
         var near = D.cw / 2 + D.gap + D.sw / 2;
         var x = a <= 1 ? a * near : near + (a - 1) * (D.sw + D.gap);
         var k = Math.min(5, Math.floor(a)), f = a - Math.floor(a), op = a >= 5 ? Math.max(0, 0.12 - (a - 5) * 0.15) : lerp(OPAC[k], OPAC[Math.min(5, k + 1)], f);
+        if (N > 2 && N % 2 === 0) op *= Math.max(0, Math.min(1, N / 2 - a));   /* an even number of photos: the one farthest away has no partner on the other side, so it fades out and both sides stay equal */
         el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
         el.style.transform = 'translate3d(' + ((d < 0 ? -x : x) - w / 2).toFixed(1) + 'px,' + (-h / 2).toFixed(1) + 'px,0)';
         el.style.opacity = op.toFixed(3); el.style.zIndex = String(100 - Math.round(a * 10));
-        el.style.visibility = op < 0.01 ? 'hidden' : '';
+        el.style.visibility = op < 0.01 && el !== document.activeElement ? 'hidden' : '';   /* (hiding the focused one would stop the arrow keys) */
       });
       var cur = ((Math.round(pos) % N) + N) % N;
       if (cur !== lastShown) {

@@ -63,6 +63,7 @@
     "Gorillaz"
   ],
   "personal_note": "Made with hands, cameras & stubbornness.",
+  "personal_hide_titles": true,
   "personal_images": [
     {
       "image": "/images/site/board-beach.jpg",
@@ -70,9 +71,30 @@
       "info": "Personal photography"
     },
     {
+      "image": "/images/site/personal-8.jpg",
+      "title": "",
+      "info": ""
+    },
+    {
+      "image": "/images/site/personal-9.jpg",
+      "title": "",
+      "info": ""
+    },
+    {
+      "image": "/images/site/board-red.jpg",
+      "title": "Untitled 05",
+      "info": "Personal photography"
+    },
+    {
+      "image": "/images/site/personal-10.jpg",
+      "title": "",
+      "info": ""
+    },
+    {
       "image": "/images/site/personal-3.jpg",
       "title": "Untitled 02",
-      "info": "Personal photography"
+      "info": "Personal photography",
+      "hidden": true
     },
     {
       "image": "/images/site/personal-5.jpg",
@@ -84,11 +106,6 @@
       "image": "/images/site/personal-2.jpg",
       "hidden": true,
       "title": "Untitled 04",
-      "info": "Personal photography"
-    },
-    {
-      "image": "/images/site/board-red.jpg",
-      "title": "Untitled 05",
       "info": "Personal photography"
     },
     {

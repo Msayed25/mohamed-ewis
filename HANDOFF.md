@@ -78,20 +78,22 @@ _Last updated: 2027-01-01_
 - **Stand-ins on those pages:** the DOTS logo and tumbler (and the small summer stickers) are cut from his 1280 px layout (a bit soft on big screens). Two wall photos from his layout are not in his files, so the matcha cups clip and the pool drink picture stand in. His layout showed Summer Finale twice; the first slot has Scream for DOTS. Etisalat has no layout or text from him, so the page is a simple one. The old joined films (`summer/women/smile*.mp4`, Etisalat `film*.mp4`) are still in the repo but not used.
 - **Projects:** Gold's Gym and Nike are the finished case studies. Fujairah, DAMAC, STEM Racing are updated. New in Dec: MBRSC - Cospar and Arrogante Dubai (both always dark, "mix" picture motion). All other projects will get new content from Ewis; don't polish their old images.
 - **Home Works** shows 4 projects; DAMAC is in the Index only.
-- **Personal carousel** (home page): 3:4 frames. Four photos are hidden with the admin's "Hide this photo" switch (personal-2 beach walk, personal-5 Malta, personal-6 bike, personal-7 tram) until Ewis sends replacements. Ask him for **3:4 portrait, at least 1200 x 1600 px, JPG**. When they arrive: replace the files (+@2x), turn the switch off, keep the titles.
+- **Personal carousel** (home page): 3:4 frames, 5 photos: 2 of the first ones and 3 new artworks from Ewis (personal-8, 9, 10; 4:5, 1080 x 1350). Titles are hidden for now (admin switch "Hide the titles under the Personal photos"). Five old photos are hidden with "Hide this photo" (personal-3 red dress by the sea, personal-2 beach walk, personal-5 Malta, personal-6 bike, personal-7 tram).
 
 ## 6. Waiting on Ewis
 - **DOTS:** original files for the logo and tumbler; the orange-pattern cup and red dress photos; project team and year (his layout had MBRSC's details); spelling of "Maria Dvasaokfa".
 - **Sacha Jafri:** OK to publish the paragraph saying the project was stopped.
 - **Etisalat:** text, credits, year and logo, or a layout.
-- 4 new Personal photos (3:4, 1200 x 1600 px or more).
-- **Rafal** project: title, client, discipline, team, year, description and logo, before the page can be built (his Drive folder has only pictures).
+- **Rafal:** discipline, team, year and logo (the name shows as text); OK on the moodboard going first.
 - **Nike:** the RUN picture with a white background.
 - Optional: MBRSC logo file and Arrogante logo (now shown as text).
 - Films: no YouTube/Vimeo links yet. CV: real roles and dates. "Infosys pitch" name to confirm.
 
 ## 7. Log (newest first; one line per change: date, device, what, commit)
-- 2027-01-01, PC 1: DOTS client is now Trace Hospitality, discipline Strategy / Creative Direction / Film Direction / Design / Photography.
+- 2027-01-01, PC 1: new project page Rafal (Index, after Sacha Jafri), from his full layout `1.png`: moodboard, his text, five pictures edge to edge, always black. Names shown in place of a logo (Etisalat, Arrogante, Rafal) now shrink to fit their box on phones.
+- 2027-01-01, PC 1: Personal: 3 new artworks added, the red dress by the sea hidden (5 photos now), titles hidden; with an even number of photos the farthest one fades out so both sides stay equal.
+- 2027-01-01, PC 1: Etisalat discipline is Art Direction only ("Concept" also taken out of its tags and summary), and the description line under the header is removed.
+- 2027-01-01, PC 1: DOTS client is now Trace Hospitality, discipline Strategy / Creative Direction / Film Direction / Design / Photography. `5d673ea`
 - 2027-01-01, PC 1: carousels (`reel`): a click or tap on a shot no longer pauses it, and the "1 / 9" counter is gone. The slide from one shot to the next is slower (1.2 s, was 0.7). `358dc9c`
 - 2027-01-01, PC 1: from Ewis's voice notes: new section type `reel` (a film as short shots: one large in the middle, neighbours dimmed, arrows / swipe / moves on by itself, silent). DOTS Summer, Women's Day and Smile (9 shots each) and Etisalat (5) use it; Scream stays a normal film. On DOTS the shots sit inside his zigzag layout (`side`, `flip` on the section; Scream is `stack`: in the middle, text under it); Etisalat's go across the page. DOTS summer part: the lemon and pool pictures are clips now (`video` / `video_phone` on panel pictures), post and float from his sharp files. DOTS last block is his new layout (a `mosaic`, which can now hold a `text` tile) with the umbrella. Café clip added to the photo wall (`grid-12`). `ffc49df`
 - 2027-01-01, PC 1: phones load faster: lighter copies of the 7 DOTS wall clips (`video_phone` on a wall item, `grid-*-phone.mp4`, 11 MB to 5.4 MB), photos on the screen load before the clips, a clip scrolled past before it arrived stops loading, and case-study photos are fetched three at a time. At 8 Mbps, late photos on DOTS went from 18 of 24 to 4. `ddc437b`
