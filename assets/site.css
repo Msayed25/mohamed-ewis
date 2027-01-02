@@ -709,6 +709,10 @@ body:has(.cf-always-light){background:#fff}
 .rs.far{visibility:hidden;transition:none}
 .reel.drag .rs{transition:none}
 .rs video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* a clip's first picture, kept on top until the clip itself is on the screen (iPhones flashed black in between) */
+.vstill{position:absolute;inset:0;background:center/cover no-repeat;pointer-events:none}
+.vstill.off{opacity:0;transition:opacity .2s linear}
+.cs-pn figure{position:relative}
 .rb{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(8,9,9,.55);color:#fff;font-size:17px;cursor:pointer;z-index:2;transition:background .2s}
 .rb:hover,.rb:focus-visible{background:#fff;color:#111}
 .rp{left:clamp(10px,2.4vw,36px)}.rn{right:clamp(10px,2.4vw,36px)}

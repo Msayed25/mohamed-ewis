@@ -665,6 +665,28 @@
      play starts at once instead of after a few seconds of black; the play button spins until the film is running.
      A video file (his own film) is preloaded the same way. Vimeo loads on the click, as before */
   var ytId = function (url) { var m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/); return m && m[1]; };
+  /* iPhone Safari takes a video's poster away before its first picture is drawn, so the empty box (black) flashes for a
+     moment. firstFrame() says when a picture is really on the screen; still() keeps the poster on top of a silent clip until then */
+  function firstFrame(v, fn) {
+    var done = false, ok = function () { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(fn); }); };
+    if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(ok); return; }
+    var t0 = v.currentTime, chk = function () { if (v.currentTime > t0 + 0.06) { v.removeEventListener('timeupdate', chk); ok(); } };
+    v.addEventListener('timeupdate', chk);
+  }
+  function still(v, pic) {
+    if (!pic) return;
+    if (!v._still) {
+      var c = v._still = document.createElement('span'); c.className = 'vstill'; c.setAttribute('aria-hidden', 'true');
+      v.parentNode.appendChild(c);
+      var wait = false;
+      v.addEventListener('play', function () {
+        if (wait || c.classList.contains('off')) return; wait = true;
+        firstFrame(v, function () { wait = false; if (v.getAttribute('src')) c.classList.add('off'); });
+      });
+      v.addEventListener('emptied', function () { c.classList.remove('off'); });   /* stopped loading: the poster is back */
+    }
+    v._still.style.backgroundImage = 'url("' + pic + '")';
+  }
   function warmPlayer(p) {
     if (p._yt) return p._yt;
     var url = p.dataset.video, id = ytId(url);
@@ -675,7 +697,7 @@
       var hd = p.dataset.videoHd, big = matchMedia('(min-width: 900px)').matches, save = navigator.connection && navigator.connection.saveData;
       v.src = hd && big && !save ? hd : url; v.preload = 'metadata'; v.playsInline = true; v.controls = false; v.tabIndex = -1;
       var pic = (p.querySelector('.playbig').style.backgroundImage.match(/url\(['"]?([^'")]+)/) || [])[1]; if (pic) v.poster = pic;
-      v.addEventListener('playing', function () { p.classList.remove('wait'); p.classList.add('on'); v.controls = true; v.tabIndex = 0;
+      v.addEventListener('playing', function () { p.classList.remove('wait'); firstFrame(v, function () { p.classList.add('on'); }); v.controls = true; v.tabIndex = 0;
         [].forEach.call(document.querySelectorAll('.player video'), function (o) { if (o !== v) o.pause(); }); });   /* one film at a time */
       var full = function () { if (v.preload !== 'auto') v.preload = 'auto'; };
       p.addEventListener('pointerenter', full); p.addEventListener('touchstart', full, { passive: true });
@@ -747,7 +769,7 @@
       var r = im.getBoundingClientRect(); return r.width && r.top < innerHeight * 1.5 && r.bottom > 0;
     });
   }
-  function watchLoops(scope) { if (loopO) [].forEach.call(scope.querySelectorAll('video[data-loop]'), function (v) { loopO.observe(v); }); }
+  function watchLoops(scope) { if (loopO) [].forEach.call(scope.querySelectorAll('video[data-loop]'), function (v) { still(v, v.getAttribute('poster')); loopO.observe(v); }); }
   /* a storyboard opens large; Esc, the cross or a tap closes it */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-zoom]'); if (!b) return;
@@ -766,6 +788,7 @@
     var S = [].slice.call(box.querySelectorAll('.rs')), n = S.length, cur = 0, seen = false, since = 0;
     if (!n) return;
     var V = S.map(function (s) { return s.firstElementChild; });
+    var pic = function (v) { v.poster = v.dataset.poster; still(v, v.dataset.poster); };
     var src = function (v, pre) { if (!v.getAttribute('src')) { v.preload = pre; v.src = (touchUI && v.dataset.phone) || v.dataset.src; } };
     var off = function (i) { var o = ((i - cur) % n + n) % n; return o > n / 2 ? o - n : o; };
     var play = function () {
@@ -777,7 +800,7 @@
       S.forEach(function (s, i) { var o = off(i), a = Math.abs(o), far = a > 2;
         s.classList.toggle('far', far || (s._o != null && Math.abs(s._o - o) > 2)); s._o = o;
         s.style.setProperty('--o', o); s.classList.toggle('on', !o); s.setAttribute('aria-hidden', o ? 'true' : 'false');
-        if (seen && a <= 2 && !V[i].poster) V[i].poster = V[i].dataset.poster;
+        if (seen && a <= 2 && !V[i].poster) pic(V[i]);
         if (o) V[i].pause(); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { S.forEach(function (s) { if (Math.abs(s._o) <= 2) s.classList.remove('far'); }); }); });
       since = Date.now();
@@ -802,7 +825,7 @@
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
     show();
     if (!('IntersectionObserver' in window)) { seen = true; show(); play(); return; }
-    new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); V.forEach(function (v, i) { if (Math.abs(off(i)) <= 2) v.poster = v.dataset.poster; }); } }, { rootMargin: '900px 0px' }).observe(box);
+    new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); V.forEach(function (v, i) { if (Math.abs(off(i)) <= 2) pic(v); }); } }, { rootMargin: '900px 0px' }).observe(box);
     new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen) { since = Date.now(); play(); } else V[cur].pause(); }); }, { threshold: 0.35 }).observe(box);
   }
   function watchPlayers(scope) { [].forEach.call(scope.querySelectorAll('[data-reel]'), shotReel); [].forEach.call(scope.querySelectorAll('.cs-video .player[data-video]'), function (p) { if (warmO) warmO.observe(p); else warmPlayer(p); }); watchLoops(scope); }
